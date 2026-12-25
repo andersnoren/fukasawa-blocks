@@ -57,24 +57,33 @@ Tested up to: 7.2
 @supports not (-moz-appearance: none) {
 	.wp-block-site-title:has(> a) {
 		border-color: transparent;
+		border-inline-width: 0;
+		padding-inline: 0;
 	}
 
+	/* The padding makes the link the same shape as the outline, so only the area inside it is clickable. */
 	:root .wp-block-site-title > a {
 		outline: 3px solid;
-		outline-offset: 10px;
+		outline-offset: -3px;
+		padding-block: 13px;
+		padding-inline: 16px 13px;
 	}
 
-	/* A background would cover parts of the line above. Hard shadows are drawn behind the text,
-	   and fill the same shape as the outline. */
+	:root .wp-block-site-title > a::after {
+		content: none;
+	}
+
+	/* A background on the padding would cover parts of the line above. Hard shadows are drawn behind
+	   the text, and fill the same shape as the outline. */
 	:root .wp-block-site-title:has(> a:is(:hover, :focus-visible)) {
 		--fill: var(--wp--preset--color--contrast);
 		background-color: transparent;
 		border-color: transparent;
-		filter: drop-shadow(13px 0 var(--fill)) drop-shadow(-13px 0 var(--fill)) drop-shadow(0 13px var(--fill)) drop-shadow(0 -13px var(--fill));
+		filter: drop-shadow(13px 0 var(--fill)) drop-shadow(-16px 0 var(--fill)) drop-shadow(0 13px var(--fill)) drop-shadow(0 -13px var(--fill));
 	}
 
 	:root .wp-block-site-title > a:is(:hover, :focus-visible) {
-		background-color: var(--wp--preset--color--contrast);
+		background: var(--wp--preset--color--contrast) content-box;
 		outline-color: transparent;
 	}
 }
