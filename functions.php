@@ -33,9 +33,9 @@ function fukasawa_blocks_masonry_fallback( $block_content, $block ) {
 add_filter( 'render_block_core/post-template', 'fukasawa_blocks_masonry_fallback', 10, 2 );
 
 /**
- * Register the Masonry block style for the Post Template block. It's registered in PHP
- * rather than as a JSON style variation in /styles, because WordPress skips JSON block
- * styles with no theme.json styles, and Masonry's styles are all in style.css.
+ * Register the Masonry style for the Post Template block, and the Load more style for the
+ * Pagination block. They're registered in PHP rather than as JSON style variations in /styles,
+ * because WordPress skips JSON block styles with no theme.json styles.
  */
 function fukasawa_blocks_block_styles() {
 	register_block_style(
@@ -45,8 +45,108 @@ function fukasawa_blocks_block_styles() {
 			'label' => __( 'Masonry', 'fukasawa-blocks' ),
 		)
 	);
+	register_block_style(
+		'core/query-pagination',
+		array(
+			'name'  => 'load-more',
+			'label' => __( 'Load more', 'fukasawa-blocks' ),
+		)
+	);
 }
 add_action( 'init', 'fukasawa_blocks_block_styles' );
+
+/**
+ * Check whether a parsed block is a Pagination block with the Load more style.
+ */
+function fukasawa_blocks_is_load_more( $block ) {
+	return 'core/query-pagination' === ( $block['blockName'] ?? '' )
+		&& in_array( 'is-style-load-more', explode( ' ', $block['attrs']['className'] ?? '' ), true );
+}
+
+/**
+ * Check whether a list of parsed blocks has a Load more pagination, leaving out nested queries.
+ */
+function fukasawa_blocks_has_load_more( $blocks ) {
+	foreach ( $blocks as $block ) {
+		if ( fukasawa_blocks_is_load_more( $block ) ) {
+			return true;
+		}
+		if ( 'core/query' !== $block['blockName'] && fukasawa_blocks_has_load_more( $block['innerBlocks'] ?? array() ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Prepare a block and everything inside it for Load more:
+ * - The next link says "Load more", unless the user has given it a label of their own.
+ * - Paging without a page reload is turned off for the query, since it handles the same link.
+ */
+function fukasawa_blocks_prepare_load_more( $block ) {
+	if ( 'core/query' === $block['blockName'] && ! empty( $block['attrs']['enhancedPagination'] ) && fukasawa_blocks_has_load_more( $block['innerBlocks'] ?? array() ) ) {
+		$block['attrs']['enhancedPagination'] = false;
+	}
+
+	$is_load_more = fukasawa_blocks_is_load_more( $block );
+	foreach ( $block['innerBlocks'] ?? array() as $index => $inner_block ) {
+		if ( $is_load_more && 'core/query-pagination-next' === $inner_block['blockName'] && empty( $inner_block['attrs']['label'] ) ) {
+			$inner_block['attrs']['label'] = __( 'Load more', 'fukasawa-blocks' );
+		}
+		$block['innerBlocks'][ $index ] = fukasawa_blocks_prepare_load_more( $inner_block );
+	}
+
+	return $block;
+}
+
+/**
+ * Run the above on outermost blocks only. By the time this filter runs for a nested block,
+ * WordPress has already read the block's attributes, and changes to them have no effect.
+ */
+function fukasawa_blocks_load_more_block_data( $parsed_block, $source_block, $parent_block ) {
+	return $parent_block ? $parsed_block : fukasawa_blocks_prepare_load_more( $parsed_block );
+}
+add_filter( 'render_block_data', 'fukasawa_blocks_load_more_block_data', 10, 3 );
+
+/**
+ * Mark queries that use Load more, so the script finds the same query on the next page, and
+ * load the script on pages that have one.
+ */
+function fukasawa_blocks_load_more_query( $block_content, $block ) {
+	if ( ! fukasawa_blocks_has_load_more( $block['innerBlocks'] ?? array() ) ) {
+		return $block_content;
+	}
+
+	$tags = new WP_HTML_Tag_Processor( $block_content );
+	if ( ! $tags->next_tag( array( 'class_name' => 'wp-block-query' ) ) ) {
+		return $block_content;
+	}
+	$tags->set_attribute( 'data-load-more', (string) ( $block['attrs']['queryId'] ?? 0 ) );
+
+	if ( ! wp_script_is( 'fukasawa-blocks-load-more' ) ) {
+		wp_enqueue_script(
+			'fukasawa-blocks-load-more',
+			get_template_directory_uri() . '/assets/js/load-more.js',
+			array(),
+			wp_get_theme( get_template() )->get( 'Version' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		$text = array(
+			'loading' => __( 'Loading…', 'fukasawa-blocks' ),
+			/* translators: %d: Number of posts. */
+			'loaded'  => __( 'Posts loaded: %d.', 'fukasawa-blocks' ),
+			'end'     => __( 'There are no more posts.', 'fukasawa-blocks' ),
+			'error'   => __( 'The posts couldn’t be loaded. Please try again.', 'fukasawa-blocks' ),
+		);
+		wp_add_inline_script( 'fukasawa-blocks-load-more', 'window.fukasawaBlocksLoadMore = ' . wp_json_encode( $text ) . ';', 'before' );
+	}
+
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/query', 'fukasawa_blocks_load_more_query', 10, 2 );
 
 /**
  * Load the stylesheet on the front end and in the editor.

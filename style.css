@@ -25,3 +25,27 @@ Tested up to: 7.2
 		display: grid-lanes;
 	}
 }
+
+/* LOAD MORE
+   Style for the Pagination block. The script in assets/js/load-more.js turns the next link into a button.
+   Without JavaScript, the regular pagination shows. */
+
+@media (scripting: enabled) {
+	.wp-block-query-pagination.is-style-load-more > .wp-block-query-pagination-numbers {
+		display: none;
+	}
+}
+
+/* The editor always shows the previous link. On the site, it's only there from page 2. */
+.wp-block-query-pagination.is-style-load-more > .wp-block-query-pagination-previous.block-editor-block-list__block {
+	display: none;
+}
+
+.wp-block-query-pagination [aria-disabled="true"] {
+	cursor: default;
+	opacity: .6;
+}
+
+.fukasawa-blocks-load-more-error {
+	text-align: center;
+}
