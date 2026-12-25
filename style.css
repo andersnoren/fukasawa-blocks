@@ -49,7 +49,7 @@ body {
 
 :where(.wp-block-site-title) > a::after {
 	content: "";
-	inset: -3px; /* Covers the border. */
+	inset: -2px; /* Covers the border. */
 	position: absolute;
 }
 
@@ -68,10 +68,10 @@ body {
 
 	/* The padding makes the link the same shape as the outline, so only the area inside it is clickable. */
 	:root .wp-block-site-title > a {
-		outline: 3px solid;
-		outline-offset: -3px;
-		padding-block: 13px;
-		padding-inline: 16px calc(16px - var(--wp--custom--typography--letter-spacing--site-title));
+		outline: 2px solid;
+		outline-offset: -2px;
+		padding-block: 12px;
+		padding-inline: 15px calc(15px - var(--wp--custom--typography--letter-spacing--site-title));
 	}
 
 	:root .wp-block-site-title > a::after {
@@ -84,7 +84,7 @@ body {
 		--fill: var(--wp--preset--color--contrast);
 		background-color: transparent;
 		border-color: transparent;
-		filter: drop-shadow(calc(16px - var(--wp--custom--typography--letter-spacing--site-title)) 0 var(--fill)) drop-shadow(-16px 0 var(--fill)) drop-shadow(0 13px var(--fill)) drop-shadow(0 -13px var(--fill));
+		filter: drop-shadow(calc(15px - var(--wp--custom--typography--letter-spacing--site-title)) 0 var(--fill)) drop-shadow(-15px 0 var(--fill)) drop-shadow(0 12px var(--fill)) drop-shadow(0 -12px var(--fill));
 	}
 
 	:root .wp-block-site-title > a:is(:hover, :focus-visible) {
