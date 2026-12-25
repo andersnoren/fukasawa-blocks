@@ -29,7 +29,7 @@
 					"slug": "contrast-2"
 				},
 				{
-					"color": "#767676",
+					"color": "#6e6e6e",
 					"name": "Contrast 3",
 					"slug": "contrast-3"
 				},
@@ -44,7 +44,7 @@
 					"slug": "contrast-5"
 				},
 				{
-					"color": "#007c96",
+					"color": "#007489",
 					"name": "Accent 1",
 					"slug": "accent-1"
 				},
@@ -353,8 +353,13 @@
 		},
 		"elements": {
 			"link": {
+				":hover": {
+					"typography": {
+						"textDecoration": "none"
+					}
+				},
 				"color": {
-					"text": "currentColor"
+					"text": "var:preset|color|accent-1"
 				}
 			},
 			"heading": {
@@ -368,18 +373,176 @@
 				"typography": {
 					"fontFamily": "var:preset|font-family|accent",
 					"fontWeight": "700"
+				},
+				":hover": {
+					"color": {
+						"background": "var:preset|color|accent-1",
+						"text": "var:preset|color|base"
+					}
+				},
+				":focus": {
+					"color": {
+						"background": "var:preset|color|accent-1",
+						"text": "var:preset|color|base"
+					}
+				},
+				"color": {
+					"background": "var:preset|color|contrast",
+					"text": "var:preset|color|base"
 				}
 			}
 		},
 		"blocks": {
+			"core/archives": {
+				"elements": {
+					"link": {
+						":hover": {
+							"color": {
+								"text": "var:preset|color|accent-1"
+							}
+						},
+						"color": {
+							"text": "var:preset|color|contrast"
+						},
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				}
+			},
+			"core/categories": {
+				"elements": {
+					"link": {
+						":hover": {
+							"color": {
+								"text": "var:preset|color|accent-1"
+							}
+						},
+						"color": {
+							"text": "var:preset|color|contrast"
+						},
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				}
+			},
+			"core/comment-author-name": {
+				"elements": {
+					"link": {
+						":hover": {
+							"color": {
+								"text": "var:preset|color|accent-1"
+							}
+						},
+						"color": {
+							"text": "currentColor"
+						},
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				}
+			},
+			"core/comment-date": {
+				"elements": {
+					"link": {
+						":hover": {
+							"color": {
+								"text": "var:preset|color|accent-1"
+							}
+						},
+						"color": {
+							"text": "currentColor"
+						},
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				}
+			},
 			"core/navigation": {
+				"color": {
+					"text": "var:preset|color|contrast-3"
+				},
 				"typography": {
 					"fontFamily": "var:preset|font-family|accent"
+				}
+			},
+			"core/post-content": {
+				"typography": {
+					"fontSize": "18px"
 				}
 			},
 			"core/post-date": {
 				"typography": {
 					"fontFamily": "var:preset|font-family|accent"
+				},
+				"elements": {
+					"link": {
+						":hover": {
+							"color": {
+								"text": "var:preset|color|contrast"
+							}
+						},
+						"color": {
+							"text": "currentColor"
+						},
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				}
+			},
+			"core/post-navigation-link": {
+				"elements": {
+					"link": {
+						":hover": {
+							"color": {
+								"text": "var:preset|color|accent-1"
+							}
+						},
+						"color": {
+							"text": "var:preset|color|contrast"
+						},
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				}
+			},
+			"core/post-terms": {
+				"elements": {
+					"link": {
+						":hover": {
+							"color": {
+								"text": "var:preset|color|accent-1"
+							}
+						},
+						"color": {
+							"text": "currentColor"
+						},
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				}
+			},
+			"core/post-title": {
+				"elements": {
+					"link": {
+						":hover": {
+							"color": {
+								"text": "var:preset|color|accent-1"
+							}
+						},
+						"color": {
+							"text": "currentColor"
+						},
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
 				}
 			},
 			"core/site-title": {
@@ -392,6 +555,9 @@
 					"link": {
 						"typography": {
 							"textDecoration": "none"
+						},
+						"color": {
+							"text": "currentColor"
 						}
 					}
 				},
@@ -410,6 +576,9 @@
 					"letterSpacing": "var:custom|typography|letter-spacing|site-title",
 					"lineHeight": "1.5",
 					"textTransform": "uppercase"
+				},
+				"color": {
+					"text": "var:preset|color|contrast"
 				}
 			}
 		}

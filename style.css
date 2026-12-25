@@ -26,6 +26,39 @@ Tested up to: 7.2
 	}
 }
 
+/* SITE TITLE
+   The whole box is the link, and its colors swap on hover. */
+
+:where(.wp-block-site-title) {
+	position: relative;
+}
+
+:where(.wp-block-site-title) > a::after {
+	content: "";
+	inset: -3px; /* Covers the border. */
+	position: absolute;
+}
+
+:root .wp-block-site-title:has(> a:hover) {
+	background-color: var(--wp--preset--color--contrast);
+	border-color: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:where(.wp-block-site-title) {
+		transition: background-color .2s ease-in-out, color .2s ease-in-out;
+	}
+}
+
+/* MENU
+   Links are gray, and dark on hover and for the current page. Menus with a text color of their own keep it. */
+
+.wp-block-navigation:not(.has-text-color) .wp-block-navigation-item > a:hover,
+.wp-block-navigation:not(.has-text-color) .current-menu-item > a {
+	color: var(--wp--preset--color--contrast);
+}
+
 /* IMAGE POSTS
    In a Card with a featured image, posts with the Image format show only the photo. The title
    appears on top of it on hover and keyboard focus. */
