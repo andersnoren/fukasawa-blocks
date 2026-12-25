@@ -1,4 +1,6 @@
-Copyright (c) 2023 Vercel, in collaboration with basement.studio
+Copyright (c) 2022 Kasper Nordkvist.
+"Uncut Sans" is trademark of Kasper Nordkvist.
+https://uncut.wtf/sans-serif/uncut-sans.html
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

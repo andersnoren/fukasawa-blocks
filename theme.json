@@ -259,70 +259,70 @@
 				{
 					"fontFace": [
 						{
-							"fontFamily": "Geist",
+							"fontFamily": "Uncut Sans",
 							"fontStyle": "normal",
-							"fontWeight": "100 900",
+							"fontWeight": "300 700",
 							"src": [
-								"file:./assets/fonts/geist/geist.woff2"
+								"file:./assets/fonts/uncut-sans/uncut-sans.woff2"
 							]
 						},
 						{
-							"fontFamily": "Geist",
+							"fontFamily": "Uncut Sans",
 							"fontStyle": "italic",
-							"fontWeight": "100 900",
+							"fontWeight": "300 700",
 							"src": [
-								"file:./assets/fonts/geist/geist-italic.woff2"
+								"file:./assets/fonts/uncut-sans/uncut-sans-italic.woff2"
 							]
 						}
 					],
-					"fontFamily": "Geist, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
-					"name": "Geist",
+					"fontFamily": "\"Uncut Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Uncut Sans",
 					"slug": "body"
 				},
 				{
 					"fontFace": [
 						{
-							"fontFamily": "Geist",
+							"fontFamily": "Uncut Sans",
 							"fontStyle": "normal",
-							"fontWeight": "100 900",
+							"fontWeight": "300 700",
 							"src": [
-								"file:./assets/fonts/geist/geist.woff2"
+								"file:./assets/fonts/uncut-sans/uncut-sans.woff2"
 							]
 						},
 						{
-							"fontFamily": "Geist",
+							"fontFamily": "Uncut Sans",
 							"fontStyle": "italic",
-							"fontWeight": "100 900",
+							"fontWeight": "300 700",
 							"src": [
-								"file:./assets/fonts/geist/geist-italic.woff2"
+								"file:./assets/fonts/uncut-sans/uncut-sans-italic.woff2"
 							]
 						}
 					],
-					"fontFamily": "Geist, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
-					"name": "Geist",
+					"fontFamily": "\"Uncut Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Uncut Sans",
 					"slug": "heading"
 				},
 				{
 					"fontFace": [
 						{
-							"fontFamily": "Geist",
+							"fontFamily": "Uncut Sans",
 							"fontStyle": "normal",
-							"fontWeight": "100 900",
+							"fontWeight": "300 700",
 							"src": [
-								"file:./assets/fonts/geist/geist.woff2"
+								"file:./assets/fonts/uncut-sans/uncut-sans.woff2"
 							]
 						},
 						{
-							"fontFamily": "Geist",
+							"fontFamily": "Uncut Sans",
 							"fontStyle": "italic",
-							"fontWeight": "100 900",
+							"fontWeight": "300 700",
 							"src": [
-								"file:./assets/fonts/geist/geist-italic.woff2"
+								"file:./assets/fonts/uncut-sans/uncut-sans-italic.woff2"
 							]
 						}
 					],
-					"fontFamily": "Geist, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
-					"name": "Geist",
+					"fontFamily": "\"Uncut Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Uncut Sans",
 					"slug": "accent"
 				}
 			]
