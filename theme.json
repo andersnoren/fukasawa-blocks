@@ -650,6 +650,9 @@
 						"border": {
 							"width": "1px"
 						},
+						"color": {
+							"text": "var:preset|color|accent-1"
+						},
 						"spacing": {
 							"padding": {
 								"bottom": "0.75em",

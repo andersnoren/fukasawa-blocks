@@ -57,6 +57,12 @@ body {
 	-webkit-text-fill-color: var(--fukasawa-blocks-button-pair);
 }
 
+/* The outline is Accent 1 on Base and Base 2, like the solid buttons. The contrast is too low on other backgrounds, so
+   there, it follows the text color. The last part leaves out buttons in a light group inside the colored one. */
+:root :where(.wp-block-button.is-style-outline > .wp-block-button__link:not(.has-text-color)):is(.wp-block-button__link):where(:is(.has-background:not(.has-base-background-color, .has-base-2-background-color), .wp-block-cover) *):where(:not(:is(.has-background:not(.has-base-background-color, .has-base-2-background-color), .wp-block-cover) :is(.has-base-background-color, .has-base-2-background-color) *)) {
+	color: inherit;
+}
+
 :root {
 	--fukasawa-blocks-button-pair: var(--wp--preset--color--base);
 }
