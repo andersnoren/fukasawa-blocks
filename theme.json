@@ -259,70 +259,142 @@
 				{
 					"fontFace": [
 						{
-							"fontFamily": "SUSE",
+							"fontFamily": "IBM Plex Sans",
 							"fontStyle": "normal",
-							"fontWeight": "100 900",
+							"fontWeight": "400",
 							"src": [
-								"file:./assets/fonts/suse/suse.woff2"
+								"file:./assets/fonts/ibm-plex-sans/ibm-plex-sans-regular.woff2"
 							]
 						},
 						{
-							"fontFamily": "SUSE",
+							"fontFamily": "IBM Plex Sans",
 							"fontStyle": "italic",
-							"fontWeight": "100 900",
+							"fontWeight": "400",
 							"src": [
-								"file:./assets/fonts/suse/suse-italic.woff2"
+								"file:./assets/fonts/ibm-plex-sans/ibm-plex-sans-italic.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Sans",
+							"fontStyle": "normal",
+							"fontWeight": "600",
+							"src": [
+								"file:./assets/fonts/ibm-plex-sans/ibm-plex-sans-semibold.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Sans",
+							"fontStyle": "normal",
+							"fontWeight": "700",
+							"src": [
+								"file:./assets/fonts/ibm-plex-sans/ibm-plex-sans-bold.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Sans",
+							"fontStyle": "italic",
+							"fontWeight": "700",
+							"src": [
+								"file:./assets/fonts/ibm-plex-sans/ibm-plex-sans-bold-italic.woff2"
 							]
 						}
 					],
-					"fontFamily": "SUSE, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
-					"name": "SUSE",
+					"fontFamily": "\"IBM Plex Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "IBM Plex Sans",
 					"slug": "body"
 				},
 				{
 					"fontFace": [
 						{
-							"fontFamily": "SUSE",
+							"fontFamily": "IBM Plex Sans",
 							"fontStyle": "normal",
-							"fontWeight": "100 900",
+							"fontWeight": "400",
 							"src": [
-								"file:./assets/fonts/suse/suse.woff2"
+								"file:./assets/fonts/ibm-plex-sans/ibm-plex-sans-regular.woff2"
 							]
 						},
 						{
-							"fontFamily": "SUSE",
+							"fontFamily": "IBM Plex Sans",
 							"fontStyle": "italic",
-							"fontWeight": "100 900",
+							"fontWeight": "400",
 							"src": [
-								"file:./assets/fonts/suse/suse-italic.woff2"
+								"file:./assets/fonts/ibm-plex-sans/ibm-plex-sans-italic.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Sans",
+							"fontStyle": "normal",
+							"fontWeight": "600",
+							"src": [
+								"file:./assets/fonts/ibm-plex-sans/ibm-plex-sans-semibold.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Sans",
+							"fontStyle": "normal",
+							"fontWeight": "700",
+							"src": [
+								"file:./assets/fonts/ibm-plex-sans/ibm-plex-sans-bold.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Sans",
+							"fontStyle": "italic",
+							"fontWeight": "700",
+							"src": [
+								"file:./assets/fonts/ibm-plex-sans/ibm-plex-sans-bold-italic.woff2"
 							]
 						}
 					],
-					"fontFamily": "SUSE, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
-					"name": "SUSE",
+					"fontFamily": "\"IBM Plex Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "IBM Plex Sans",
 					"slug": "heading"
 				},
 				{
 					"fontFace": [
 						{
-							"fontFamily": "SUSE",
+							"fontFamily": "IBM Plex Sans",
 							"fontStyle": "normal",
-							"fontWeight": "100 900",
+							"fontWeight": "400",
 							"src": [
-								"file:./assets/fonts/suse/suse.woff2"
+								"file:./assets/fonts/ibm-plex-sans/ibm-plex-sans-regular.woff2"
 							]
 						},
 						{
-							"fontFamily": "SUSE",
+							"fontFamily": "IBM Plex Sans",
 							"fontStyle": "italic",
-							"fontWeight": "100 900",
+							"fontWeight": "400",
 							"src": [
-								"file:./assets/fonts/suse/suse-italic.woff2"
+								"file:./assets/fonts/ibm-plex-sans/ibm-plex-sans-italic.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Sans",
+							"fontStyle": "normal",
+							"fontWeight": "600",
+							"src": [
+								"file:./assets/fonts/ibm-plex-sans/ibm-plex-sans-semibold.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Sans",
+							"fontStyle": "normal",
+							"fontWeight": "700",
+							"src": [
+								"file:./assets/fonts/ibm-plex-sans/ibm-plex-sans-bold.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Sans",
+							"fontStyle": "italic",
+							"fontWeight": "700",
+							"src": [
+								"file:./assets/fonts/ibm-plex-sans/ibm-plex-sans-bold-italic.woff2"
 							]
 						}
 					],
-					"fontFamily": "SUSE, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
-					"name": "SUSE",
+					"fontFamily": "\"IBM Plex Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "IBM Plex Sans",
 					"slug": "accent"
 				}
 			]
@@ -364,7 +436,7 @@
 			},
 			"heading": {
 				"typography": {
-					"fontWeight": "700",
+					"fontWeight": "600",
 					"lineHeight": "1.3",
 					"fontFamily": "var:preset|font-family|heading"
 				}
@@ -372,7 +444,7 @@
 			"button": {
 				"typography": {
 					"fontFamily": "var:preset|font-family|accent",
-					"fontWeight": "700"
+					"fontWeight": "600"
 				},
 				":hover": {
 					"color": {
