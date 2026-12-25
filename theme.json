@@ -1202,7 +1202,7 @@
 					"color": "currentColor",
 					"style": "solid",
 					"width": "3px",
-					"radius": "var:preset|border-radius|small"
+					"radius": "var:preset|border-radius|medium"
 				},
 				"elements": {
 					"link": {

@@ -102,7 +102,7 @@ body {
 
 	/* The padding makes the link the same shape as the outline, so only the area inside it is clickable. */
 	:root .wp-block-site-title > a {
-		border-radius: var(--wp--preset--border-radius--small);
+		border-radius: var(--wp--preset--border-radius--medium);
 		outline: 3px solid;
 		outline-offset: -3px;
 		padding-block: 13px;
@@ -338,6 +338,7 @@ body {
 /* Block style: Large. A dark card, for a field that's the main thing on the page. */
 .wp-block-search.is-style-large .wp-block-search__inside-wrapper {
 	background-color: var(--wp--preset--color--contrast);
+	border-radius: var(--wp--preset--border-radius--medium);
 	color-scheme: dark; /* For the browser's clear button. */
 }
 
@@ -617,13 +618,13 @@ body {
 }
 
 :where(.wp-block-post.format-image) .is-style-card > .wp-block-post-featured-image img {
-	border-radius: var(--wp--preset--border-radius--small) !important;
+	border-radius: var(--wp--preset--border-radius--medium) !important;
 }
 
 :where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group {
 	align-items: center;
 	background: rgb(17 17 17 / 60%);
-	border-radius: var(--wp--preset--border-radius--small);
+	border-radius: var(--wp--preset--border-radius--medium);
 	color: #fff;
 	display: flex;
 	inset: 0;
