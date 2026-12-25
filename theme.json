@@ -358,7 +358,7 @@
 			"text": "var:preset|color|contrast"
 		},
 		"spacing": {
-			"blockGap": "var:preset|spacing|50",
+			"blockGap": "1em",
 			"padding": {
 				"top": "0",
 				"right": "0",
@@ -605,6 +605,14 @@
 					}
 				}
 			},
+			"core/columns": {
+				"spacing": {
+					"blockGap": {
+						"left": "var:preset|spacing|grid-gutter",
+						"top": "var:preset|spacing|70"
+					}
+				}
+			},
 			"core/comment-author-name": {
 				"elements": {
 					"link": {
@@ -716,6 +724,56 @@
 				}
 			},
 			"core/post-content": {
+				"elements": {
+					"h1": {
+						"spacing": {
+							"margin": {
+								"bottom": "var:preset|spacing|60",
+								"top": "var:preset|spacing|80"
+							}
+						}
+					},
+					"h2": {
+						"spacing": {
+							"margin": {
+								"bottom": "var:preset|spacing|60",
+								"top": "var:preset|spacing|80"
+							}
+						}
+					},
+					"h3": {
+						"spacing": {
+							"margin": {
+								"bottom": "var:preset|spacing|60",
+								"top": "var:preset|spacing|80"
+							}
+						}
+					},
+					"h4": {
+						"spacing": {
+							"margin": {
+								"bottom": "var:preset|spacing|50",
+								"top": "var:preset|spacing|70"
+							}
+						}
+					},
+					"h5": {
+						"spacing": {
+							"margin": {
+								"bottom": "var:preset|spacing|50",
+								"top": "var:preset|spacing|70"
+							}
+						}
+					},
+					"h6": {
+						"spacing": {
+							"margin": {
+								"bottom": "var:preset|spacing|50",
+								"top": "var:preset|spacing|70"
+							}
+						}
+					}
+				},
 				"typography": {
 					"fontSize": "18px"
 				}
