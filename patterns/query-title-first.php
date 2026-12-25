@@ -17,7 +17,7 @@
 
 <!-- wp:post-featured-image {"isLink":true} /-->
 
-<!-- wp:post-excerpt {"excerptLength":20,"style":{"typography":{"fontStyle":"italic","fontWeight":"400"}},"textColor":"contrast-2","fontSize":"x-small"} /-->
+<!-- wp:post-excerpt {"excerptLength":20,"textColor":"contrast-2","fontSize":"x-small"} /-->
 
 <!-- wp:separator {"className":"is-style-short","backgroundColor":"contrast-5"} -->
 <hr class="wp-block-separator has-text-color has-contrast-5-color has-alpha-channel-opacity has-contrast-5-background-color has-background is-style-short"/>
