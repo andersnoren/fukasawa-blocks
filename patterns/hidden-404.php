@@ -9,8 +9,8 @@
  */
 
 ?>
-<!-- wp:heading {"level":1,"fontSize":"xx-large"} -->
-<h1 class="wp-block-heading has-xx-large-font-size"><?php echo esc_html_x( 'Page not found', '404 page title', 'fukasawa-blocks' ); ?></h1>
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading"><?php echo esc_html_x( 'Page not found', '404 page title', 'fukasawa-blocks' ); ?></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->

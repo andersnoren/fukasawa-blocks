@@ -706,6 +706,15 @@
 					}
 				}
 			},
+			"core/post-comments-form": {
+				"elements": {
+					"h3": {
+						"typography": {
+							"fontSize": "var:preset|font-size|heading-5"
+						}
+					}
+				}
+			},
 			"core/post-content": {
 				"typography": {
 					"fontSize": "18px"
