@@ -63,13 +63,10 @@ Tested up to: 7.2
 /* ACCORDION MENU
    Style for vertical Navigation blocks. Submenus open in place, below their parent. */
 
+/* The title and the arrow share the first row, so the arrow stays beside a long title. */
 .wp-block-navigation.is-style-accordion.is-vertical .has-child {
-	flex-wrap: wrap;
-}
-
-/* Leaves room for the arrow, so it stays beside a long title. */
-.wp-block-navigation.is-style-accordion.is-vertical .has-child > .wp-block-navigation-item__content {
-	max-width: calc(100% - .85em);
+	display: grid;
+	grid-template-columns: auto 1fr;
 }
 
 .wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation__submenu-container {
@@ -77,8 +74,8 @@ Tested up to: 7.2
 	border: 0;
 	box-sizing: border-box;
 	color: inherit;
-	flex-basis: 100%;
 	gap: .85em;
+	grid-column: 1 / -1;
 	position: static;
 }
 
