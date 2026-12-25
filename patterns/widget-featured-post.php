@@ -15,8 +15,8 @@
 	<!-- wp:post-template {"layout":{"type":"default"}} -->
 		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
 		<div class="wp-block-group">
-			<!-- wp:heading {"fontSize":"heading-6"} -->
-			<h2 class="wp-block-heading has-heading-6-font-size"><?php echo esc_html_x( 'Featured Post', 'Widget heading', 'fukasawa-blocks' ); ?></h2>
+			<!-- wp:heading {"textColor":"contrast-3","fontSize":"heading-6"} -->
+			<h2 class="wp-block-heading has-contrast-3-color has-text-color has-heading-6-font-size"><?php echo esc_html_x( 'Featured Post', 'Widget heading', 'fukasawa-blocks' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->

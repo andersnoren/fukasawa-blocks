@@ -12,8 +12,8 @@
 ?>
 <!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Tags', 'Block name in the editor', 'fukasawa-blocks' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"fontSize":"x-small","layout":{"type":"default"}} -->
 <div class="wp-block-group has-x-small-font-size">
-	<!-- wp:heading {"fontSize":"heading-6"} -->
-	<h2 class="wp-block-heading has-heading-6-font-size"><?php echo esc_html_x( 'Tags', 'Widget heading', 'fukasawa-blocks' ); ?></h2>
+	<!-- wp:heading {"textColor":"contrast-3","fontSize":"heading-6"} -->
+	<h2 class="wp-block-heading has-contrast-3-color has-text-color has-heading-6-font-size"><?php echo esc_html_x( 'Tags', 'Widget heading', 'fukasawa-blocks' ); ?></h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:tag-cloud {"numberOfTags":15,"className":"is-style-outline"} /-->
