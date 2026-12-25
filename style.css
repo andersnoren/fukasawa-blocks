@@ -495,19 +495,15 @@ body {
    appears on top of it on hover and keyboard focus. */
 
 :where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) {
-	padding: 0;
 	position: relative;
 }
 
-:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > * {
-	margin-block: 0;
+/* The space above the image is set on the block, which only !important can override. */
+:where(.wp-block-post.format-image) .is-style-card > .wp-block-post-featured-image {
+	margin-block: 0 !important;
 }
 
-:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > :not(.wp-block-post-featured-image, .wp-block-post-title) {
-	display: none;
-}
-
-:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-post-title {
+:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group {
 	align-items: center;
 	background: rgb(17 17 17 / 60%);
 	color: #fff;
@@ -515,25 +511,29 @@ body {
 	inset: 0;
 	justify-content: center;
 	opacity: 0;
-	padding: 16px;
 	pointer-events: none; /* Clicks go to the image link below. */
 	position: absolute;
 	text-align: center;
 	z-index: 1;
 }
 
-:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image):has(:focus-visible) > .wp-block-post-title {
+:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group:not(:has(> .wp-block-post-title)),
+:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group > :not(.wp-block-post-title) {
+	display: none;
+}
+
+:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image):has(:focus-visible) > .wp-block-group {
 	opacity: 1;
 }
 
 @media (hover: hover) {
-	:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image):hover > .wp-block-post-title {
+	:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image):hover > .wp-block-group {
 		opacity: 1;
 	}
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	:where(.wp-block-post.format-image) .is-style-card > .wp-block-post-title {
+	:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group {
 		transition: opacity .15s linear;
 	}
 }
