@@ -55,8 +55,64 @@ Tested up to: 7.2
    Links are gray, and dark on hover and for the current page. Menus with a text color of their own keep it. */
 
 .wp-block-navigation:not(.has-text-color) .wp-block-navigation-item > a:hover,
+.wp-block-navigation:not(.has-text-color) .wp-block-navigation-item > button:hover,
 .wp-block-navigation:not(.has-text-color) .current-menu-item > a {
 	color: var(--wp--preset--color--contrast);
+}
+
+/* ACCORDION MENU
+   Style for vertical Navigation blocks. Submenus open in place, below their parent. */
+
+.wp-block-navigation.is-style-accordion.is-vertical .has-child {
+	flex-wrap: wrap;
+}
+
+/* Leaves room for the arrow, so it stays beside a long title. */
+.wp-block-navigation.is-style-accordion.is-vertical .has-child > .wp-block-navigation-item__content {
+	max-width: calc(100% - .85em);
+}
+
+.wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation__submenu-container {
+	background: none;
+	border: 0;
+	box-sizing: border-box;
+	color: inherit;
+	flex-basis: 100%;
+	gap: .85em;
+	position: static;
+}
+
+/* Matches the selector that WordPress opens submenus with, which sets a minimum width. */
+.wp-block-navigation.is-style-accordion.is-vertical .has-child:not(.open-always) .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ .wp-block-navigation__submenu-container,
+.wp-block-navigation.is-style-accordion.is-vertical .block-editor-block-list__block.has-child:is(.is-selected, .has-child-selected) > .wp-block-navigation__submenu-container {
+	min-width: 0;
+	padding-block-start: .85em;
+	padding-inline-start: 1.25em;
+}
+
+/* Not in the editor, where submenus show when they're selected. */
+.wp-block-navigation.is-style-accordion.is-vertical .has-child:not(.block-editor-block-list__block) > .wp-block-navigation-submenu__toggle[aria-expanded="false"] ~ .wp-block-navigation__submenu-container {
+	display: none;
+}
+
+.wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation__submenu-container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+	flex-grow: 0;
+	padding: 0;
+}
+
+/* The arrow sits in this space when the whole title is a button. */
+.wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation__submenu-container > .wp-block-navigation-item > .wp-block-navigation-submenu__toggle.wp-block-navigation-item__content {
+	padding-inline-end: .85em;
+}
+
+/* Arrows in deeper levels point down too, not to the side. */
+.wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-icon svg {
+	transform: none;
+}
+
+.wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation-submenu__toggle[aria-expanded="true"] + .wp-block-navigation__submenu-icon > svg,
+.wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation-submenu__toggle[aria-expanded="true"] > svg {
+	transform: rotate(180deg);
 }
 
 /* SEARCH

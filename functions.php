@@ -34,7 +34,7 @@ add_filter( 'render_block_core/post-template', 'fukasawa_blocks_masonry_fallback
 
 /**
  * Register the Masonry style for the Post Template block, and the Load more style for the
- * Pagination block. They're registered in PHP rather than as JSON style variations in /styles,
+ * Pagination block, and the Accordion style for the Navigation block. They're registered in PHP rather than as JSON style variations in /styles,
  * because WordPress skips JSON block styles with no theme.json styles.
  */
 function fukasawa_blocks_block_styles() {
@@ -50,6 +50,13 @@ function fukasawa_blocks_block_styles() {
 		array(
 			'name'  => 'load-more',
 			'label' => __( 'Load more', 'fukasawa-blocks' ),
+		)
+	);
+	register_block_style(
+		'core/navigation',
+		array(
+			'name'  => 'accordion',
+			'label' => __( 'Accordion', 'fukasawa-blocks' ),
 		)
 	);
 }
@@ -147,6 +154,39 @@ function fukasawa_blocks_load_more_query( $block_content, $block ) {
 	return $tags->get_updated_html();
 }
 add_filter( 'render_block_core/query', 'fukasawa_blocks_load_more_query', 10, 2 );
+
+/**
+ * Accordion menus: submenus open and close only with their button. WordPress also opens them on
+ * hover, and closes them when the focus leaves, which would make the content below jump. The
+ * submenu with the current page starts open.
+ */
+function fukasawa_blocks_accordion_menu( $block_content, $block ) {
+	$classes = explode( ' ', $block['attrs']['className'] ?? '' );
+	if ( ! in_array( 'is-style-accordion', $classes, true ) ) {
+		return $block_content;
+	}
+
+	$tags = new WP_HTML_Tag_Processor( $block_content );
+	while ( $tags->next_tag( array( 'class_name' => 'has-child' ) ) ) {
+		foreach ( array( 'focusout', 'pointerenter', 'pointerleave' ) as $event ) {
+			$tags->remove_attribute( 'data-wp-on--' . $event );
+		}
+
+		if ( $tags->has_class( 'current-menu-ancestor' ) || $tags->has_class( 'current-menu-item' ) ) {
+			$context = json_decode( (string) $tags->get_attribute( 'data-wp-context' ), true );
+			if ( isset( $context['submenuOpenedBy'] ) ) {
+				$context['submenuOpenedBy']['click'] = true;
+				$tags->set_attribute( 'data-wp-context', wp_json_encode( $context ) );
+				if ( $tags->next_tag( array( 'class_name' => 'wp-block-navigation-submenu__toggle' ) ) ) {
+					$tags->set_attribute( 'aria-expanded', 'true' );
+				}
+			}
+		}
+	}
+
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/navigation', 'fukasawa_blocks_accordion_menu', 10, 2 );
 
 /**
  * Load the stylesheet on the front end and in the editor.
