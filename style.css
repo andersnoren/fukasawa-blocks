@@ -33,6 +33,13 @@ body {
 	-webkit-font-smoothing: antialiased;
 }
 
+/* HEADINGS
+   Evens out the length of the lines, so a title doesn't end with a single word on the last line. */
+
+:where(h1, h2, h3, h4, h5, h6, [class*="has-heading-"]) {
+	text-wrap: balance;
+}
+
 /* MASONRY
    Uses the browser's own masonry (Grid Lanes) where it's supported. Other browsers get the
    fallback script in assets/js/masonry-fallback.js, which only loads when this test fails. */
