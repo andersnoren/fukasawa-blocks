@@ -17,6 +17,9 @@
 				"bottom": "var:preset|spacing|50",
 				"left": "var:preset|spacing|50"
 			}
+		},
+		"border": {
+			"radius": "var:preset|border-radius|small"
 		}
 	}
 }

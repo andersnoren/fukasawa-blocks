@@ -68,6 +68,7 @@ body {
 
 	/* The padding makes the link the same shape as the outline, so only the area inside it is clickable. */
 	:root .wp-block-site-title > a {
+		border-radius: var(--wp--preset--border-radius--small);
 		outline: 2px solid;
 		outline-offset: -2px;
 		padding-block: 12px;
@@ -498,14 +499,19 @@ body {
 	position: relative;
 }
 
-/* The space above the image is set on the block, which only !important can override. */
+/* The image's space and corners are set on the block, which only !important can override. */
 :where(.wp-block-post.format-image) .is-style-card > .wp-block-post-featured-image {
 	margin-block: 0 !important;
+}
+
+:where(.wp-block-post.format-image) .is-style-card > .wp-block-post-featured-image img {
+	border-radius: var(--wp--preset--border-radius--small) !important;
 }
 
 :where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group {
 	align-items: center;
 	background: rgb(17 17 17 / 60%);
+	border-radius: var(--wp--preset--border-radius--small);
 	color: #fff;
 	display: flex;
 	inset: 0;

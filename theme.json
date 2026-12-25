@@ -335,8 +335,18 @@
 			"radiusSizes": [
 				{
 					"name": "Small",
-					"size": "0px",
+					"size": "3px",
 					"slug": "small"
+				},
+				{
+					"name": "Medium",
+					"size": "6px",
+					"slug": "medium"
+				},
+				{
+					"name": "Large",
+					"size": "12px",
+					"slug": "large"
 				}
 			]
 		}
@@ -595,6 +605,23 @@
 					}
 				}
 			},
+			"core/cover": {
+				"border": {
+					"radius": "var:preset|border-radius|small"
+				}
+			},
+			"core/image": {
+				"border": {
+					"radius": "var:preset|border-radius|small"
+				},
+				"variations": {
+					"rounded": {
+						"border": {
+							"radius": "9999px"
+						}
+					}
+				}
+			},
 			"core/latest-comments": {
 				"spacing": {
 					"padding": {
@@ -761,7 +788,8 @@
 				"border": {
 					"color": "currentColor",
 					"style": "solid",
-					"width": "2px"
+					"width": "2px",
+					"radius": "var:preset|border-radius|small"
 				},
 				"elements": {
 					"link": {
