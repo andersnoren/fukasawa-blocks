@@ -335,9 +335,23 @@ body {
 	color: var(--wp--preset--color--accent-1);
 }
 
-/* Block style: Large. A card, for a field that's the main thing on the page. */
+/* Block style: Large. A dark card, for a field that's the main thing on the page. */
 .wp-block-search.is-style-large .wp-block-search__inside-wrapper {
-	background-color: var(--wp--preset--color--base);
+	background-color: var(--wp--preset--color--contrast);
+	color-scheme: dark; /* For the browser's clear button. */
+}
+
+.wp-block-search.is-style-large .wp-block-search__inside-wrapper :is(.wp-block-search__input, .wp-block-search__button) {
+	color: var(--wp--preset--color--base);
+}
+
+.wp-block-search.is-style-large .wp-block-search__input::placeholder {
+	color: var(--wp--preset--color--contrast-5);
+}
+
+.wp-block-search.is-style-large .wp-block-search__inside-wrapper .wp-block-search__button:is(:hover, :focus-visible) {
+	background-color: color-mix(in srgb, var(--wp--preset--color--base) 12%, transparent);
+	color: var(--wp--preset--color--base);
 }
 
 .wp-block-search.is-style-large .wp-block-search__button svg {
