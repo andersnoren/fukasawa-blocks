@@ -341,12 +341,12 @@
 			"radiusSizes": [
 				{
 					"name": "Small",
-					"size": "3px",
+					"size": "6px",
 					"slug": "small"
 				},
 				{
 					"name": "Medium",
-					"size": "6px",
+					"size": "8px",
 					"slug": "medium"
 				},
 				{
@@ -1202,7 +1202,7 @@
 					"color": "currentColor",
 					"style": "solid",
 					"width": "3px",
-					"radius": "var:preset|border-radius|medium"
+					"radius": "var:preset|border-radius|small"
 				},
 				"elements": {
 					"link": {
