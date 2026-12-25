@@ -636,6 +636,25 @@ body {
 	width: 1.125em;
 }
 
+/* POST NAVIGATION
+   Block style: Label above title. The label gets the Heading 6 typography from functions.php. In the editor, the label
+   and the title are separate links. */
+
+/* WordPress prints an empty block when there's no previous or next post, so the other one keeps its place. */
+.wp-block-post-navigation-link.is-style-label-above {
+	flex: 1 1 0;
+}
+
+.is-style-label-above > a,
+.is-style-label-above :is(.post-navigation-link__label, .post-navigation-link__title) {
+	display: block;
+}
+
+.is-style-label-above :is(.post-navigation-link__label, a.block-editor-rich-text__editable) {
+	color: var(--wp--preset--color--contrast-3);
+	margin-bottom: .5em;
+}
+
 /* COMMENTS */
 
 .wp-block-comment-template li > ol {

@@ -59,6 +59,13 @@ function fukasawa_blocks_block_styles() {
 		)
 	);
 	register_block_style(
+		'core/post-navigation-link',
+		array(
+			'name'  => 'label-above',
+			'label' => __( 'Label above title', 'fukasawa-blocks' ),
+		)
+	);
+	register_block_style(
 		'core/post-comments-link',
 		array(
 			'name'  => 'icon-count',
@@ -345,9 +352,9 @@ add_action( 'enqueue_block_assets', 'fukasawa_blocks_editor_masonry_fallback' );
  *
  * Elements with a .has-heading-{level}-font-size class get the typography of that heading level from the global
  * styles (theme.json merged with changes made in the Site Editor), except the font size, which the class sets. The
- * Details summary gets the Heading 6 typography, font size included, and the header cells of tables and calendars
- * and the calendar caption get it except the font size. The styles are generated, so they stay in sync when the
- * heading styles change.
+ * Details summary and the label in the post navigation get the Heading 6 typography, font size included. The header
+ * cells of tables and calendars and the calendar caption get it except the font size. The styles are generated, so
+ * they stay in sync when the heading styles change.
  */
 function fukasawa_blocks_heading_font_size_styles() {
 
@@ -362,7 +369,7 @@ function fukasawa_blocks_heading_font_size_styles() {
 		$rules      = array( ':root :where(.has-heading-' . $level . '-font-size)' => $no_size );
 
 		if ( 6 === $level ) {
-			$rules[':root :where(.wp-block-details summary)'] = $typography;
+			$rules[':root :where(.wp-block-details summary, .is-style-label-above .post-navigation-link__label, .is-style-label-above > a.block-editor-rich-text__editable)'] = $typography;
 
 			// The calendar header cells need a stronger selector than :where(), to override the font weight from Core.
 			$rules[':root :where(.wp-block-calendar caption, .wp-block-table th), .wp-block-calendar table th'] = $no_size;
