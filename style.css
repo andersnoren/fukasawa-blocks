@@ -34,7 +34,8 @@ body {
 /* SITE TITLE
    The outline follows the width of each line. Firefox draws outlines around each line separately, so it
    keeps the regular border from theme.json, and so does a title that isn't a link.
-   The whole box is the link, and its colors swap on hover and focus. */
+   On hover and focus, the box is filled and the text changes color. The text is in a span (see functions.php),
+   so the outline keeps its color. The span isn't there in the editor, where the title is a text field. */
 
 :where(.wp-block-site-title) {
 	position: relative;
@@ -53,9 +54,11 @@ body {
 	position: absolute;
 }
 
-:root .wp-block-site-title:has(> a:is(:hover, :focus-visible)) {
+:root .wp-block-site-title:has(> a:is(:hover, :focus-visible) > span) {
 	background-color: var(--wp--preset--color--contrast);
-	border-color: var(--wp--preset--color--contrast);
+}
+
+:root .wp-block-site-title > a:is(:hover, :focus-visible) > span {
 	color: var(--wp--preset--color--base);
 }
 
@@ -79,14 +82,12 @@ body {
 		content: none;
 	}
 
-	:root .wp-block-site-title:has(> a:is(:hover, :focus-visible)) {
+	:root .wp-block-site-title:has(> a:is(:hover, :focus-visible) > span) {
 		background-color: transparent;
-		border-color: transparent;
 	}
 
-	:root .wp-block-site-title > a:is(:hover, :focus-visible) {
+	:root .wp-block-site-title > a:is(:hover, :focus-visible):has(> span) {
 		background-color: var(--wp--preset--color--contrast);
-		outline-color: var(--wp--preset--color--contrast);
 	}
 
 	/* Fading from a solid color, as see-through lines would show where they overlap. */
@@ -101,12 +102,13 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.wp-block-site-title {
-		transition: background-color .15s ease-in-out, border-color .15s ease-in-out, color .15s ease-in-out;
+	.wp-block-site-title,
+	.wp-block-site-title > a {
+		transition: background-color .15s ease-in-out;
 	}
 
-	.wp-block-site-title > a {
-		transition: background-color .15s ease-in-out, outline-color .15s ease-in-out;
+	.wp-block-site-title > a > span {
+		transition: color .15s ease-in-out;
 	}
 }
 
@@ -205,8 +207,8 @@ body {
 }
 
 .wp-block-search__button-inside .wp-block-search__inside-wrapper {
-	background-color: var(--wp--preset--color--base);
-	border: 1px solid color-mix(in srgb, currentColor 59%, var(--wp--preset--color--base));
+	background-color: color-mix(in srgb, currentColor 6%, transparent); /* Works on both white and gray. */
+	border: 1px solid transparent; /* Shows on focus. */
 	border-radius: var(--wp--preset--border-radius--small);
 	padding: 4px;
 }
@@ -367,7 +369,7 @@ body {
 }
 
 .wp-block-latest-comments .wp-block-latest-comments__comment-avatar {
-	border-radius: var(--wp--preset--border-radius--small);
+	border-radius: 50%;
 	height: 3.125em;
 	width: 3.125em;
 }

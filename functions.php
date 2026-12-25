@@ -327,3 +327,34 @@ function fukasawa_blocks_pattern_categories() {
 	register_block_pattern_category( 'fukasawa-blocks-widgets', array( 'label' => _x( 'Widgets', 'Block pattern category', 'fukasawa-blocks' ) ) );
 }
 add_action( 'init', 'fukasawa_blocks_pattern_categories' );
+
+/**
+ * Get the copyright text for the credits, with the current year.
+ */
+function fukasawa_blocks_get_copyright() {
+	/* translators: %s: Current year. */
+	return sprintf( _x( '© %s', 'Copyright notice in the credits', 'fukasawa-blocks' ), wp_date( 'Y' ) );
+}
+
+/**
+ * Register a block bindings source for the copyright text, so the year stays current after the credits are edited.
+ */
+function fukasawa_blocks_register_block_bindings() {
+	register_block_bindings_source(
+		'fukasawa-blocks/copyright',
+		array(
+			'label'              => __( 'Copyright', 'fukasawa-blocks' ),
+			'get_value_callback' => 'fukasawa_blocks_get_copyright',
+		)
+	);
+}
+add_action( 'init', 'fukasawa_blocks_register_block_bindings' );
+
+/**
+ * Enqueue the script that shows the copyright text in the editor.
+ */
+function fukasawa_blocks_enqueue_block_bindings_script() {
+	wp_enqueue_script( 'fukasawa-blocks-block-bindings', get_template_directory_uri() . '/assets/js/block-bindings.js', array( 'wp-blocks' ), wp_get_theme( get_template() )->get( 'Version' ), true );
+	wp_add_inline_script( 'fukasawa-blocks-block-bindings', 'window.fukasawaBlocksBindings = ' . wp_json_encode( array( 'copyright' => fukasawa_blocks_get_copyright() ) ) . ';', 'before' );
+}
+add_action( 'enqueue_block_editor_assets', 'fukasawa_blocks_enqueue_block_bindings_script' );
