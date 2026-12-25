@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
+	"version": 3,
+	"title": "Pill",
+	"slug": "terms-pill",
+	"blockTypes": [
+		"core/post-terms"
+	],
+	"styles": {
+		"elements": {
+			"link": {
+				":focus": {
+					"color": {
+						"background": "var:preset|color|contrast",
+						"text": "var:preset|color|base"
+					}
+				},
+				":hover": {
+					"color": {
+						"background": "var:preset|color|contrast",
+						"text": "var:preset|color|base"
+					}
+				},
+				"border": {
+					"radius": "var:preset|border-radius|large"
+				},
+				"color": {
+					"background": "var:preset|color|accent-1",
+					"text": "var:preset|color|base"
+				},
+				"spacing": {
+					"padding": {
+						"bottom": "0.125em",
+						"left": "0.75em",
+						"right": "0.75em",
+						"top": "0.125em"
+					}
+				}
+			}
+		},
+		"typography": {
+			"fontWeight": "600"
+		}
+	}
+}

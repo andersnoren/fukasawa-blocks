@@ -665,6 +665,23 @@ body {
 	width: 1.125em;
 }
 
+/* Block style: Pill (styles/blocks/post-terms-pill.json) */
+.wp-block-post-terms.is-style-terms-pill {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5em;
+}
+
+.is-style-terms-pill .wp-block-post-terms__separator {
+	display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.is-style-terms-pill a {
+		transition: background-color .15s ease;
+	}
+}
+
 /* Block style: Icon and count. The icon is inside the link, so it follows the link color, and centered on the
    height of the capital letters. */
 .wp-block-post-comments-link.is-style-icon-count {
