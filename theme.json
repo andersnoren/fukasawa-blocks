@@ -130,6 +130,11 @@
 					"slug": "body-margin"
 				},
 				{
+					"name": "Box Margin",
+					"size": "max(var(--wp--preset--spacing--body-margin), min(50vw - 576px, 96px))",
+					"slug": "box-margin"
+				},
+				{
 					"name": "Box Padding",
 					"size": "max(var(--wp--preset--spacing--body-margin), min(20vw - 152px, 96px))",
 					"slug": "box-padding"
