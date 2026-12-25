@@ -11,13 +11,13 @@
 			"link": {
 				":focus": {
 					"color": {
-						"background": "var:preset|color|accent-1",
+						"background": "var:preset|color|accent",
 						"text": "var:preset|color|base"
 					}
 				},
 				":hover": {
 					"color": {
-						"background": "var:preset|color|accent-1",
+						"background": "var:preset|color|accent",
 						"text": "var:preset|color|base"
 					}
 				},
@@ -25,8 +25,8 @@
 					"radius": "var:preset|border-radius|full"
 				},
 				"color": {
-					"background": "color-mix(in srgb, var(--wp--preset--color--accent-1) 10%, transparent)",
-					"text": "var:preset|color|accent-1"
+					"background": "color-mix(in srgb, var(--wp--preset--color--accent) 10%, transparent)",
+					"text": "var:preset|color|accent"
 				},
 				"spacing": {
 					"padding": {

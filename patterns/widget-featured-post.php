@@ -15,8 +15,8 @@
 	<!-- wp:post-template {"layout":{"type":"default"}} -->
 		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 		<div class="wp-block-group">
-			<!-- wp:heading {"textColor":"contrast-3","fontSize":"heading-6"} -->
-			<h2 class="wp-block-heading has-contrast-3-color has-text-color has-heading-6-font-size"><?php echo esc_html_x( 'Featured Post', 'Widget heading', 'fukasawa-blocks' ); ?></h2>
+			<!-- wp:heading {"textColor":"contrast-2","fontSize":"heading-6"} -->
+			<h2 class="wp-block-heading has-contrast-2-color has-text-color has-heading-6-font-size"><?php echo esc_html_x( 'Featured Post', 'Widget heading', 'fukasawa-blocks' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
@@ -27,7 +27,7 @@
 
 				<!-- wp:post-excerpt {"excerptLength":20,"style":{"spacing":{"margin":{"top":"var:preset|spacing|20"}}},"fontSize":"x-small"} /-->
 
-				<!-- wp:post-date {"isLink":true,"style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}}},"textColor":"contrast-3","fontSize":"xx-small"} /-->
+				<!-- wp:post-date {"isLink":true,"style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}}},"textColor":"contrast-2","fontSize":"xx-small"} /-->
 			</div>
 			<!-- /wp:group -->
 		</div>

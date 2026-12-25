@@ -12,7 +12,7 @@
 		},
 		"color": {
 			"background": "var:preset|color|base-2",
-			"text": "var:preset|color|accent-1"
+			"text": "var:preset|color|accent"
 		},
 		"dimensions": {
 			"minWidth": "2em"

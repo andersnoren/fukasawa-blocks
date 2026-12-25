@@ -57,7 +57,7 @@ body {
 	-webkit-text-fill-color: var(--fukasawa-blocks-button-pair);
 }
 
-/* The outline is Accent 1 on Base and Base 2, like the solid buttons. The contrast is too low on other backgrounds, so
+/* The outline is Accent on Base and Base 2, like the solid buttons. The contrast is too low on other backgrounds, so
    there, it follows the text color. The last part leaves out buttons in a light group inside the colored one. */
 :root :where(.wp-block-button.is-style-outline > .wp-block-button__link:not(.has-text-color)):is(.wp-block-button__link):where(:is(.has-background:not(.has-base-background-color, .has-base-2-background-color), .wp-block-cover) *):where(:not(:is(.has-background:not(.has-base-background-color, .has-base-2-background-color), .wp-block-cover) :is(.has-base-background-color, .has-base-2-background-color) *)) {
 	color: inherit;
@@ -78,60 +78,42 @@ body {
 :where(.has-contrast-background-color):where(:not(.wp-block-button__link)) { --fukasawa-blocks-button-fill: currentColor; --fukasawa-blocks-button-pair: var(--wp--preset--color--contrast); }
 :where(.has-contrast-2-background-color):where(:not(.wp-block-button__link)) { --fukasawa-blocks-button-fill: currentColor; --fukasawa-blocks-button-pair: var(--wp--preset--color--contrast-2); }
 :where(.has-contrast-3-background-color):where(:not(.wp-block-button__link)) { --fukasawa-blocks-button-fill: currentColor; --fukasawa-blocks-button-pair: var(--wp--preset--color--contrast-3); }
-:where(.has-contrast-4-background-color):where(:not(.wp-block-button__link)) { --fukasawa-blocks-button-fill: currentColor; --fukasawa-blocks-button-pair: var(--wp--preset--color--contrast-4); }
-:where(.has-contrast-5-background-color):where(:not(.wp-block-button__link)) { --fukasawa-blocks-button-fill: currentColor; --fukasawa-blocks-button-pair: var(--wp--preset--color--contrast-5); }
-:where(.has-accent-1-background-color):where(:not(.wp-block-button__link)) { --fukasawa-blocks-button-fill: currentColor; --fukasawa-blocks-button-pair: var(--wp--preset--color--accent-1); }
-:where(.has-accent-2-background-color):where(:not(.wp-block-button__link)) { --fukasawa-blocks-button-fill: currentColor; --fukasawa-blocks-button-pair: var(--wp--preset--color--accent-2); }
+:where(.has-accent-background-color):where(:not(.wp-block-button__link)) { --fukasawa-blocks-button-fill: currentColor; --fukasawa-blocks-button-pair: var(--wp--preset--color--accent); }
 
-/* Buttons with a text color of their own. Accent 2 has too little contrast to be filled. */
-:where(.wp-block-button__link):where(.has-contrast-color, .has-contrast-2-color, .has-contrast-3-color, .has-accent-1-color) {
+/* Buttons with a text color of their own. */
+:where(.wp-block-button__link):where(.has-contrast-color, .has-contrast-2-color, .has-accent-color) {
 	--fukasawa-blocks-button-fill: currentColor;
 	--fukasawa-blocks-button-pair: var(--wp--preset--color--base);
 }
 
-:where(.wp-block-button__link):where(.has-base-color, .has-base-2-color, .has-contrast-4-color, .has-contrast-5-color) {
+:where(.wp-block-button__link):where(.has-base-color, .has-base-2-color, .has-contrast-3-color) {
 	--fukasawa-blocks-button-fill: currentColor;
 	--fukasawa-blocks-button-pair: var(--wp--preset--color--contrast);
 }
 
-:where(.wp-block-button__link):where(.has-accent-2-color) {
-	--fukasawa-blocks-button-fill: transparent;
-	--fukasawa-blocks-button-pair: currentColor;
-}
-
 /* Solid buttons without colors of their own, where the default colors would blend in with the background. The last part
    of the selectors leaves out buttons in a group with another background, inside the colored one. */
-:root :is(.wp-element-button, .wp-block-button__link):where(:not(.has-background, .has-text-color, .wp-block-search__button, .is-style-outline > *)):where(:is(.has-contrast-background-color, .has-contrast-2-background-color, .has-contrast-3-background-color, .has-accent-1-background-color) *):where(:not(:is(.has-contrast-background-color, .has-contrast-2-background-color, .has-contrast-3-background-color, .has-accent-1-background-color) :is(.has-background:not(.has-contrast-background-color, .has-contrast-2-background-color, .has-contrast-3-background-color, .has-accent-1-background-color), .wp-block-cover) *)) {
+:root :is(.wp-element-button, .wp-block-button__link):where(:not(.has-background, .has-text-color, .wp-block-search__button, .is-style-outline > *)):where(:is(.has-contrast-background-color, .has-contrast-2-background-color, .has-accent-background-color) *):where(:not(:is(.has-contrast-background-color, .has-contrast-2-background-color, .has-accent-background-color) :is(.has-background:not(.has-contrast-background-color, .has-contrast-2-background-color, .has-accent-background-color), .wp-block-cover) *)) {
 	background-color: var(--wp--preset--color--base);
 	color: var(--fukasawa-blocks-button-pair);
 }
 
-:root :is(.wp-element-button, .wp-block-button__link):where(:not(.has-background, .has-text-color, .wp-block-search__button, .is-style-outline > *)):where(:is(.has-contrast-background-color, .has-contrast-2-background-color, .has-contrast-3-background-color, .has-accent-1-background-color) *):where(:not(:is(.has-contrast-background-color, .has-contrast-2-background-color, .has-contrast-3-background-color, .has-accent-1-background-color) :is(.has-background:not(.has-contrast-background-color, .has-contrast-2-background-color, .has-contrast-3-background-color, .has-accent-1-background-color), .wp-block-cover) *)):is(:hover, :focus-visible) {
-	background-color: var(--wp--preset--color--contrast-5);
-	color: var(--wp--preset--color--contrast);
-}
-
-:root :is(.wp-element-button, .wp-block-button__link):where(:not(.has-background, .has-text-color, .wp-block-search__button, .is-style-outline > *)):where(.has-accent-2-background-color *):where(:not(.has-accent-2-background-color :is(.has-background, .wp-block-cover) *)) {
-	background-color: var(--wp--preset--color--contrast);
-	color: var(--wp--preset--color--base);
-}
-
-:root :is(.wp-element-button, .wp-block-button__link):where(:not(.has-background, .has-text-color, .wp-block-search__button, .is-style-outline > *)):where(.has-accent-2-background-color *):where(:not(.has-accent-2-background-color :is(.has-background, .wp-block-cover) *)):is(:hover, :focus-visible) {
-	background-color: var(--wp--preset--color--base);
+:root :is(.wp-element-button, .wp-block-button__link):where(:not(.has-background, .has-text-color, .wp-block-search__button, .is-style-outline > *)):where(:is(.has-contrast-background-color, .has-contrast-2-background-color, .has-accent-background-color) *):where(:not(:is(.has-contrast-background-color, .has-contrast-2-background-color, .has-accent-background-color) :is(.has-background:not(.has-contrast-background-color, .has-contrast-2-background-color, .has-accent-background-color), .wp-block-cover) *)):is(:hover, :focus-visible) {
+	background-color: var(--wp--preset--color--contrast-3);
 	color: var(--wp--preset--color--contrast);
 }
 
 /* Solid buttons with a background color of their own. Only !important can override the preset classes. */
 :where(.wp-block-button:not(.is-style-outline)) > .wp-block-button__link.has-contrast-background-color:where(:not(.has-text-color), .has-base-color):is(:hover, :focus-visible) {
-	background-color: var(--wp--preset--color--accent-1) !important;
+	background-color: var(--wp--preset--color--accent) !important;
 }
 
-:where(.wp-block-button:not(.is-style-outline)) > .wp-block-button__link.has-accent-1-background-color:where(:not(.has-text-color), .has-base-color):is(:hover, :focus-visible) {
+:where(.wp-block-button:not(.is-style-outline)) > .wp-block-button__link.has-accent-background-color:where(:not(.has-text-color), .has-base-color):is(:hover, :focus-visible) {
 	background-color: var(--wp--preset--color--contrast) !important;
 }
 
-:where(.wp-block-button:not(.is-style-outline)) > .wp-block-button__link:is(.has-base-background-color, .has-base-2-background-color):where(.has-contrast-color, .has-contrast-2-color):is(:hover, :focus-visible) {
-	background-color: var(--wp--preset--color--contrast-5) !important;
+:where(.wp-block-button:not(.is-style-outline)) > .wp-block-button__link:is(.has-base-background-color, .has-base-2-background-color):where(.has-contrast-color):is(:hover, :focus-visible) {
+	background-color: var(--wp--preset--color--contrast-3) !important;
 }
 
 /* MASONRY
@@ -235,7 +217,7 @@ body {
 .wp-block-navigation:not(.has-text-color) .wp-block-navigation-item > a:hover,
 .wp-block-navigation:not(.has-text-color) .wp-block-navigation-item > button:hover,
 .wp-block-navigation:not(.has-text-color) .current-menu-item > a {
-	color: var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--accent);
 }
 
 /* ACCORDION MENU
@@ -262,7 +244,7 @@ body {
 /* Matches the selector that WordPress opens submenus with, which sets a minimum width. */
 .wp-block-navigation.is-style-accordion.is-vertical .has-child:not(.open-always) .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ .wp-block-navigation__submenu-container,
 .wp-block-navigation.is-style-accordion.is-vertical .block-editor-block-list__block.has-child:is(.is-selected, .has-child-selected) > .wp-block-navigation__submenu-container {
-	border-inline-start: 1px solid var(--wp--preset--color--contrast-5);
+	border-inline-start: 1px solid var(--wp--preset--color--contrast-3);
 	margin-block-start: var(--wp--preset--spacing--20);
 	min-width: 0;
 	padding-block-start: 0;
@@ -373,7 +355,7 @@ body {
 }
 
 .wp-block-search__button-inside .wp-block-search__inside-wrapper {
-	background-color: color-mix(in srgb, var(--wp--preset--color--contrast-4) 14%, transparent); /* Works on both Base and Base 2. */
+	background-color: color-mix(in srgb, var(--wp--preset--color--contrast) 8%, transparent); /* Works on both Base and Base 2. */
 	border: 1px solid transparent; /* Shows on focus. */
 	border-radius: var(--wp--preset--border-radius--small);
 	padding: 4px;
@@ -385,8 +367,8 @@ body {
 }
 
 .wp-block-search__button-inside .wp-block-search__inside-wrapper:focus-within {
-	border-color: var(--wp--preset--color--accent-1);
-	box-shadow: 0 0 0 3px color-mix(in srgb, var(--wp--preset--color--accent-1) 25%, transparent);
+	border-color: var(--wp--preset--color--accent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--wp--preset--color--accent) 25%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -411,14 +393,14 @@ body {
 .wp-block-search__button-inside .wp-block-search__inside-wrapper .wp-block-search__button {
 	background: transparent;
 	border-radius: calc(var(--wp--preset--border-radius--small) - 2px);
-	color: var(--wp--preset--color--contrast-3);
+	color: var(--wp--preset--color--contrast-2);
 	margin-inline-start: 0;
 	padding: 0 calc(.75em - 4px);
 }
 
 .wp-block-search__button-inside .wp-block-search__inside-wrapper .wp-block-search__button:is(:hover, :focus-visible) {
-	background-color: color-mix(in srgb, var(--wp--preset--color--accent-1) 12%, transparent);
-	color: var(--wp--preset--color--accent-1);
+	background-color: color-mix(in srgb, var(--wp--preset--color--accent) 12%, transparent);
+	color: var(--wp--preset--color--accent);
 }
 
 /* Block style: Large. A dark card, for a field that's the main thing on the page. */
@@ -433,7 +415,7 @@ body {
 }
 
 .wp-block-search.is-style-large .wp-block-search__input::placeholder {
-	color: var(--wp--preset--color--contrast-5);
+	color: var(--wp--preset--color--contrast-3);
 }
 
 .wp-block-search.is-style-large .wp-block-search__inside-wrapper .wp-block-search__button:is(:hover, :focus-visible) {
@@ -469,7 +451,7 @@ body {
 
 .is-style-separated li + li,
 .is-style-separated ul > li:first-child {
-	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast-5) 60%, transparent);
+	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast-3) 60%, transparent);
 	margin-top: .5em;
 	padding-top: .5em;
 }
@@ -487,7 +469,7 @@ body {
 }
 
 .is-style-separated-clickable > li + li {
-	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast-5) 60%, transparent);
+	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast-3) 60%, transparent);
 	margin-top: .5em;
 	padding-top: .5em;
 }
@@ -503,7 +485,7 @@ body {
 }
 
 .is-style-separated-clickable > li .wp-block-term-name a:focus-visible::after {
-	outline: 2px solid var(--wp--preset--color--accent-1);
+	outline: 2px solid var(--wp--preset--color--accent);
 	outline-offset: 2px;
 }
 
@@ -542,7 +524,7 @@ body {
 }
 
 .wp-block-post-template.is-style-clickable-posts > .wp-block-post .wp-block-post-title a:focus-visible::after {
-	outline: 2px solid var(--wp--preset--color--accent-1);
+	outline: 2px solid var(--wp--preset--color--accent);
 	outline-offset: 2px;
 }
 
@@ -554,7 +536,7 @@ body {
 
 /* Posts without a featured image get an empty figure (see functions.php). */
 .wp-block-post-featured-image.is-style-placeholder.is-placeholder {
-	background-color: var(--wp--preset--color--contrast-5);
+	background-color: var(--wp--preset--color--contrast-3);
 	border-radius: var(--wp--preset--border-radius--small);
 }
 
@@ -626,7 +608,7 @@ body {
 }
 
 .wp-block-calendar table:not(.has-text-color) :is(th, td) {
-	border-color: var(--wp--preset--color--contrast-5);
+	border-color: var(--wp--preset--color--contrast-3);
 }
 
 .wp-block-calendar table:not(.has-background) th {
@@ -901,7 +883,7 @@ body {
 
 .is-style-image-arrow .post-navigation-link__image {
 	aspect-ratio: 4 / 3;
-	background-color: var(--wp--preset--color--contrast-5); /* Shows when the post has no featured image. */
+	background-color: var(--wp--preset--color--contrast-3); /* Shows when the post has no featured image. */
 	border-radius: var(--wp--preset--border-radius--small);
 	grid-row: span 2;
 	height: auto;
@@ -910,7 +892,7 @@ body {
 }
 
 .is-style-image-arrow :is(.post-navigation-link__label, a.block-editor-rich-text__editable) {
-	color: var(--wp--preset--color--contrast-3);
+	color: var(--wp--preset--color--contrast-2);
 	margin-bottom: .5em;
 }
 
@@ -976,7 +958,7 @@ body {
 }
 
 .is-style-comments-separated li:where(:not(.wp-block-comment-content li)) > :first-child {
-	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast-5) 60%, transparent);
+	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast-3) 60%, transparent);
 	padding-inline-start: var(--indent, 0px);
 	padding-top: var(--wp--preset--spacing--60);
 }

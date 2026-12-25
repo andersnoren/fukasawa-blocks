@@ -20,13 +20,8 @@
 				},
 				{
 					"color": "#027598",
-					"name": "Accent 1",
-					"slug": "accent-1"
-				},
-				{
-					"color": "#019ebd",
-					"name": "Accent 2",
-					"slug": "accent-2"
+					"name": "Accent",
+					"slug": "accent"
 				},
 				{
 					"color": "#eff1f3",
@@ -34,24 +29,14 @@
 					"slug": "base-2"
 				},
 				{
-					"color": "#354349",
+					"color": "#536167",
 					"name": "Contrast 2",
 					"slug": "contrast-2"
 				},
 				{
-					"color": "#536167",
+					"color": "#d0d5d7",
 					"name": "Contrast 3",
 					"slug": "contrast-3"
-				},
-				{
-					"color": "#818f95",
-					"name": "Contrast 4",
-					"slug": "contrast-4"
-				},
-				{
-					"color": "#d0d5d7",
-					"name": "Contrast 5",
-					"slug": "contrast-5"
 				}
 			]
 		},
@@ -394,7 +379,7 @@
 					}
 				},
 				"color": {
-					"text": "var:preset|color|accent-1"
+					"text": "var:preset|color|accent"
 				}
 			},
 			"heading": {
@@ -500,7 +485,7 @@
 					}
 				},
 				"color": {
-					"background": "var:preset|color|accent-1",
+					"background": "var:preset|color|accent",
 					"text": "var:preset|color|base"
 				},
 				"border": {
@@ -509,7 +494,7 @@
 			},
 			"caption": {
 				"color": {
-					"text": "var:preset|color|contrast-3"
+					"text": "var:preset|color|contrast-2"
 				},
 				"spacing": {
 					"margin": {
@@ -525,17 +510,17 @@
 			"textInput": {
 				"::placeholder": {
 					"color": {
-						"text": "var:preset|color|contrast-3"
+						"text": "var:preset|color|contrast-2"
 					}
 				},
 				":focus": {
 					"border": {
-						"color": "var:preset|color|accent-1"
+						"color": "var:preset|color|accent"
 					},
 					"outline": {
 						"style": "none"
 					},
-					"shadow": "0 0 0 3px color-mix(in srgb, var(--wp--preset--color--accent-1) 25%, transparent)"
+					"shadow": "0 0 0 3px color-mix(in srgb, var(--wp--preset--color--accent) 25%, transparent)"
 				},
 				"border": {
 					"color": "color-mix(in srgb, currentColor 59%, var(--wp--preset--color--base))",
@@ -545,7 +530,7 @@
 				},
 				"color": {
 					"background": "var:preset|color|base",
-					"text": "var:preset|color|contrast-2"
+					"text": "var:preset|color|contrast"
 				},
 				"spacing": {
 					"margin": {
@@ -571,12 +556,12 @@
 			"select": {
 				":focus": {
 					"border": {
-						"color": "var:preset|color|accent-1"
+						"color": "var:preset|color|accent"
 					},
 					"outline": {
 						"style": "none"
 					},
-					"shadow": "0 0 0 3px color-mix(in srgb, var(--wp--preset--color--accent-1) 25%, transparent)"
+					"shadow": "0 0 0 3px color-mix(in srgb, var(--wp--preset--color--accent) 25%, transparent)"
 				},
 				"border": {
 					"color": "color-mix(in srgb, currentColor 59%, var(--wp--preset--color--base))",
@@ -586,7 +571,7 @@
 				},
 				"color": {
 					"background": "var:preset|color|base",
-					"text": "var:preset|color|contrast-2"
+					"text": "var:preset|color|contrast"
 				},
 				"dimensions": {
 					"width": "100%"
@@ -619,7 +604,7 @@
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var:preset|color|accent-1"
+								"text": "var:preset|color|accent"
 							}
 						},
 						"color": {
@@ -651,7 +636,7 @@
 							"width": "1px"
 						},
 						"color": {
-							"text": "var:preset|color|accent-1"
+							"text": "var:preset|color|accent"
 						},
 						"spacing": {
 							"padding": {
@@ -692,7 +677,7 @@
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var:preset|color|accent-1"
+								"text": "var:preset|color|accent"
 							}
 						},
 						"color": {
@@ -721,7 +706,7 @@
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var:preset|color|accent-1"
+								"text": "var:preset|color|accent"
 							}
 						},
 						"color": {
@@ -743,13 +728,13 @@
 			},
 			"core/comment-date": {
 				"color": {
-					"text": "var:preset|color|contrast-3"
+					"text": "var:preset|color|contrast-2"
 				},
 				"elements": {
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var:preset|color|accent-1"
+								"text": "var:preset|color|accent"
 							}
 						},
 						"color": {
@@ -775,7 +760,7 @@
 							}
 						},
 						"color": {
-							"text": "var:preset|color|accent-1"
+							"text": "var:preset|color|accent"
 						},
 						"typography": {
 							"textDecoration": "none"
@@ -812,7 +797,7 @@
 							}
 						},
 						"color": {
-							"text": "var:preset|color|accent-1"
+							"text": "var:preset|color|accent"
 						},
 						"typography": {
 							"textDecoration": "none"
@@ -898,7 +883,7 @@
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var:preset|color|accent-1"
+								"text": "var:preset|color|accent"
 							}
 						},
 						"color": {
@@ -939,7 +924,7 @@
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var:preset|color|accent-1"
+								"text": "var:preset|color|accent"
 							}
 						},
 						"color": {
@@ -964,7 +949,7 @@
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var:preset|color|accent-1"
+								"text": "var:preset|color|accent"
 							}
 						},
 						"color": {
@@ -986,7 +971,7 @@
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var:preset|color|accent-1"
+								"text": "var:preset|color|accent"
 							}
 						},
 						"color": {
@@ -1102,7 +1087,7 @@
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var:preset|color|accent-1"
+								"text": "var:preset|color|accent"
 							}
 						},
 						"color": {
@@ -1119,7 +1104,7 @@
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var:preset|color|accent-1"
+								"text": "var:preset|color|accent"
 							}
 						},
 						"color": {
@@ -1136,7 +1121,7 @@
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var:preset|color|accent-1"
+								"text": "var:preset|color|accent"
 							}
 						},
 						"color": {
@@ -1275,7 +1260,7 @@
 						},
 						":hover": {
 							"color": {
-								"text": "var:preset|color|accent-1"
+								"text": "var:preset|color|accent"
 							}
 						}
 					}
@@ -1294,7 +1279,7 @@
 									}
 								},
 								"border": {
-									"color": "var:preset|color|contrast-5",
+									"color": "var:preset|color|contrast-3",
 									"radius": "var:preset|border-radius|small"
 								},
 								"spacing": {
@@ -1327,7 +1312,7 @@
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var:preset|color|accent-1"
+								"text": "var:preset|color|accent"
 							}
 						},
 						"color": {
