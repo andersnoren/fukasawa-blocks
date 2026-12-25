@@ -14,14 +14,24 @@
 					"slug": "base"
 				},
 				{
-					"color": "#eff1f3",
-					"name": "Base 2",
-					"slug": "base-2"
-				},
-				{
 					"color": "#111b20",
 					"name": "Contrast",
 					"slug": "contrast"
+				},
+				{
+					"color": "#027598",
+					"name": "Accent 1",
+					"slug": "accent-1"
+				},
+				{
+					"color": "#019ebd",
+					"name": "Accent 2",
+					"slug": "accent-2"
+				},
+				{
+					"color": "#eff1f3",
+					"name": "Base 2",
+					"slug": "base-2"
 				},
 				{
 					"color": "#354349",
@@ -42,16 +52,6 @@
 					"color": "#d0d5d7",
 					"name": "Contrast 5",
 					"slug": "contrast-5"
-				},
-				{
-					"color": "#027598",
-					"name": "Accent 1",
-					"slug": "accent-1"
-				},
-				{
-					"color": "#019ebd",
-					"name": "Accent 2",
-					"slug": "accent-2"
 				}
 			]
 		},

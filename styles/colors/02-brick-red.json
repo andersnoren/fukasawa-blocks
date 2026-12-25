@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
+	"version": 3,
+	"title": "Brick Red",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"color": "#ffffff",
+					"name": "Base",
+					"slug": "base"
+				},
+				{
+					"color": "#111b20",
+					"name": "Contrast",
+					"slug": "contrast"
+				},
+				{
+					"color": "#c33a31",
+					"name": "Accent 1",
+					"slug": "accent-1"
+				},
+				{
+					"color": "#e55a4e",
+					"name": "Accent 2",
+					"slug": "accent-2"
+				},
+				{
+					"color": "#eff1f3",
+					"name": "Base 2",
+					"slug": "base-2"
+				},
+				{
+					"color": "#354349",
+					"name": "Contrast 2",
+					"slug": "contrast-2"
+				},
+				{
+					"color": "#536167",
+					"name": "Contrast 3",
+					"slug": "contrast-3"
+				},
+				{
+					"color": "#818f95",
+					"name": "Contrast 4",
+					"slug": "contrast-4"
+				},
+				{
+					"color": "#d0d5d7",
+					"name": "Contrast 5",
+					"slug": "contrast-5"
+				}
+			]
+		}
+	}
+}
