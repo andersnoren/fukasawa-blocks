@@ -260,7 +260,7 @@ body {
 }
 
 .wp-block-search__button-inside .wp-block-search__inside-wrapper {
-	background-color: color-mix(in srgb, currentColor 6%, transparent); /* Works on both white and gray. */
+	background-color: color-mix(in srgb, var(--wp--preset--color--accent-1) 8%, transparent); /* Works on both Base and Base 2. */
 	border: 1px solid transparent; /* Shows on focus. */
 	border-radius: var(--wp--preset--border-radius--small);
 	padding: 4px;
