@@ -260,124 +260,70 @@
 				{
 					"fontFace": [
 						{
-							"fontFamily": "Inter",
+							"fontFamily": "Hanken Grotesk",
 							"fontStyle": "normal",
 							"fontWeight": "100 900",
 							"src": [
-								"file:./assets/fonts/inter/inter.woff2"
+								"file:./assets/fonts/hanken-grotesk/hanken-grotesk.woff2"
 							]
 						},
 						{
-							"fontFamily": "Inter",
-							"fontStyle": "normal",
-							"fontWeight": "100 900",
-							"src": [
-								"file:./assets/fonts/inter/inter-extended.woff2"
-							],
-							"unicodeRange": "U+0180-0191, U+0193-0217, U+021C-0236, U+0238-02C5, U+0370-052F, U+1E00-1E9D, U+1E9F-1FFF"
-						},
-						{
-							"fontFamily": "Inter",
+							"fontFamily": "Hanken Grotesk",
 							"fontStyle": "italic",
 							"fontWeight": "100 900",
 							"src": [
-								"file:./assets/fonts/inter/inter-italic.woff2"
+								"file:./assets/fonts/hanken-grotesk/hanken-grotesk-italic.woff2"
 							]
-						},
-						{
-							"fontFamily": "Inter",
-							"fontStyle": "italic",
-							"fontWeight": "100 900",
-							"src": [
-								"file:./assets/fonts/inter/inter-italic-extended.woff2"
-							],
-							"unicodeRange": "U+0180-0191, U+0193-0217, U+021C-0236, U+0238-02C5, U+0370-052F, U+1E00-1E9D, U+1E9F-1FFF"
 						}
 					],
-					"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
-					"name": "Inter",
+					"fontFamily": "\"Hanken Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Hanken Grotesk",
 					"slug": "body"
 				},
 				{
 					"fontFace": [
 						{
-							"fontFamily": "Inter",
+							"fontFamily": "Hanken Grotesk",
 							"fontStyle": "normal",
 							"fontWeight": "100 900",
 							"src": [
-								"file:./assets/fonts/inter/inter.woff2"
+								"file:./assets/fonts/hanken-grotesk/hanken-grotesk.woff2"
 							]
 						},
 						{
-							"fontFamily": "Inter",
-							"fontStyle": "normal",
-							"fontWeight": "100 900",
-							"src": [
-								"file:./assets/fonts/inter/inter-extended.woff2"
-							],
-							"unicodeRange": "U+0180-0191, U+0193-0217, U+021C-0236, U+0238-02C5, U+0370-052F, U+1E00-1E9D, U+1E9F-1FFF"
-						},
-						{
-							"fontFamily": "Inter",
+							"fontFamily": "Hanken Grotesk",
 							"fontStyle": "italic",
 							"fontWeight": "100 900",
 							"src": [
-								"file:./assets/fonts/inter/inter-italic.woff2"
+								"file:./assets/fonts/hanken-grotesk/hanken-grotesk-italic.woff2"
 							]
-						},
-						{
-							"fontFamily": "Inter",
-							"fontStyle": "italic",
-							"fontWeight": "100 900",
-							"src": [
-								"file:./assets/fonts/inter/inter-italic-extended.woff2"
-							],
-							"unicodeRange": "U+0180-0191, U+0193-0217, U+021C-0236, U+0238-02C5, U+0370-052F, U+1E00-1E9D, U+1E9F-1FFF"
 						}
 					],
-					"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
-					"name": "Inter",
+					"fontFamily": "\"Hanken Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Hanken Grotesk",
 					"slug": "heading"
 				},
 				{
 					"fontFace": [
 						{
-							"fontFamily": "Inter",
+							"fontFamily": "Hanken Grotesk",
 							"fontStyle": "normal",
 							"fontWeight": "100 900",
 							"src": [
-								"file:./assets/fonts/inter/inter.woff2"
+								"file:./assets/fonts/hanken-grotesk/hanken-grotesk.woff2"
 							]
 						},
 						{
-							"fontFamily": "Inter",
-							"fontStyle": "normal",
-							"fontWeight": "100 900",
-							"src": [
-								"file:./assets/fonts/inter/inter-extended.woff2"
-							],
-							"unicodeRange": "U+0180-0191, U+0193-0217, U+021C-0236, U+0238-02C5, U+0370-052F, U+1E00-1E9D, U+1E9F-1FFF"
-						},
-						{
-							"fontFamily": "Inter",
+							"fontFamily": "Hanken Grotesk",
 							"fontStyle": "italic",
 							"fontWeight": "100 900",
 							"src": [
-								"file:./assets/fonts/inter/inter-italic.woff2"
+								"file:./assets/fonts/hanken-grotesk/hanken-grotesk-italic.woff2"
 							]
-						},
-						{
-							"fontFamily": "Inter",
-							"fontStyle": "italic",
-							"fontWeight": "100 900",
-							"src": [
-								"file:./assets/fonts/inter/inter-italic-extended.woff2"
-							],
-							"unicodeRange": "U+0180-0191, U+0193-0217, U+021C-0236, U+0238-02C5, U+0370-052F, U+1E00-1E9D, U+1E9F-1FFF"
 						}
 					],
-					"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
-					"name": "Inter",
+					"fontFamily": "\"Hanken Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Hanken Grotesk",
 					"slug": "accent"
 				}
 			]
