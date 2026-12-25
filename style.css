@@ -78,18 +78,34 @@ body {
 		content: none;
 	}
 
-	/* A background on the padding would cover parts of the line above. Hard shadows are drawn behind
-	   the text, and fill the same shape as the outline. */
 	:root .wp-block-site-title:has(> a:is(:hover, :focus-visible)) {
-		--fill: var(--wp--preset--color--contrast);
 		background-color: transparent;
 		border-color: transparent;
-		filter: drop-shadow(calc(15px - var(--wp--custom--typography--letter-spacing--site-title)) 0 var(--fill)) drop-shadow(-15px 0 var(--fill)) drop-shadow(0 12px var(--fill)) drop-shadow(0 -12px var(--fill));
 	}
 
 	:root .wp-block-site-title > a:is(:hover, :focus-visible) {
-		background: var(--wp--preset--color--contrast) content-box;
-		outline-color: transparent;
+		background-color: var(--wp--preset--color--contrast);
+		outline-color: var(--wp--preset--color--contrast);
+	}
+
+	/* Fading from a solid color, as see-through lines would show where they overlap. */
+	.has-base-background-color .wp-block-site-title > a {
+		background-color: var(--wp--preset--color--base);
+	}
+
+	/* The background of a line reaches over the line above. This keeps the text in front. */
+	.wp-block-site-title > a > span {
+		position: relative;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-site-title {
+		transition: background-color .15s ease-in-out, border-color .15s ease-in-out, color .15s ease-in-out;
+	}
+
+	.wp-block-site-title > a {
+		transition: background-color .15s ease-in-out, outline-color .15s ease-in-out;
 	}
 }
 
