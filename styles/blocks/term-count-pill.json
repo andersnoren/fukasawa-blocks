@@ -8,7 +8,7 @@
 	],
 	"styles": {
 		"border": {
-			"radius": "var:preset|border-radius|large"
+			"radius": "var:preset|border-radius|full"
 		},
 		"color": {
 			"background": "var:preset|color|base-2",

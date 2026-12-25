@@ -348,6 +348,11 @@
 					"name": "Large",
 					"size": "12px",
 					"slug": "large"
+				},
+				{
+					"name": "Full",
+					"size": "9999px",
+					"slug": "full"
 				}
 			]
 		}
