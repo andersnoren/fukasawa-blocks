@@ -670,18 +670,11 @@ body {
 	-webkit-line-clamp: 2;
 }
 
-/* ARCHIVE TITLE
-   Block style: Label above. The label is added in functions.php, and gets the Heading 6 typography there. */
+/* ARCHIVE TITLE */
 
 /* Long words. */
 :where(.wp-block-query-title) {
 	overflow-wrap: anywhere;
-}
-
-.fukasawa-blocks-title-label {
-	display: block;
-	margin-block-end: .75em;
-	opacity: .7;
 }
 
 /* POST CONTENT

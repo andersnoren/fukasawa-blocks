@@ -129,13 +129,6 @@ function fukasawa_blocks_block_styles() {
 		)
 	);
 	register_block_style(
-		'core/query-title',
-		array(
-			'name'  => 'label-above',
-			'label' => __( 'Label above', 'fukasawa-blocks' ),
-		)
-	);
-	register_block_style(
 		array( 'core/archives', 'core/categories', 'core/page-list' ),
 		array(
 			'name'  => 'separated',
@@ -370,28 +363,6 @@ function fukasawa_blocks_post_navigation_image( $block_content, $block ) {
 add_filter( 'render_block_core/post-navigation-link', 'fukasawa_blocks_post_navigation_image', 10, 2 );
 
 /**
- * Turn the prefix of an archive title, like "Category:", into a label above the title in Query Title blocks with the
- * "Label above" style. The label is part of the heading, so screen readers still announce both. WordPress wraps the
- * title in a span after the prefix. Titles without a prefix don't have the span, and are left as they are.
- */
-function fukasawa_blocks_archive_title_label( $block_content, $block ) {
-
-	if ( ! str_contains( $block['attrs']['className'] ?? '', 'is-style-label-above' ) ) {
-		return $block_content;
-	}
-
-	return preg_replace_callback(
-		'/^(\s*<h[1-6]\b[^>]*>)([^<]+)(<span>)/u',
-		function ( $matches ) {
-			$label = preg_replace( '/[\s:：]+$/u', '', $matches[2] );
-			return $matches[1] . '<span class="fukasawa-blocks-title-label">' . $label . '</span> ' . $matches[3];
-		},
-		$block_content
-	) ?? $block_content;
-}
-add_filter( 'render_block_core/query-title', 'fukasawa_blocks_archive_title_label', 10, 2 );
-
-/**
  * Make the comment form title an H2 in the Heading 3 size, like the comments title. WordPress renders it as an H3,
  * which skips a level on posts without comments and without an H2 in the content.
  *
@@ -468,9 +439,9 @@ add_action( 'enqueue_block_assets', 'fukasawa_blocks_editor_masonry_fallback' );
  *
  * Elements with a .has-heading-{level}-font-size class get the typography of that heading level from the global
  * styles (theme.json merged with changes made in the Site Editor), except the font size, which the class sets. The
- * Details summary and the labels in the post navigation and archive titles get the Heading 6 typography, font size
- * included. The header cells of tables and calendars and the calendar caption get it except the font size. The styles
- * are generated, so they stay in sync when the heading styles change.
+ * Details summary and the label in the post navigation get the Heading 6 typography, font size included. The header
+ * cells of tables and calendars and the calendar caption get it except the font size. The styles are generated, so
+ * they stay in sync when the heading styles change.
  */
 function fukasawa_blocks_heading_font_size_styles() {
 
@@ -485,7 +456,7 @@ function fukasawa_blocks_heading_font_size_styles() {
 		$rules      = array( ':root :where(.has-heading-' . $level . '-font-size)' => $no_size );
 
 		if ( 6 === $level ) {
-			$rules[':root :where(.fukasawa-blocks-title-label, .wp-block-details summary, .is-style-image-arrow .post-navigation-link__label, .is-style-image-arrow > a.block-editor-rich-text__editable)'] = $typography;
+			$rules[':root :where(.wp-block-details summary, .is-style-image-arrow .post-navigation-link__label, .is-style-image-arrow > a.block-editor-rich-text__editable)'] = $typography;
 
 			// The calendar header cells need a stronger selector than :where(), to override the font weight from Core.
 			$rules[':root :where(.wp-block-calendar caption, .wp-block-table th), .wp-block-calendar table th'] = $no_size;
@@ -608,7 +579,27 @@ function fukasawa_blocks_get_copyright() {
 }
 
 /**
- * Register a block bindings source for the copyright text, so the year stays current after the credits are edited.
+ * Get the type of the current archive, like "Category" or "Month". This is the prefix that WordPress puts before
+ * archive titles, without the colon. Empty on archives without a prefix.
+ */
+function fukasawa_blocks_get_archive_type() {
+
+	$prefix     = '';
+	$get_prefix = function ( $value ) use ( &$prefix ) {
+		$prefix = $value;
+		return $value;
+	};
+
+	add_filter( 'get_the_archive_title_prefix', $get_prefix, PHP_INT_MAX );
+	get_the_archive_title();
+	remove_filter( 'get_the_archive_title_prefix', $get_prefix, PHP_INT_MAX );
+
+	return (string) preg_replace( '/[\s:：]+$/u', '', wp_strip_all_tags( $prefix ) );
+}
+
+/**
+ * Register the block bindings sources: the copyright text, so the year stays current after the credits are edited, and
+ * the type of archive, for the label above the archive title.
  */
 function fukasawa_blocks_register_block_bindings() {
 	register_block_bindings_source(
@@ -618,14 +609,36 @@ function fukasawa_blocks_register_block_bindings() {
 			'get_value_callback' => 'fukasawa_blocks_get_copyright',
 		)
 	);
+	register_block_bindings_source(
+		'fukasawa-blocks/archive-type',
+		array(
+			'label'              => __( 'Archive type', 'fukasawa-blocks' ),
+			'get_value_callback' => 'fukasawa_blocks_get_archive_type',
+		)
+	);
 }
 add_action( 'init', 'fukasawa_blocks_register_block_bindings' );
 
 /**
- * Enqueue the script that shows the copyright text in the editor.
+ * Remove the archive type paragraph on archives without one, so it doesn't leave an empty line.
+ */
+function fukasawa_blocks_hide_empty_archive_type( $block_content, $block ) {
+	$source = $block['attrs']['metadata']['bindings']['content']['source'] ?? '';
+	return 'fukasawa-blocks/archive-type' === $source && '' === fukasawa_blocks_get_archive_type() ? '' : $block_content;
+}
+add_filter( 'render_block_core/paragraph', 'fukasawa_blocks_hide_empty_archive_type', 10, 2 );
+
+/**
+ * Enqueue the script that shows the values of the block bindings sources in the editor. A template can be for any
+ * type of archive, so the archive type is a general text there.
  */
 function fukasawa_blocks_enqueue_block_bindings_script() {
+	$values = array(
+		'fukasawa-blocks/copyright'    => fukasawa_blocks_get_copyright(),
+		'fukasawa-blocks/archive-type' => __( 'Archive type', 'fukasawa-blocks' ),
+	);
+
 	wp_enqueue_script( 'fukasawa-blocks-block-bindings', get_template_directory_uri() . '/assets/js/block-bindings.js', array( 'wp-blocks' ), wp_get_theme( get_template() )->get( 'Version' ), true );
-	wp_add_inline_script( 'fukasawa-blocks-block-bindings', 'window.fukasawaBlocksBindings = ' . wp_json_encode( array( 'copyright' => fukasawa_blocks_get_copyright() ) ) . ';', 'before' );
+	wp_add_inline_script( 'fukasawa-blocks-block-bindings', 'window.fukasawaBlocksBindings = ' . wp_json_encode( $values ) . ';', 'before' );
 }
 add_action( 'enqueue_block_editor_assets', 'fukasawa_blocks_enqueue_block_bindings_script' );

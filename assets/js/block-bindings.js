@@ -6,14 +6,18 @@
 		return;
 	}
 
-	wp.blocks.registerBlockBindingsSource( {
-		name: 'fukasawa-blocks/copyright',
-		getValues: function ( args ) {
-			var values = {};
-			Object.keys( args.bindings ).forEach( function ( attribute ) {
-				values[ attribute ] = window.fukasawaBlocksBindings ? window.fukasawaBlocksBindings.copyright : '';
-			} );
-			return values;
-		},
+	var sources = window.fukasawaBlocksBindings || {};
+
+	Object.keys( sources ).forEach( function ( name ) {
+		wp.blocks.registerBlockBindingsSource( {
+			name: name,
+			getValues: function ( args ) {
+				var values = {};
+				Object.keys( args.bindings ).forEach( function ( attribute ) {
+					values[ attribute ] = sources[ name ];
+				} );
+				return values;
+			},
+		} );
 	} );
 } )();
