@@ -59,6 +59,13 @@ Tested up to: 7.2
 	color: var(--wp--preset--color--contrast);
 }
 
+/* SEARCH
+   Lets the field shrink below the browser's default width, which depends on the font and can be wider than the sidebar. */
+
+:where(.wp-block-search__input) {
+	width: 100%;
+}
+
 /* IMAGE POSTS
    In a Card with a featured image, posts with the Image format show only the photo. The title
    appears on top of it on hover and keyboard focus. */
