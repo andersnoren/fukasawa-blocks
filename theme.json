@@ -391,31 +391,67 @@
 				}
 			},
 			"h1": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|60",
+						"top": "var:preset|spacing|80"
+					}
+				},
 				"typography": {
 					"fontSize": "var:preset|font-size|heading-1"
 				}
 			},
 			"h2": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|60",
+						"top": "var:preset|spacing|80"
+					}
+				},
 				"typography": {
 					"fontSize": "var:preset|font-size|heading-2"
 				}
 			},
 			"h3": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|60",
+						"top": "var:preset|spacing|80"
+					}
+				},
 				"typography": {
 					"fontSize": "var:preset|font-size|heading-3"
 				}
 			},
 			"h4": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|50",
+						"top": "var:preset|spacing|70"
+					}
+				},
 				"typography": {
 					"fontSize": "var:preset|font-size|heading-4"
 				}
 			},
 			"h5": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|50",
+						"top": "var:preset|spacing|70"
+					}
+				},
 				"typography": {
 					"fontSize": "var:preset|font-size|heading-5"
 				}
 			},
 			"h6": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|50",
+						"top": "var:preset|spacing|70"
+					}
+				},
 				"typography": {
 					"fontSize": "var:preset|font-size|heading-6",
 					"letterSpacing": "var:custom|typography|letter-spacing|uppercase",
@@ -728,48 +764,72 @@
 					"h1": {
 						"spacing": {
 							"margin": {
-								"bottom": "var:preset|spacing|60",
-								"top": "var:preset|spacing|80"
+								"bottom": {
+									"ref": "styles.elements.h1.spacing.margin.bottom"
+								},
+								"top": {
+									"ref": "styles.elements.h1.spacing.margin.top"
+								}
 							}
 						}
 					},
 					"h2": {
 						"spacing": {
 							"margin": {
-								"bottom": "var:preset|spacing|60",
-								"top": "var:preset|spacing|80"
+								"bottom": {
+									"ref": "styles.elements.h2.spacing.margin.bottom"
+								},
+								"top": {
+									"ref": "styles.elements.h2.spacing.margin.top"
+								}
 							}
 						}
 					},
 					"h3": {
 						"spacing": {
 							"margin": {
-								"bottom": "var:preset|spacing|60",
-								"top": "var:preset|spacing|80"
+								"bottom": {
+									"ref": "styles.elements.h3.spacing.margin.bottom"
+								},
+								"top": {
+									"ref": "styles.elements.h3.spacing.margin.top"
+								}
 							}
 						}
 					},
 					"h4": {
 						"spacing": {
 							"margin": {
-								"bottom": "var:preset|spacing|50",
-								"top": "var:preset|spacing|70"
+								"bottom": {
+									"ref": "styles.elements.h4.spacing.margin.bottom"
+								},
+								"top": {
+									"ref": "styles.elements.h4.spacing.margin.top"
+								}
 							}
 						}
 					},
 					"h5": {
 						"spacing": {
 							"margin": {
-								"bottom": "var:preset|spacing|50",
-								"top": "var:preset|spacing|70"
+								"bottom": {
+									"ref": "styles.elements.h5.spacing.margin.bottom"
+								},
+								"top": {
+									"ref": "styles.elements.h5.spacing.margin.top"
+								}
 							}
 						}
 					},
 					"h6": {
 						"spacing": {
 							"margin": {
-								"bottom": "var:preset|spacing|50",
-								"top": "var:preset|spacing|70"
+								"bottom": {
+									"ref": "styles.elements.h6.spacing.margin.bottom"
+								},
+								"top": {
+									"ref": "styles.elements.h6.spacing.margin.top"
+								}
 							}
 						}
 					}

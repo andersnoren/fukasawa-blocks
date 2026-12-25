@@ -596,6 +596,13 @@ body {
 	margin-inline-end: max(0px, (100% - var(--wp--style--global--content-size)) / 2);
 }
 
+/* COMMENTS
+   Without comments, the form's title comes first in the box and doesn't need a margin above it. */
+
+:root :where(.wp-block-comments:not(:has(> .wp-block-comments-title)) > .comment-respond > .comment-reply-title) {
+	margin-top: 0;
+}
+
 /* LOAD MORE
    Style for the Pagination block. The script in assets/js/load-more.js turns the next link into a button.
    Without JavaScript, the regular pagination shows. */
