@@ -247,6 +247,249 @@ body {
 	color: var(--wp--preset--color--accent-1);
 }
 
+/* WIDGETS
+   Block styles and small fixes for the widget patterns (patterns/widget-*.php), brought over from Hemingway Blocks. */
+
+/* BLOCK STYLE: Separated items (Archives, Categories and Page List) */
+
+.is-style-separated,
+.is-style-separated ul {
+	list-style: none;
+	margin-bottom: 0;
+	padding-inline-start: 0;
+}
+
+.is-style-separated ul {
+	margin-top: .5em;
+	padding-inline-start: 1em;
+}
+
+.is-style-separated li {
+	margin-bottom: 0;
+}
+
+.is-style-separated li + li,
+.is-style-separated ul > li:first-child {
+	border-top: 1px solid var(--wp--preset--color--contrast-5);
+	margin-top: .5em;
+	padding-top: .5em;
+}
+
+/* BLOCK STYLE: Separated, clickable items */
+
+.wp-block-term-template.is-style-separated-clickable {
+	list-style: none;
+	padding-inline-start: 0;
+}
+
+.is-style-separated-clickable > li {
+	margin-bottom: 0;
+	position: relative;
+}
+
+.is-style-separated-clickable > li + li {
+	border-top: 1px solid var(--wp--preset--color--contrast-5);
+	margin-top: .5em;
+	padding-top: .5em;
+}
+
+.is-style-separated-clickable > li .wp-block-term-name a::after {
+	content: "";
+	inset: 0;
+	position: absolute;
+}
+
+.is-style-separated-clickable > li .wp-block-term-name a:focus-visible {
+	outline: none;
+}
+
+.is-style-separated-clickable > li .wp-block-term-name a:focus-visible::after {
+	outline: 2px solid var(--wp--preset--color--accent-1);
+	outline-offset: 2px;
+}
+
+.editor-styles-wrapper .is-style-separated-clickable > li .wp-block-term-name a::after {
+	content: none;
+}
+
+/* BLOCK STYLE: Make each post clickable */
+
+/* Not for posts with full content, since the overlay covers the whole post. */
+
+.wp-block-post-template.is-style-clickable-posts > .wp-block-post {
+	position: relative;
+}
+
+.wp-block-post-template.is-style-clickable-posts > .wp-block-post .wp-block-post-title a::after {
+	content: "";
+	inset: 0;
+	position: absolute;
+}
+
+.wp-block-post-template.is-style-clickable-posts > .wp-block-post :is(a, button, input):not(.wp-block-post-title a) {
+	position: relative;
+	z-index: 1;
+}
+
+.wp-block-post-template.is-style-clickable-posts > .wp-block-post .wp-block-post-title a:focus-visible {
+	outline: none;
+}
+
+.wp-block-post-template.is-style-clickable-posts > .wp-block-post .wp-block-post-title a:focus-visible::after {
+	outline: 2px solid var(--wp--preset--color--accent-1);
+	outline-offset: 2px;
+}
+
+.editor-styles-wrapper .wp-block-post-template.is-style-clickable-posts > .wp-block-post .wp-block-post-title a::after {
+	content: none;
+}
+
+/* BLOCK STYLE: Placeholder */
+
+/* Posts without a featured image get an empty figure (see functions.php). */
+.wp-block-post-featured-image.is-style-placeholder.is-placeholder {
+	background-color: var(--wp--preset--color--contrast-5);
+	border-radius: var(--wp--preset--border-radius--small);
+}
+
+.wp-block-post-featured-image.is-style-placeholder.is-placeholder > a {
+	display: block;
+	height: 100%;
+}
+
+.wp-block-post-featured-image.is-style-placeholder {
+	align-self: flex-start;
+}
+
+.wp-block-latest-comments__comment-link {
+	font-weight: 600;
+}
+
+.wp-block-latest-comments .wp-block-latest-comments__comment-avatar {
+	border-radius: var(--wp--preset--border-radius--small);
+	height: 3.125em;
+	width: 3.125em;
+}
+
+.wp-block-latest-comments.has-avatars .wp-block-latest-comments__comment {
+	align-items: center;
+	column-gap: .75em;
+	display: grid;
+	grid-template-columns: 3.125em minmax(0, 1fr);
+}
+
+.wp-block-latest-comments.has-avatars .wp-block-latest-comments__comment-avatar {
+	align-self: start;
+	margin: 0;
+}
+
+.wp-block-latest-comments.has-avatars .wp-block-latest-comments__comment .wp-block-latest-comments__comment-meta,
+.wp-block-latest-comments.has-avatars .wp-block-latest-comments__comment .wp-block-latest-comments__comment-excerpt {
+	margin-inline-start: 0;
+}
+
+.wp-block-latest-comments__comment + .wp-block-latest-comments__comment {
+	margin-top: var(--wp--preset--spacing--40);
+}
+
+.wp-block-latest-comments .wp-block-latest-comments__comment {
+	margin-bottom: 0;
+}
+
+:where(.wp-block-latest-comments:not([style*=line-height] .wp-block-latest-comments__comment-excerpt p)) {
+	line-height: inherit;
+}
+
+.wp-block-latest-comments__comment-excerpt > *:last-child {
+	margin-bottom: 0;
+}
+
+/* The block has no gap support in theme.json. */
+:root :where(.wp-block-tag-cloud.is-style-outline) {
+	gap: var(--wp--preset--spacing--20);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-tag-cloud.is-style-outline a {
+		transition: border-color .15s ease, color .15s ease;
+	}
+}
+
+.wp-block-calendar table:not(.has-text-color) {
+	color: inherit;
+}
+
+.wp-block-calendar table:not(.has-text-color) :is(th, td) {
+	border-color: var(--wp--preset--color--contrast-5);
+}
+
+.wp-block-calendar table:not(.has-background) th {
+	background: none;
+}
+
+.wp-block-calendar caption {
+	padding-bottom: 0.75em;
+}
+
+/* Relative to the X-Small size, so it scales with the block's font size. */
+.wp-block-calendar :is(caption, th) {
+	font-size: 0.875em;
+}
+
+.wp-block-calendar th,
+.wp-block-calendar td {
+	padding: 0.5em 0.25em;
+}
+
+.wp-block-calendar td {
+	font-variant-numeric: tabular-nums;
+}
+
+.wp-block-calendar .wp-calendar-nav {
+	display: flex;
+	margin-top: 0.5em;
+}
+
+.wp-block-calendar .wp-calendar-nav :is(.wp-calendar-nav-prev, .wp-calendar-nav-next) {
+	flex: 1;
+}
+
+.wp-block-calendar .wp-calendar-nav-prev {
+	text-align: start;
+}
+
+.wp-block-calendar .wp-calendar-nav-next {
+	text-align: end;
+}
+
+.wp-block-calendar table caption,
+.wp-block-calendar table th {
+	font-weight: 600;
+	letter-spacing: var(--wp--custom--typography--letter-spacing--uppercase);
+	text-transform: uppercase;
+}
+
+.wp-block-archives-dropdown label,
+.wp-block-categories-dropdown :is(label, .wp-block-categories__label) {
+	margin-bottom: .25em;
+}
+
+/* The chevron is #767676 (4:1 on inputs in every scheme), since an SVG can't use the text color. :root :where() wins over theme.json but lets plugins override. */
+:root :where(select:not([multiple], [size]:not([size="1"]))) {
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23767676' stroke-width='1.5'/%3E%3C/svg%3E");
+	background-position: right 1em center;
+	background-repeat: no-repeat;
+	background-size: .75em auto;
+	padding-right: 2.75em;
+}
+
+:root :where(select:not([multiple], [size]:not([size="1"])):dir(rtl)) {
+	background-position: left 1em center;
+	padding-left: 2.75em;
+	padding-right: 1em;
+}
+
 /* IMAGE POSTS
    In a Card with a featured image, posts with the Image format show only the photo. The title
    appears on top of it on hover and keyboard focus. */

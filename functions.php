@@ -33,9 +33,8 @@ function fukasawa_blocks_masonry_fallback( $block_content, $block ) {
 add_filter( 'render_block_core/post-template', 'fukasawa_blocks_masonry_fallback', 10, 2 );
 
 /**
- * Register the Masonry style for the Post Template block, and the Load more style for the
- * Pagination block, and the Accordion style for the Navigation block. They're registered in PHP rather than as JSON style variations in /styles,
- * because WordPress skips JSON block styles with no theme.json styles.
+ * Register the block styles that have their CSS in style.css. They're registered in PHP rather than as
+ * JSON style variations in /styles, because WordPress skips JSON block styles with no theme.json styles.
  */
 function fukasawa_blocks_block_styles() {
 	register_block_style(
@@ -57,6 +56,34 @@ function fukasawa_blocks_block_styles() {
 		array(
 			'name'  => 'accordion',
 			'label' => __( 'Accordion', 'fukasawa-blocks' ),
+		)
+	);
+	register_block_style(
+		'core/post-template',
+		array(
+			'name'  => 'clickable-posts',
+			'label' => __( 'Make each post clickable', 'fukasawa-blocks' ),
+		)
+	);
+	register_block_style(
+		'core/post-featured-image',
+		array(
+			'name'  => 'placeholder',
+			'label' => __( 'Placeholder', 'fukasawa-blocks' ),
+		)
+	);
+	register_block_style(
+		'core/term-template',
+		array(
+			'name'  => 'separated-clickable',
+			'label' => __( 'Separated, clickable items', 'fukasawa-blocks' ),
+		)
+	);
+	register_block_style(
+		array( 'core/archives', 'core/categories', 'core/page-list' ),
+		array(
+			'name'  => 'separated',
+			'label' => __( 'Separated items', 'fukasawa-blocks' ),
 		)
 	);
 }
@@ -224,3 +251,79 @@ function fukasawa_blocks_site_title_span( $block_content ) {
 	return preg_replace( '#(<a\b[^>]*>)(.*)(</a>)#s', '$1<span>$2</span>$3', $block_content );
 }
 add_filter( 'render_block_core/site-title', 'fukasawa_blocks_site_title_span' );
+
+/**
+ * Wrap the render callback of the Post Featured Image block, so a block with the Placeholder block style outputs an
+ * empty figure when the post has no featured image, instead of nothing. The figure keeps the block's aspect ratio,
+ * width, height, border and link, and the block style's stylesheet gives it a background, so lists of posts stay
+ * aligned.
+ *
+ * @param array  $args       The block type arguments.
+ * @param string $block_type The block type name, including namespace.
+ * @return array The filtered block type arguments.
+ */
+function fukasawa_blocks_featured_image_placeholder( $args, $block_type ) {
+
+	if ( 'core/post-featured-image' !== $block_type || empty( $args['render_callback'] ) ) {
+		return $args;
+	}
+
+	$render_callback = $args['render_callback'];
+
+	$args['render_callback'] = static function ( $attributes, $content, $block ) use ( $render_callback ) {
+
+		$output = call_user_func( $render_callback, $attributes, $content, $block );
+
+		if ( $output || ! isset( $block->context['postId'] ) || ! str_contains( $attributes['className'] ?? '', 'is-style-placeholder' ) ) {
+			return $output;
+		}
+
+		$border = function_exists( 'get_block_core_post_featured_image_border_attributes' ) ? get_block_core_post_featured_image_border_attributes( $attributes ) : array();
+		$styles = array( $border['style'] ?? '' );
+
+		if ( ! empty( $attributes['aspectRatio'] ) && 'auto' !== $attributes['aspectRatio'] ) {
+			$styles[] = 'aspect-ratio:' . $attributes['aspectRatio'];
+		}
+
+		foreach ( array( 'width', 'height' ) as $dimension ) {
+			if ( ! empty( $attributes[ $dimension ] ) ) {
+				$styles[] = $dimension . ':' . $attributes[ $dimension ];
+			}
+		}
+
+		$wrapper_attributes = get_block_wrapper_attributes(
+			array(
+				'aria-hidden' => 'true',
+				'class'       => trim( 'is-placeholder ' . ( $border['class'] ?? '' ) ),
+				'style'       => safecss_filter_attr( implode( ';', array_filter( $styles ) ) ),
+			)
+		);
+
+		// Link the placeholder like the image, but leave it out of the tab order and to screen readers, since the
+		// post title next to it has the same link.
+		$link = '';
+
+		if ( ! empty( $attributes['isLink'] ) ) {
+			$link = sprintf(
+				'<a href="%1$s" target="%2$s"%3$s tabindex="-1"></a>',
+				esc_url( get_the_permalink( $block->context['postId'] ) ),
+				esc_attr( $attributes['linkTarget'] ?? '_self' ),
+				! empty( $attributes['rel'] ) ? ' rel="' . esc_attr( $attributes['rel'] ) . '"' : ''
+			);
+		}
+
+		return "<figure {$wrapper_attributes}>{$link}</figure>";
+	};
+
+	return $args;
+}
+add_filter( 'register_block_type_args', 'fukasawa_blocks_featured_image_placeholder', 10, 2 );
+
+/**
+ * Register the pattern categories.
+ */
+function fukasawa_blocks_pattern_categories() {
+	register_block_pattern_category( 'fukasawa-blocks', array( 'label' => _x( 'Fukasawa Blocks', 'Block pattern category', 'fukasawa-blocks' ) ) );
+	register_block_pattern_category( 'fukasawa-blocks-widgets', array( 'label' => _x( 'Widgets', 'Block pattern category', 'fukasawa-blocks' ) ) );
+}
+add_action( 'init', 'fukasawa_blocks_pattern_categories' );

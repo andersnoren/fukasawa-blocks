@@ -1,0 +1,21 @@
+<?php
+/**
+ * Title: Calendar
+ * Slug: fukasawa-blocks/widget-calendar
+ * Description: A calendar of the current month, with links to the days you published posts. Takes its colors from where it's placed.
+ * Categories: fukasawa-blocks, fukasawa-blocks-widgets
+ * Keywords: calendar, dates, month, widget, sidebar
+ *
+ * @package Fukasawa_Blocks
+ */
+
+?>
+<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Calendar', 'Block name in the editor', 'fukasawa-blocks' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"fontSize":"x-small","layout":{"type":"default"}} -->
+<div class="wp-block-group has-x-small-font-size">
+	<!-- wp:heading {"style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.075em"}},"fontSize":"xx-small","fontFamily":"accent"} -->
+	<h2 class="wp-block-heading has-accent-font-family has-xx-small-font-size" style="letter-spacing:0.075em;text-transform:uppercase"><?php echo esc_html_x( 'Calendar', 'Widget heading', 'fukasawa-blocks' ); ?></h2>
+	<!-- /wp:heading -->
+
+	<!-- wp:calendar /-->
+</div>
+<!-- /wp:group -->
