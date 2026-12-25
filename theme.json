@@ -207,20 +207,20 @@
 				},
 				{
 					"fluid": {
-						"min": "36px",
-						"max": "50px"
+						"min": "35px",
+						"max": "46px"
 					},
 					"name": "Heading 1",
-					"size": "50px",
+					"size": "46px",
 					"slug": "heading-1"
 				},
 				{
 					"fluid": {
-						"min": "30px",
-						"max": "36px"
+						"min": "29px",
+						"max": "34px"
 					},
 					"name": "Heading 2",
-					"size": "36px",
+					"size": "34px",
 					"slug": "heading-2"
 				},
 				{
