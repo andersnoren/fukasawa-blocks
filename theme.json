@@ -259,70 +259,70 @@
 				{
 					"fontFace": [
 						{
-							"fontFamily": "DINish",
+							"fontFamily": "Schibsted Grotesk",
 							"fontStyle": "normal",
-							"fontWeight": "300 900",
+							"fontWeight": "400 900",
 							"src": [
-								"file:./assets/fonts/dinish/dinish.woff2"
+								"file:./assets/fonts/schibsted-grotesk/schibsted-grotesk.woff2"
 							]
 						},
 						{
-							"fontFamily": "DINish",
+							"fontFamily": "Schibsted Grotesk",
 							"fontStyle": "italic",
-							"fontWeight": "300 900",
+							"fontWeight": "400 900",
 							"src": [
-								"file:./assets/fonts/dinish/dinish-italic.woff2"
+								"file:./assets/fonts/schibsted-grotesk/schibsted-grotesk-italic.woff2"
 							]
 						}
 					],
-					"fontFamily": "DINish, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
-					"name": "DINish",
+					"fontFamily": "\"Schibsted Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Schibsted Grotesk",
 					"slug": "body"
 				},
 				{
 					"fontFace": [
 						{
-							"fontFamily": "DINish",
+							"fontFamily": "Schibsted Grotesk",
 							"fontStyle": "normal",
-							"fontWeight": "300 900",
+							"fontWeight": "400 900",
 							"src": [
-								"file:./assets/fonts/dinish/dinish.woff2"
+								"file:./assets/fonts/schibsted-grotesk/schibsted-grotesk.woff2"
 							]
 						},
 						{
-							"fontFamily": "DINish",
+							"fontFamily": "Schibsted Grotesk",
 							"fontStyle": "italic",
-							"fontWeight": "300 900",
+							"fontWeight": "400 900",
 							"src": [
-								"file:./assets/fonts/dinish/dinish-italic.woff2"
+								"file:./assets/fonts/schibsted-grotesk/schibsted-grotesk-italic.woff2"
 							]
 						}
 					],
-					"fontFamily": "DINish, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
-					"name": "DINish",
+					"fontFamily": "\"Schibsted Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Schibsted Grotesk",
 					"slug": "heading"
 				},
 				{
 					"fontFace": [
 						{
-							"fontFamily": "DINish",
+							"fontFamily": "Schibsted Grotesk",
 							"fontStyle": "normal",
-							"fontWeight": "300 900",
+							"fontWeight": "400 900",
 							"src": [
-								"file:./assets/fonts/dinish/dinish.woff2"
+								"file:./assets/fonts/schibsted-grotesk/schibsted-grotesk.woff2"
 							]
 						},
 						{
-							"fontFamily": "DINish",
+							"fontFamily": "Schibsted Grotesk",
 							"fontStyle": "italic",
-							"fontWeight": "300 900",
+							"fontWeight": "400 900",
 							"src": [
-								"file:./assets/fonts/dinish/dinish-italic.woff2"
+								"file:./assets/fonts/schibsted-grotesk/schibsted-grotesk-italic.woff2"
 							]
 						}
 					],
-					"fontFamily": "DINish, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
-					"name": "DINish",
+					"fontFamily": "\"Schibsted Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Schibsted Grotesk",
 					"slug": "accent"
 				}
 			]
