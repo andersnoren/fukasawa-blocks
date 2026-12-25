@@ -341,12 +341,12 @@
 			"radiusSizes": [
 				{
 					"name": "Small",
-					"size": "4px",
+					"size": "3px",
 					"slug": "small"
 				},
 				{
 					"name": "Medium",
-					"size": "8px",
+					"size": "6px",
 					"slug": "medium"
 				},
 				{
