@@ -821,7 +821,7 @@ body {
 }
 
 :where(.wp-block-post-comments-form) :is(.comment-notes, .logged-in-as) {
-	margin-block: var(--wp--preset--spacing--50);
+	margin-block: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
 }
 
 .comment-reply-title small:has(#cancel-comment-reply-link[style*="display:"][style*="none"]) {
