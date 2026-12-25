@@ -648,6 +648,30 @@ body {
 	width: 1.125em;
 }
 
+/* POST TERMS
+   Block style: Icon. The icon sits in the space before the text, so long lists wrap beside it, and is centered on the
+   first line. */
+
+.wp-block-post-terms.is-style-icon {
+	padding-inline-start: 1.625em;
+	position: relative;
+}
+
+.wp-block-post-terms.is-style-icon::before {
+	background-color: currentColor;
+	content: "";
+	height: 1.125em;
+	inset-block-start: calc((1lh - 1.125em) / 2);
+	inset-inline-start: 0;
+	mask: url(assets/icons/folder.svg) center / contain no-repeat;
+	position: absolute;
+	width: 1.125em;
+}
+
+.wp-block-post-terms.is-style-icon.taxonomy-post_tag::before {
+	mask-image: url(assets/icons/tag.svg);
+}
+
 /* POST NAVIGATION
    Rows with a line between them. WordPress prints an empty block when there's no previous or next post, and the
    whole section is hidden on a site with a single post. */
