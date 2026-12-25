@@ -259,70 +259,70 @@
 				{
 					"fontFace": [
 						{
-							"fontFamily": "Schibsted Grotesk",
+							"fontFamily": "Inclusive Sans",
 							"fontStyle": "normal",
-							"fontWeight": "400 900",
+							"fontWeight": "300 700",
 							"src": [
-								"file:./assets/fonts/schibsted-grotesk/schibsted-grotesk.woff2"
+								"file:./assets/fonts/inclusive-sans/inclusive-sans.woff2"
 							]
 						},
 						{
-							"fontFamily": "Schibsted Grotesk",
+							"fontFamily": "Inclusive Sans",
 							"fontStyle": "italic",
-							"fontWeight": "400 900",
+							"fontWeight": "300 700",
 							"src": [
-								"file:./assets/fonts/schibsted-grotesk/schibsted-grotesk-italic.woff2"
+								"file:./assets/fonts/inclusive-sans/inclusive-sans-italic.woff2"
 							]
 						}
 					],
-					"fontFamily": "\"Schibsted Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
-					"name": "Schibsted Grotesk",
+					"fontFamily": "\"Inclusive Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Inclusive Sans",
 					"slug": "body"
 				},
 				{
 					"fontFace": [
 						{
-							"fontFamily": "Schibsted Grotesk",
+							"fontFamily": "Inclusive Sans",
 							"fontStyle": "normal",
-							"fontWeight": "400 900",
+							"fontWeight": "300 700",
 							"src": [
-								"file:./assets/fonts/schibsted-grotesk/schibsted-grotesk.woff2"
+								"file:./assets/fonts/inclusive-sans/inclusive-sans.woff2"
 							]
 						},
 						{
-							"fontFamily": "Schibsted Grotesk",
+							"fontFamily": "Inclusive Sans",
 							"fontStyle": "italic",
-							"fontWeight": "400 900",
+							"fontWeight": "300 700",
 							"src": [
-								"file:./assets/fonts/schibsted-grotesk/schibsted-grotesk-italic.woff2"
+								"file:./assets/fonts/inclusive-sans/inclusive-sans-italic.woff2"
 							]
 						}
 					],
-					"fontFamily": "\"Schibsted Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
-					"name": "Schibsted Grotesk",
+					"fontFamily": "\"Inclusive Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Inclusive Sans",
 					"slug": "heading"
 				},
 				{
 					"fontFace": [
 						{
-							"fontFamily": "Schibsted Grotesk",
+							"fontFamily": "Inclusive Sans",
 							"fontStyle": "normal",
-							"fontWeight": "400 900",
+							"fontWeight": "300 700",
 							"src": [
-								"file:./assets/fonts/schibsted-grotesk/schibsted-grotesk.woff2"
+								"file:./assets/fonts/inclusive-sans/inclusive-sans.woff2"
 							]
 						},
 						{
-							"fontFamily": "Schibsted Grotesk",
+							"fontFamily": "Inclusive Sans",
 							"fontStyle": "italic",
-							"fontWeight": "400 900",
+							"fontWeight": "300 700",
 							"src": [
-								"file:./assets/fonts/schibsted-grotesk/schibsted-grotesk-italic.woff2"
+								"file:./assets/fonts/inclusive-sans/inclusive-sans-italic.woff2"
 							]
 						}
 					],
-					"fontFamily": "\"Schibsted Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
-					"name": "Schibsted Grotesk",
+					"fontFamily": "\"Inclusive Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Inclusive Sans",
 					"slug": "accent"
 				}
 			]
