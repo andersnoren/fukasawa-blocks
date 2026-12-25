@@ -342,11 +342,11 @@ function fukasawa_blocks_post_navigation_image( $block_content, $block ) {
 add_filter( 'render_block_core/post-navigation-link', 'fukasawa_blocks_post_navigation_image', 10, 2 );
 
 /**
- * Make the comment form title an H2 in the Heading 3 size, like the comments title. WordPress renders it as an H3,
+ * Make the comment form title an H2, like the comments title. WordPress renders it as an H3,
  * which skips a level on posts without comments and without an H2 in the content.
  */
 function fukasawa_blocks_comment_form_title( $defaults ) {
-	$defaults['title_reply_before'] = '<h2 id="reply-title" class="comment-reply-title has-heading-3-font-size">';
+	$defaults['title_reply_before'] = '<h2 id="reply-title" class="comment-reply-title">';
 	$defaults['title_reply_after']  = '</h2>';
 	return $defaults;
 }
