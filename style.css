@@ -624,11 +624,38 @@ body {
 	margin-inline-end: max(0px, (100% - var(--wp--style--global--content-size)) / 2);
 }
 
-/* POST META
-   Hides the comments link, with its slash, when comments are closed, and the terms on posts without any. */
+/* POST META */
 
-.fukasawa-blocks-meta-item:not(:has(.wp-block-post-terms, .wp-block-post-comments-link)) {
+/* The categories and tags, on posts without any. */
+.fukasawa-blocks-post-terms:not(:has(.wp-block-post-terms)) {
 	display: none;
+}
+
+/* Block style: Icon, for dates, categories and tags. The icon sits in the space before the text, so long lists wrap
+   beside it, and is centered on the first line. */
+.is-style-icon:is(.wp-block-post-date, .wp-block-post-terms) {
+	--icon: url(assets/icons/calendar.svg);
+	padding-inline-start: 1.625em;
+	position: relative;
+}
+
+.is-style-icon.taxonomy-category {
+	--icon: url(assets/icons/folder.svg);
+}
+
+.is-style-icon.taxonomy-post_tag {
+	--icon: url(assets/icons/tag.svg);
+}
+
+.is-style-icon:is(.wp-block-post-date, .wp-block-post-terms)::before {
+	background-color: currentColor;
+	content: "";
+	height: 1.125em;
+	inset-block-start: calc((1lh - 1.125em) / 2);
+	inset-inline-start: 0;
+	mask: var(--icon) center / contain no-repeat;
+	position: absolute;
+	width: 1.125em;
 }
 
 /* Block style: Icon and count. The icon is inside the link, so it follows the link color, and centered on the
@@ -646,30 +673,6 @@ body {
 	mask: url(assets/icons/comment.svg) center / contain no-repeat;
 	vertical-align: calc((1cap - 1.125em) / 2);
 	width: 1.125em;
-}
-
-/* POST TERMS
-   Block style: Icon. The icon sits in the space before the text, so long lists wrap beside it, and is centered on the
-   first line. */
-
-.wp-block-post-terms.is-style-icon {
-	padding-inline-start: 1.625em;
-	position: relative;
-}
-
-.wp-block-post-terms.is-style-icon::before {
-	background-color: currentColor;
-	content: "";
-	height: 1.125em;
-	inset-block-start: calc((1lh - 1.125em) / 2);
-	inset-inline-start: 0;
-	mask: url(assets/icons/folder.svg) center / contain no-repeat;
-	position: absolute;
-	width: 1.125em;
-}
-
-.wp-block-post-terms.is-style-icon.taxonomy-post_tag::before {
-	mask-image: url(assets/icons/tag.svg);
 }
 
 /* POST NAVIGATION

@@ -59,7 +59,7 @@ function fukasawa_blocks_block_styles() {
 		)
 	);
 	register_block_style(
-		'core/post-terms',
+		array( 'core/post-date', 'core/post-terms' ),
 		array(
 			'name'  => 'icon',
 			'label' => __( 'Icon', 'fukasawa-blocks' ),
@@ -261,9 +261,9 @@ function fukasawa_blocks_icons() {
 	$icons = array(
 		'arrow-left'  => __( 'Arrow left', 'fukasawa-blocks' ),
 		'arrow-right' => __( 'Arrow right', 'fukasawa-blocks' ),
+		'calendar'    => __( 'Calendar', 'fukasawa-blocks' ),
 		'comment'     => __( 'Comment', 'fukasawa-blocks' ),
 		'folder'      => __( 'Folder', 'fukasawa-blocks' ),
-		'slash'       => __( 'Slash', 'fukasawa-blocks' ),
 		'tag'         => __( 'Tag', 'fukasawa-blocks' ),
 	);
 
