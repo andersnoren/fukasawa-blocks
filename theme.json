@@ -59,6 +59,7 @@
 			"typography": {
 				"letter-spacing": {
 					"heading": "-0.01em",
+					"heading-1": "-0.02em",
 					"site-title": "0.095em",
 					"uppercase": "0.05em"
 				}
@@ -398,7 +399,8 @@
 					}
 				},
 				"typography": {
-					"fontSize": "var:preset|font-size|heading-1"
+					"fontSize": "var:preset|font-size|heading-1",
+					"letterSpacing": "var:custom|typography|letter-spacing|heading-1"
 				}
 			},
 			"h2": {
