@@ -619,6 +619,12 @@ body {
 	margin-top: 0;
 }
 
+/* The box around the comments is hidden when there are no comments and comments are closed. Remove the class
+   from the Group block to always show the box. */
+.fukasawa-blocks-comments:where(:not(:has(.wp-block-comments))) {
+	display: none;
+}
+
 /* LOAD MORE
    Style for the Pagination block. The script in assets/js/load-more.js turns the next link into a button.
    Without JavaScript, the regular pagination shows. */
