@@ -22,7 +22,7 @@
 			<!-- wp:group {"style":{"spacing":{"blockGap":"0.5em"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 			<div class="wp-block-group">
 				<!-- wp:term-name {"isLink":true} /-->
-				<!-- wp:term-count {"bracketType":"none","textColor":"contrast-3","fontSize":"xx-small"} /-->
+				<!-- wp:term-count {"bracketType":"none","className":"is-style-pill"} /-->
 			</div>
 			<!-- /wp:group -->
 		<!-- /wp:term-template -->

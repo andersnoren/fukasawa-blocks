@@ -879,7 +879,11 @@
 			},
 			"core/term-count": {
 				"typography": {
-					"fontFamily": "var:preset|font-family|accent"
+					"fontFamily": "var:preset|font-family|accent",
+					"fontSize": "var:preset|font-size|xx-small",
+					"fontWeight": "500",
+					"lineHeight": "1.5",
+					"textAlign": "center"
 				}
 			},
 			"core/term-name": {
