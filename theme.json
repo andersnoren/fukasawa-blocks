@@ -58,7 +58,7 @@
 		"custom": {
 			"typography": {
 				"letter-spacing": {
-					"site-title": "0.125em",
+					"site-title": "0.175em",
 					"uppercase": "0.075em"
 				}
 			}
@@ -254,6 +254,77 @@
 					"size": "14px",
 					"slug": "heading-6"
 				}
+			],
+			"fontFamilies": [
+				{
+					"fontFace": [
+						{
+							"fontFamily": "SUSE",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"src": [
+								"file:./assets/fonts/suse/suse.woff2"
+							]
+						},
+						{
+							"fontFamily": "SUSE",
+							"fontStyle": "italic",
+							"fontWeight": "100 900",
+							"src": [
+								"file:./assets/fonts/suse/suse-italic.woff2"
+							]
+						}
+					],
+					"fontFamily": "SUSE, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "SUSE",
+					"slug": "body"
+				},
+				{
+					"fontFace": [
+						{
+							"fontFamily": "SUSE",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"src": [
+								"file:./assets/fonts/suse/suse.woff2"
+							]
+						},
+						{
+							"fontFamily": "SUSE",
+							"fontStyle": "italic",
+							"fontWeight": "100 900",
+							"src": [
+								"file:./assets/fonts/suse/suse-italic.woff2"
+							]
+						}
+					],
+					"fontFamily": "SUSE, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "SUSE",
+					"slug": "heading"
+				},
+				{
+					"fontFace": [
+						{
+							"fontFamily": "SUSE",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"src": [
+								"file:./assets/fonts/suse/suse.woff2"
+							]
+						},
+						{
+							"fontFamily": "SUSE",
+							"fontStyle": "italic",
+							"fontWeight": "100 900",
+							"src": [
+								"file:./assets/fonts/suse/suse-italic.woff2"
+							]
+						}
+					],
+					"fontFamily": "SUSE, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "SUSE",
+					"slug": "accent"
+				}
 			]
 		},
 		"viewport": {
@@ -276,7 +347,7 @@
 			}
 		},
 		"typography": {
-			"fontFamily": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif",
+			"fontFamily": "var:preset|font-family|body",
 			"fontSize": "var:preset|font-size|small",
 			"lineHeight": "1.6"
 		},
@@ -289,7 +360,56 @@
 			"heading": {
 				"typography": {
 					"fontWeight": "700",
-					"lineHeight": "1.3"
+					"lineHeight": "1.3",
+					"fontFamily": "var:preset|font-family|heading"
+				}
+			},
+			"button": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent",
+					"fontWeight": "700"
+				}
+			}
+		},
+		"blocks": {
+			"core/navigation": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent"
+				}
+			},
+			"core/post-date": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent"
+				}
+			},
+			"core/site-title": {
+				"border": {
+					"color": "currentColor",
+					"style": "solid",
+					"width": "3px"
+				},
+				"elements": {
+					"link": {
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				},
+				"spacing": {
+					"padding": {
+						"top": "9px",
+						"right": "13px",
+						"bottom": "9px",
+						"left": "13px"
+					}
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent",
+					"fontSize": "17px",
+					"fontWeight": "700",
+					"letterSpacing": "var:custom|typography|letter-spacing|site-title",
+					"lineHeight": "1.5",
+					"textTransform": "uppercase"
 				}
 			}
 		}
