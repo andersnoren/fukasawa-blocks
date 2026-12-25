@@ -39,7 +39,7 @@ Tested up to: 7.2
 :where(.wp-block-site-title) > a {
 	-webkit-box-decoration-break: clone;
 	box-decoration-break: clone;
-	padding-inline-start: 3px; /* Evens out the letter spacing on the right. */
+	padding-inline: 3px calc(3px - var(--wp--custom--typography--letter-spacing--site-title)); /* Evens out the letter spacing after the last letter. */
 }
 
 :where(.wp-block-site-title) > a::after {
@@ -66,7 +66,7 @@ Tested up to: 7.2
 		outline: 3px solid;
 		outline-offset: -3px;
 		padding-block: 13px;
-		padding-inline: 16px 13px;
+		padding-inline: 16px calc(16px - var(--wp--custom--typography--letter-spacing--site-title));
 	}
 
 	:root .wp-block-site-title > a::after {
@@ -79,7 +79,7 @@ Tested up to: 7.2
 		--fill: var(--wp--preset--color--contrast);
 		background-color: transparent;
 		border-color: transparent;
-		filter: drop-shadow(13px 0 var(--fill)) drop-shadow(-16px 0 var(--fill)) drop-shadow(0 13px var(--fill)) drop-shadow(0 -13px var(--fill));
+		filter: drop-shadow(calc(16px - var(--wp--custom--typography--letter-spacing--site-title)) 0 var(--fill)) drop-shadow(-16px 0 var(--fill)) drop-shadow(0 13px var(--fill)) drop-shadow(0 -13px var(--fill));
 	}
 
 	:root .wp-block-site-title > a:is(:hover, :focus-visible) {

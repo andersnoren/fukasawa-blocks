@@ -58,7 +58,7 @@
 		"custom": {
 			"typography": {
 				"letter-spacing": {
-					"site-title": "0.175em",
+					"site-title": "0.095em",
 					"uppercase": "0.075em"
 				}
 			}
