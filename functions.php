@@ -344,13 +344,29 @@ add_filter( 'render_block_core/post-navigation-link', 'fukasawa_blocks_post_navi
 /**
  * Make the comment form title an H2 in the Heading 3 size, like the comments title. WordPress renders it as an H3,
  * which skips a level on posts without comments and without an H2 in the content.
+ *
+ * The title and the button also get sentence case. Only the English originals are replaced, so sites in other
+ * languages keep the translations from WordPress.
  */
-function fukasawa_blocks_comment_form_title( $defaults ) {
+function fukasawa_blocks_comment_form_defaults( $defaults ) {
 	$defaults['title_reply_before'] = '<h2 id="reply-title" class="comment-reply-title has-heading-3-font-size">';
 	$defaults['title_reply_after']  = '</h2>';
+
+	$sentence_case = array(
+		'title_reply'    => array( 'Leave a Reply', 'Leave a reply' ),
+		'title_reply_to' => array( 'Leave a Reply to %s', 'Leave a reply to %s' ),
+		'label_submit'   => array( 'Post Comment', 'Post comment' ),
+	);
+
+	foreach ( $sentence_case as $key => list( $original, $replacement ) ) {
+		if ( $original === $defaults[ $key ] ) {
+			$defaults[ $key ] = $replacement;
+		}
+	}
+
 	return $defaults;
 }
-add_filter( 'comment_form_defaults', 'fukasawa_blocks_comment_form_title' );
+add_filter( 'comment_form_defaults', 'fukasawa_blocks_comment_form_defaults' );
 
 /**
  * Preload the upright files of the fonts in use, so the text doesn't change width when they load. The fonts are read
