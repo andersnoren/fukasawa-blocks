@@ -66,7 +66,7 @@ body {
 
 :where(.wp-block-site-title) > a::after {
 	content: "";
-	inset: -2px; /* Covers the border. */
+	inset: -3px; /* Covers the border. */
 	position: absolute;
 }
 
@@ -88,10 +88,10 @@ body {
 	/* The padding makes the link the same shape as the outline, so only the area inside it is clickable. */
 	:root .wp-block-site-title > a {
 		border-radius: var(--wp--preset--border-radius--small);
-		outline: 2px solid;
-		outline-offset: -2px;
-		padding-block: 12px;
-		padding-inline: 15px calc(15px - var(--wp--custom--typography--letter-spacing--site-title));
+		outline: 3px solid;
+		outline-offset: -3px;
+		padding-block: 13px;
+		padding-inline: 16px calc(16px - var(--wp--custom--typography--letter-spacing--site-title));
 	}
 
 	:root .wp-block-site-title > a::after {

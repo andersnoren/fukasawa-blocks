@@ -1195,7 +1195,7 @@
 				"border": {
 					"color": "currentColor",
 					"style": "solid",
-					"width": "2px",
+					"width": "3px",
 					"radius": "var:preset|border-radius|small"
 				},
 				"elements": {
