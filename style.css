@@ -773,7 +773,7 @@ body {
 
 /* Without comments below it, the section ends the box. Its last line falls outside, on the same color. */
 :root .fukasawa-blocks-post-navigation:last-child {
-	margin-bottom: calc(-1 * var(--wp--preset--spacing--70) - 4px);
+	margin-bottom: calc(-1 * var(--wp--preset--spacing--80) - 4px);
 }
 
 .fukasawa-blocks-post-navigation > .wp-block-post-navigation-link:has(a) ~ .wp-block-post-navigation-link:has(a) {
@@ -903,6 +903,10 @@ body {
 
 :where(.wp-block-post-comments-form) :is(.comment-notes, .logged-in-as) {
 	margin-block: var(--wp--preset--spacing--30) var(--wp--preset--spacing--50);
+}
+
+:where(.wp-block-post-comments-form) .form-submit {
+	margin-block-end: 0;
 }
 
 .comment-reply-title small:has(#cancel-comment-reply-link[style*="display:"][style*="none"]) {
