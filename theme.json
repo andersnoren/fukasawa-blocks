@@ -124,8 +124,8 @@
 					"slug": "100"
 				},
 				{
-					"name": "Body Margin (24px)",
-					"size": "24px",
+					"name": "Body Margin",
+					"size": "clamp(24px, 6vw - 12px, 48px)",
 					"slug": "body-margin"
 				},
 				{
