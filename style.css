@@ -335,6 +335,16 @@ body {
 	color: var(--wp--preset--color--accent-1);
 }
 
+/* Block style: Large. A card, for a field that's the main thing on the page. */
+.wp-block-search.is-style-large .wp-block-search__inside-wrapper {
+	background-color: var(--wp--preset--color--base);
+}
+
+.wp-block-search.is-style-large .wp-block-search__button svg {
+	height: 1em;
+	width: 1em;
+}
+
 /* WIDGETS
    Block styles and small fixes for the widget patterns (patterns/widget-*.php), brought over from Hemingway Blocks. */
 
@@ -649,7 +659,7 @@ body {
 /* ARCHIVE TITLE
    Block style: Label above. The label is added in functions.php, and gets the Heading 6 typography there. */
 
-/* Long search terms. */
+/* Long words. */
 :where(.wp-block-query-title) {
 	overflow-wrap: anywhere;
 }
