@@ -385,7 +385,7 @@
 			"heading": {
 				"typography": {
 					"fontWeight": "600",
-					"lineHeight": "1.25",
+					"lineHeight": "1.2",
 					"fontFamily": "var:preset|font-family|heading",
 					"letterSpacing": "var:custom|typography|letter-spacing|heading"
 				}
