@@ -58,6 +58,7 @@
 		"custom": {
 			"typography": {
 				"letter-spacing": {
+					"heading": "-0.01em",
 					"site-title": "0.095em",
 					"uppercase": "0.075em"
 				}
@@ -385,7 +386,8 @@
 				"typography": {
 					"fontWeight": "600",
 					"lineHeight": "1.3",
-					"fontFamily": "var:preset|font-family|heading"
+					"fontFamily": "var:preset|font-family|heading",
+					"letterSpacing": "var:custom|typography|letter-spacing|heading"
 				}
 			},
 			"button": {
