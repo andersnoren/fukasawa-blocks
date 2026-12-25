@@ -158,9 +158,38 @@ body {
 	padding: 0;
 }
 
-/* The arrow sits in this space when the whole title is a button. */
+/* ARROW
+   A disc in the text color, with the arrow cut out of it by the mask. */
+.wp-block-navigation.is-style-accordion .wp-block-navigation__submenu-icon {
+	background: none;
+	border-radius: 50%;
+	height: 1.15em;
+	margin-inline-start: .45em;
+	width: 1.15em;
+}
+
+.wp-block-navigation.is-style-accordion .wp-block-navigation__submenu-icon svg {
+	background: currentColor;
+	display: block;
+	margin: 0;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cmask id='m'%3E%3Cpath fill='%23fff' d='M0 0h16v16H0z'/%3E%3Cpath d='M4.75 6.5 8 9.75l3.25-3.25' fill='none' stroke='%23000' stroke-width='1.75'/%3E%3C/mask%3E%3Ccircle cx='8' cy='8' r='8' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat;
+	stroke: none;
+}
+
+@media (forced-colors: active) {
+	.wp-block-navigation.is-style-accordion .wp-block-navigation__submenu-icon svg {
+		background: CanvasText;
+	}
+}
+
+/* When the whole title is a button, the arrow sits in the space after the title. */
+.wp-block-navigation.is-style-accordion.is-vertical .has-child > .wp-block-navigation-submenu__toggle.wp-block-navigation-item__content,
 .wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation__submenu-container > .wp-block-navigation-item > .wp-block-navigation-submenu__toggle.wp-block-navigation-item__content {
-	padding-inline-end: .85em;
+	padding-inline-end: 1.6em;
+}
+
+.wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation-submenu__toggle + .wp-block-navigation__submenu-icon {
+	margin-inline-start: -1.15em;
 }
 
 /* A larger click area for the arrow, when it's a button of its own. Reaches halfway to the items above and below. */
@@ -170,8 +199,8 @@ body {
 
 .is-style-accordion .wp-block-navigation__submenu-icon.wp-block-navigation-submenu__toggle::after {
 	content: "";
-	inset-block: -.9em;
-	inset-inline: -.25em -1em;
+	inset-block: -.6em;
+	inset-inline: -.45em -1em;
 	position: absolute;
 }
 
