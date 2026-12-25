@@ -126,7 +126,7 @@ body {
 
 /* The title and the arrow share the first row, so the arrow stays beside the first line of a long title. */
 .wp-block-navigation.is-style-accordion.is-vertical .has-child {
-	align-items: baseline;
+	align-items: start;
 	display: grid;
 	grid-template-columns: auto 1fr;
 }
@@ -160,22 +160,22 @@ body {
 }
 
 /* ARROW
-   A disc in the text color, slightly taller than the capital letters and centered on them, with the arrow
-   cut out of it. The shape is a single path, as Safari draws masks inside an SVG at a low resolution. */
+   A disc in the text color, slightly taller than the capital letters and centered on the first line, with
+   the arrow cut out of it. The shape is a single path, as Safari draws masks inside an SVG at a low resolution. */
 .wp-block-navigation.is-style-accordion {
 	--disc: calc(1cap + .25em);
 }
 
 .wp-block-navigation.is-style-accordion .wp-block-navigation__submenu-icon {
-	align-self: baseline;
+	align-self: start; /* Not baseline, which leaves the title too wide in Safari when the font has loaded. */
 	background: none;
 	border-radius: 50%;
 	font: inherit;
 	height: var(--disc);
-	line-height: 0;
+	line-height: inherit;
+	margin-block-start: calc((1lh - var(--disc)) / 2);
 	margin-inline-start: .45em;
 	position: relative;
-	top: .125em;
 	width: var(--disc);
 }
 
@@ -196,6 +196,7 @@ body {
 /* When the whole title is a button, the arrow sits in the space after the title. */
 .wp-block-navigation.is-style-accordion.is-vertical .has-child > .wp-block-navigation-submenu__toggle.wp-block-navigation-item__content,
 .wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation__submenu-container > .wp-block-navigation-item > .wp-block-navigation-submenu__toggle.wp-block-navigation-item__content {
+	padding-block: 0;
 	padding-inline-end: calc(var(--disc) + .45em);
 }
 
