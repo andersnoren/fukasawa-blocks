@@ -102,6 +102,18 @@ Tested up to: 7.2
 	padding-inline-end: .85em;
 }
 
+/* A larger click area for the arrow, when it's a button of its own. Reaches halfway to the items above and below. */
+.is-style-accordion .wp-block-navigation__submenu-icon.wp-block-navigation-submenu__toggle {
+	position: relative;
+}
+
+.is-style-accordion .wp-block-navigation__submenu-icon.wp-block-navigation-submenu__toggle::after {
+	content: "";
+	inset-block: -.9em;
+	inset-inline: -.25em -1em;
+	position: absolute;
+}
+
 /* Arrows in deeper levels point down too, not to the side. */
 .wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-icon svg {
 	transform: none;
