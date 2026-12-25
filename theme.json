@@ -414,7 +414,8 @@
 				},
 				"typography": {
 					"fontSize": "var:preset|font-size|heading-1",
-					"letterSpacing": "var:custom|typography|letter-spacing|heading-1"
+					"letterSpacing": "var:custom|typography|letter-spacing|heading-1",
+					"lineHeight": "1.1"
 				}
 			},
 			"h2": {
