@@ -775,9 +775,9 @@
 				},
 				"spacing": {
 					"padding": {
-						"top": "9px",
+						"top": "8px",
 						"right": "10px",
-						"bottom": "9px",
+						"bottom": "8px",
 						"left": "10px"
 					}
 				},
