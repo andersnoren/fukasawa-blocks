@@ -152,7 +152,7 @@ body {
 	border: 0;
 	box-sizing: border-box;
 	color: inherit;
-	gap: .85em;
+	gap: .75em;
 	grid-column: 1 / -1;
 	position: static;
 }
@@ -161,7 +161,7 @@ body {
 .wp-block-navigation.is-style-accordion.is-vertical .has-child:not(.open-always) .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ .wp-block-navigation__submenu-container,
 .wp-block-navigation.is-style-accordion.is-vertical .block-editor-block-list__block.has-child:is(.is-selected, .has-child-selected) > .wp-block-navigation__submenu-container {
 	min-width: 0;
-	padding-block-start: .85em;
+	padding-block-start: .75em;
 	padding-inline-start: 1.25em;
 }
 
