@@ -152,7 +152,7 @@ body {
 	border: 0;
 	box-sizing: border-box;
 	color: inherit;
-	gap: .75em;
+	gap: var(--wp--preset--spacing--20);
 	grid-column: 1 / -1;
 	position: static;
 }
@@ -161,7 +161,7 @@ body {
 .wp-block-navigation.is-style-accordion.is-vertical .has-child:not(.open-always) .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ .wp-block-navigation__submenu-container,
 .wp-block-navigation.is-style-accordion.is-vertical .block-editor-block-list__block.has-child:is(.is-selected, .has-child-selected) > .wp-block-navigation__submenu-container {
 	min-width: 0;
-	padding-block-start: .75em;
+	padding-block-start: var(--wp--preset--spacing--20);
 	padding-inline-start: 1.25em;
 }
 
@@ -199,7 +199,7 @@ body {
 	background: currentColor;
 	display: block;
 	margin: 0;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.98 5.1 8 8.12l3.02-3.02 1.56 1.56L8 11.24 3.42 6.66z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.73 5.35 8 8.62l3.27-3.27 1.06 1.06L8 10.74 3.67 6.41z'/%3E%3C/svg%3E") center / contain no-repeat;
 	stroke: none;
 }
 
@@ -223,7 +223,7 @@ body {
 /* A larger click area for the arrow, when it's a button of its own. Reaches halfway to the items above and below. */
 .is-style-accordion .wp-block-navigation__submenu-icon.wp-block-navigation-submenu__toggle::after {
 	content: "";
-	inset-block: calc((var(--disc) - 2.25em) / 2);
+	inset-block: calc((var(--disc) - 1lh - var(--wp--preset--spacing--20)) / 2);
 	inset-inline: -.45em -1em;
 	position: absolute;
 }
