@@ -736,7 +736,7 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
 	.is-style-terms-pill a {
-		transition: background-color .15s ease;
+		transition: background-color .15s ease, color .15s ease;
 	}
 }
 

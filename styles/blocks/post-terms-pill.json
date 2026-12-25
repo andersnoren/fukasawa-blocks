@@ -11,29 +11,32 @@
 			"link": {
 				":focus": {
 					"color": {
-						"background": "var:preset|color|contrast",
+						"background": "var:preset|color|accent-1",
 						"text": "var:preset|color|base"
 					}
 				},
 				":hover": {
 					"color": {
-						"background": "var:preset|color|contrast",
+						"background": "var:preset|color|accent-1",
 						"text": "var:preset|color|base"
 					}
 				},
 				"border": {
-					"radius": "var:preset|border-radius|full"
+					"color": "var:preset|color|accent-1",
+					"radius": "var:preset|border-radius|full",
+					"style": "solid",
+					"width": "1px"
 				},
 				"color": {
-					"background": "var:preset|color|accent-1",
-					"text": "var:preset|color|base"
+					"background": "transparent",
+					"text": "var:preset|color|accent-1"
 				},
 				"spacing": {
 					"padding": {
-						"bottom": "0.125em",
+						"bottom": "0.0625em",
 						"left": "0.75em",
 						"right": "0.75em",
-						"top": "0.125em"
+						"top": "0.0625em"
 					}
 				}
 			}
