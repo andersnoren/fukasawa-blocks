@@ -22,21 +22,18 @@
 					}
 				},
 				"border": {
-					"color": "var:preset|color|accent-1",
-					"radius": "var:preset|border-radius|full",
-					"style": "solid",
-					"width": "1px"
+					"radius": "var:preset|border-radius|full"
 				},
 				"color": {
-					"background": "transparent",
+					"background": "color-mix(in srgb, var(--wp--preset--color--accent-1) 10%, transparent)",
 					"text": "var:preset|color|accent-1"
 				},
 				"spacing": {
 					"padding": {
-						"bottom": "0.0625em",
+						"bottom": "0.125em",
 						"left": "0.75em",
 						"right": "0.75em",
-						"top": "0.0625em"
+						"top": "0.125em"
 					}
 				}
 			}
