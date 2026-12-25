@@ -721,11 +721,6 @@
 					"lineHeight": "1.4"
 				}
 			},
-			"core/comment-content": {
-				"typography": {
-					"fontSize": "var:preset|font-size|small"
-				}
-			},
 			"core/comment-date": {
 				"color": {
 					"text": "var:preset|color|contrast-3"
