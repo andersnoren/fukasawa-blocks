@@ -160,17 +160,23 @@ body {
 }
 
 /* ARROW
-   A disc in the text color, as tall as the capital letters, with the arrow cut out of it. The shape is
-   a single path, as Safari draws masks inside an SVG at a low resolution. */
+   A disc in the text color, slightly taller than the capital letters and centered on them, with the arrow
+   cut out of it. The shape is a single path, as Safari draws masks inside an SVG at a low resolution. */
+.wp-block-navigation.is-style-accordion {
+	--disc: calc(1cap + .25em);
+}
+
 .wp-block-navigation.is-style-accordion .wp-block-navigation__submenu-icon {
 	align-self: baseline;
 	background: none;
 	border-radius: 50%;
 	font: inherit;
-	height: 1cap;
+	height: var(--disc);
 	line-height: 0;
 	margin-inline-start: .45em;
-	width: 1cap;
+	position: relative;
+	top: .125em;
+	width: var(--disc);
 }
 
 .wp-block-navigation.is-style-accordion .wp-block-navigation__submenu-icon svg {
@@ -190,21 +196,17 @@ body {
 /* When the whole title is a button, the arrow sits in the space after the title. */
 .wp-block-navigation.is-style-accordion.is-vertical .has-child > .wp-block-navigation-submenu__toggle.wp-block-navigation-item__content,
 .wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation__submenu-container > .wp-block-navigation-item > .wp-block-navigation-submenu__toggle.wp-block-navigation-item__content {
-	padding-inline-end: calc(1cap + .45em);
+	padding-inline-end: calc(var(--disc) + .45em);
 }
 
 .wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation-submenu__toggle + .wp-block-navigation__submenu-icon {
-	margin-inline-start: -1cap;
+	margin-inline-start: calc(-1 * var(--disc));
 }
 
 /* A larger click area for the arrow, when it's a button of its own. Reaches halfway to the items above and below. */
-.is-style-accordion .wp-block-navigation__submenu-icon.wp-block-navigation-submenu__toggle {
-	position: relative;
-}
-
 .is-style-accordion .wp-block-navigation__submenu-icon.wp-block-navigation-submenu__toggle::after {
 	content: "";
-	inset-block: calc((1cap - 2.25em) / 2);
+	inset-block: calc((var(--disc) - 2.25em) / 2);
 	inset-inline: -.45em -1em;
 	position: absolute;
 }
