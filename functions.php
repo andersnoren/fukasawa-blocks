@@ -224,6 +224,38 @@ function fukasawa_blocks_styles() {
 add_action( 'wp_enqueue_scripts', 'fukasawa_blocks_styles' );
 
 /**
+ * Preload the upright files of the fonts in use, so the text doesn't change width when they load. The fonts are read
+ * from the global settings, so a style variation with other fonts preloads those instead.
+ */
+function fukasawa_blocks_preload_fonts( $resources ) {
+
+	$families = wp_get_global_settings( array( 'typography', 'fontFamilies' ) );
+	$sources  = array();
+
+	foreach ( $families['theme'] ?? array() as $family ) {
+		foreach ( $family['fontFace'] ?? array() as $face ) {
+			$src = ( (array) ( $face['src'] ?? '' ) )[0] ?? '';
+
+			if ( 'normal' === ( $face['fontStyle'] ?? 'normal' ) && 0 === strpos( $src, 'file:./' ) ) {
+				$sources[] = get_theme_file_uri( substr( $src, 7 ) );
+			}
+		}
+	}
+
+	foreach ( array_unique( $sources ) as $source ) {
+		$resources[] = array(
+			'href'        => $source,
+			'as'          => 'font',
+			'type'        => 'font/woff2',
+			'crossorigin' => 'anonymous',
+		);
+	}
+
+	return $resources;
+}
+add_filter( 'wp_preload_resources', 'fukasawa_blocks_preload_fonts' );
+
+/**
  * Run the same fallback in the editor canvas, so the editor matches the front end in browsers
  * without Grid Lanes. Scripts added on enqueue_block_assets load inside the editor iframe. The
  * script exits at once where Grid Lanes is supported.

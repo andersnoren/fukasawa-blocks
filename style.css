@@ -12,6 +12,22 @@ Requires PHP: 7.4
 Tested up to: 7.2
 */
 
+/* FALLBACK FONT
+   Arial, scaled to the width of Hanken Grotesk, so the layout stays in place while the font loads. */
+
+@font-face {
+	font-family: "Hanken Grotesk Fallback";
+	font-weight: 100 500;
+	src: local("Arial"), local("ArialMT");
+}
+
+@font-face {
+	font-family: "Hanken Grotesk Fallback";
+	font-weight: 600 900;
+	size-adjust: 93%;
+	src: local("Arial Bold"), local("Arial-BoldMT");
+}
+
 body {
 	-moz-osx-font-smoothing: grayscale;
 	-webkit-font-smoothing: antialiased;
