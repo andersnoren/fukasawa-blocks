@@ -19,27 +19,27 @@
 					"slug": "base-2"
 				},
 				{
-					"color": "#333333",
+					"color": "#1a1a1a",
 					"name": "Contrast",
 					"slug": "contrast"
 				},
 				{
-					"color": "#555555",
+					"color": "#404040",
 					"name": "Contrast 2",
 					"slug": "contrast-2"
 				},
 				{
-					"color": "#6e6e6e",
+					"color": "#5e5e5e",
 					"name": "Contrast 3",
 					"slug": "contrast-3"
 				},
 				{
-					"color": "#b2b2b2",
+					"color": "#8c8c8c",
 					"name": "Contrast 4",
 					"slug": "contrast-4"
 				},
 				{
-					"color": "#e1e1e1",
+					"color": "#d4d4d4",
 					"name": "Contrast 5",
 					"slug": "contrast-5"
 				},

@@ -21,7 +21,7 @@
 <hr class="wp-block-separator has-text-color has-contrast-5-color has-alpha-channel-opacity has-contrast-5-background-color has-background is-style-short"/>
 <!-- /wp:separator -->
 
-<!-- wp:post-date {"isLink":true,"style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}},"typography":{"textTransform":"uppercase"}},"textColor":"contrast-3","fontSize":"xx-small"} /--></div>
+<!-- wp:post-date {"isLink":true,"style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}},"typography":{"letterSpacing":"0.05em","textTransform":"uppercase"}},"textColor":"contrast-3","fontSize":"xx-small"} /--></div>
 <!-- /wp:group -->
 <!-- /wp:post-template -->
 
