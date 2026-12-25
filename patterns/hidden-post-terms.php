@@ -13,6 +13,6 @@
 <div class="wp-block-group fukasawa-blocks-meta-item has-contrast-3-color has-text-color has-small-font-size" style="margin-top:var(--wp--preset--spacing--70)">
 	<!-- wp:post-terms {"term":"category","prefix":"<?php echo esc_attr_x( 'In', 'Before the post categories', 'fukasawa-blocks' ); ?> "} /-->
 
-	<!-- wp:post-terms {"term":"post_tag"} /-->
+	<!-- wp:post-terms {"term":"post_tag","prefix":"<?php echo esc_attr_x( 'Tagged', 'Before the post tags', 'fukasawa-blocks' ); ?> "} /-->
 </div>
 <!-- /wp:group -->
