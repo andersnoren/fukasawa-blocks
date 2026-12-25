@@ -41,9 +41,9 @@ body {
 }
 
 /* BUTTONS
-   On hover, outline buttons fill with their text color, and the text gets the color of the background. That only
-   happens where both colors are known and the contrast is at least 4.5:1 in every color variation. The text color is
-   changed with text-fill-color, so currentColor stays the same for the fill. */
+   On hover, outline buttons fill with their text color, and the text gets the color of the background, so the contrast
+   stays the same. That only happens where the background color is known. The text color is changed with
+   text-fill-color, so currentColor stays the same for the fill. */
 
 @media (prefers-reduced-motion: no-preference) {
 	:where(.wp-element-button, .wp-block-button__link) {
