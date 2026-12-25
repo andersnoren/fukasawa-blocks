@@ -10,5 +10,5 @@
 
 ?>
 <!-- wp:paragraph -->
-<p><?php echo esc_html_x( 'Sorry, nothing matched. Try a search instead.', 'Message when no posts are found', 'fukasawa-blocks' ); ?></p>
+<p><?php echo esc_html_x( 'Sorry, nothing matched.', 'Message when no posts are found', 'fukasawa-blocks' ); ?></p>
 <!-- /wp:paragraph -->
