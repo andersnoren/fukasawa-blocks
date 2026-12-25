@@ -689,6 +689,13 @@ body {
 	margin-inline-end: max(0px, (100% - var(--wp--style--global--content-size)) / 2);
 }
 
+/* Full width covers and images meet the edges of the box, so they have square corners. Corners set on the block, and
+   the Rounded style, still apply. */
+:where(.wp-block-post-content) .wp-block-cover.alignfull,
+:where(.wp-block-post-content) .wp-block-image.alignfull:where(:not(.is-style-rounded)) img {
+	border-radius: 0;
+}
+
 /* POST META */
 
 /* The categories and tags, on posts without any. */
