@@ -458,6 +458,13 @@
 					"textTransform": "uppercase"
 				}
 			},
+			"label": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent",
+					"fontSize": "var:preset|font-size|small",
+					"fontWeight": "600"
+				}
+			},
 			"button": {
 				"typography": {
 					"fontFamily": "var:preset|font-family|accent",
@@ -615,6 +622,11 @@
 					}
 				}
 			},
+			"core/avatar": {
+				"border": {
+					"radius": "50%"
+				}
+			},
 			"core/button": {
 				"variations": {
 					"outline": {
@@ -699,9 +711,25 @@
 							"textDecoration": "none"
 						}
 					}
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent",
+					"fontSize": "var:preset|font-size|small",
+					"fontWeight": {
+						"ref": "styles.elements.heading.typography.fontWeight"
+					},
+					"lineHeight": "1.4"
+				}
+			},
+			"core/comment-content": {
+				"typography": {
+					"fontSize": "var:preset|font-size|small"
 				}
 			},
 			"core/comment-date": {
+				"color": {
+					"text": "var:preset|color|contrast-3"
+				},
 				"elements": {
 					"link": {
 						":hover": {
@@ -715,6 +743,85 @@
 						"typography": {
 							"textDecoration": "none"
 						}
+					}
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent",
+					"fontSize": "var:preset|font-size|x-small",
+					"lineHeight": "1.4"
+				}
+			},
+			"core/comment-edit-link": {
+				"elements": {
+					"link": {
+						":hover": {
+							"typography": {
+								"textDecoration": "underline"
+							}
+						},
+						"color": {
+							"text": "var:preset|color|accent-1"
+						},
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				},
+				"typography": {
+					"fontFamily": {
+						"ref": "styles.elements.heading.typography.fontFamily"
+					},
+					"fontSize": {
+						"ref": "styles.elements.h6.typography.fontSize"
+					},
+					"fontWeight": {
+						"ref": "styles.elements.heading.typography.fontWeight"
+					},
+					"letterSpacing": {
+						"ref": "styles.elements.h6.typography.letterSpacing"
+					},
+					"lineHeight": {
+						"ref": "styles.elements.heading.typography.lineHeight"
+					},
+					"textTransform": {
+						"ref": "styles.elements.h6.typography.textTransform"
+					}
+				}
+			},
+			"core/comment-reply-link": {
+				"elements": {
+					"link": {
+						":hover": {
+							"typography": {
+								"textDecoration": "underline"
+							}
+						},
+						"color": {
+							"text": "var:preset|color|accent-1"
+						},
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				},
+				"typography": {
+					"fontFamily": {
+						"ref": "styles.elements.heading.typography.fontFamily"
+					},
+					"fontSize": {
+						"ref": "styles.elements.h6.typography.fontSize"
+					},
+					"fontWeight": {
+						"ref": "styles.elements.heading.typography.fontWeight"
+					},
+					"letterSpacing": {
+						"ref": "styles.elements.h6.typography.letterSpacing"
+					},
+					"lineHeight": {
+						"ref": "styles.elements.heading.typography.lineHeight"
+					},
+					"textTransform": {
+						"ref": "styles.elements.h6.typography.textTransform"
 					}
 				}
 			},
@@ -772,14 +879,6 @@
 				}
 			},
 			"core/latest-comments": {
-				"spacing": {
-					"padding": {
-						"left": "0"
-					}
-				},
-				"typography": {
-					"lineHeight": "1.3"
-				},
 				"elements": {
 					"link": {
 						":hover": {
@@ -794,6 +893,14 @@
 							"textDecoration": "none"
 						}
 					}
+				},
+				"spacing": {
+					"padding": {
+						"left": "0"
+					}
+				},
+				"typography": {
+					"lineHeight": "1.3"
 				}
 			},
 			"core/media-text": {
@@ -838,12 +945,8 @@
 				}
 			},
 			"core/post-comments-form": {
-				"elements": {
-					"h3": {
-						"typography": {
-							"fontSize": "var:preset|font-size|heading-5"
-						}
-					}
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent"
 				}
 			},
 			"core/post-content": {

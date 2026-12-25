@@ -612,8 +612,80 @@ body {
 	margin-inline-end: max(0px, (100% - var(--wp--style--global--content-size)) / 2);
 }
 
-/* COMMENTS
-   Without comments, the form's title comes first in the box and doesn't need a margin above it. */
+/* COMMENTS */
+
+.wp-block-comment-template li > ol {
+	padding-inline-start: min(2.75rem, 7.2vw);
+}
+
+/* The space is set above each comment, so there's none below the last one. */
+.wp-block-comment-template li:where(:not(.wp-block-comment-content li)) > ol,
+.wp-block-comment-template li + li:where(:not(.wp-block-comment-content li)) {
+	margin-top: var(--wp--preset--spacing--60);
+}
+
+/* Core's list styles for the comments also apply to numbered lists inside them. */
+.wp-block-comment-template .wp-block-comment-content ol {
+	list-style-type: decimal;
+	padding-inline-start: 1.5em;
+}
+
+.wp-block-comment-content > :first-child {
+	margin-top: 0;
+}
+
+.wp-block-comment-content > :last-child {
+	margin-bottom: 0;
+}
+
+/* Block style: Separated. Replies are indented with padding, so the lines between comments stay full width. */
+.is-style-comments-separated li:where(:not(.wp-block-comment-content li)) {
+	--parent-indent: var(--indent, 0px);
+}
+
+.is-style-comments-separated li:where(:not(.wp-block-comment-content li)) > ol {
+	--indent: calc(var(--parent-indent) + min(2.75rem, 7.2vw));
+	padding-inline-start: 0;
+}
+
+.is-style-comments-separated li:where(:not(.wp-block-comment-content li)) > :first-child {
+	border-top: 1px solid var(--wp--preset--color--contrast-5);
+	padding-inline-start: var(--indent, 0px);
+	padding-top: var(--wp--preset--spacing--60);
+}
+
+.is-style-comments-separated > li:first-child > :first-child {
+	border-top: none;
+	padding-top: 0;
+}
+
+/* The form moves in below a comment when replying. WordPress sets its margins inline. */
+.wp-block-comment-template .comment-respond {
+	margin-block: var(--wp--preset--spacing--60) !important;
+}
+
+.wp-block-comment-template .comment-reply-title {
+	margin-top: 0;
+}
+
+:where(.wp-block-post-comments-form) :is(.comment-notes, .logged-in-as) {
+	margin-block: var(--wp--preset--spacing--30) var(--wp--preset--spacing--50);
+}
+
+.comment-reply-title small:has(#cancel-comment-reply-link[style*="display:"][style*="none"]) {
+	display: none;
+}
+
+:root .wp-block-post-comments-form .comment-form-cookies-consent {
+	align-items: center;
+	gap: var(--wp--preset--spacing--30);
+}
+
+.wp-block-post-comments-form .comment-form-cookies-consent #wp-comment-cookies-consent {
+	margin: 0;
+}
+
+/* Without comments, the form's title comes first in the box and doesn't need a margin above it. */
 
 :root :where(.wp-block-comments:not(:has(> .wp-block-comments-title)) > .comment-respond > .comment-reply-title) {
 	margin-top: 0;

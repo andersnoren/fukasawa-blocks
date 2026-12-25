@@ -52,6 +52,13 @@ function fukasawa_blocks_block_styles() {
 		)
 	);
 	register_block_style(
+		'core/comment-template',
+		array(
+			'name'  => 'comments-separated',
+			'label' => __( 'Separated', 'fukasawa-blocks' ),
+		)
+	);
+	register_block_style(
 		'core/navigation',
 		array(
 			'name'  => 'accordion',
@@ -222,6 +229,17 @@ function fukasawa_blocks_styles() {
 	wp_enqueue_style( 'fukasawa-blocks-style', get_stylesheet_uri(), array(), wp_get_theme( get_template() )->get( 'Version' ) );
 }
 add_action( 'wp_enqueue_scripts', 'fukasawa_blocks_styles' );
+
+/**
+ * Make the comment form title an H2 in the Heading 4 size, like the comments title. WordPress renders it as an H3,
+ * which skips a level on posts without comments and without an H2 in the content.
+ */
+function fukasawa_blocks_comment_form_title( $defaults ) {
+	$defaults['title_reply_before'] = '<h2 id="reply-title" class="comment-reply-title has-heading-4-font-size">';
+	$defaults['title_reply_after']  = '</h2>';
+	return $defaults;
+}
+add_filter( 'comment_form_defaults', 'fukasawa_blocks_comment_form_title' );
 
 /**
  * Preload the upright files of the fonts in use, so the text doesn't change width when they load. The fonts are read
