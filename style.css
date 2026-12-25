@@ -612,6 +612,30 @@ body {
 	margin-inline-end: max(0px, (100% - var(--wp--style--global--content-size)) / 2);
 }
 
+/* POST META
+   An item with a slash is hidden when its block has nothing to show: posts without categories, or with comments closed. */
+
+.fukasawa-blocks-meta-item:not(:has(.wp-block-post-terms, .wp-block-post-comments-link)) {
+	display: none;
+}
+
+/* Block style: Icon and count. The icon is inside the link, so it follows the link color, and centered on the
+   height of the capital letters. */
+.wp-block-post-comments-link.is-style-icon-count {
+	white-space: nowrap;
+}
+
+.is-style-icon-count a::before {
+	background-color: currentColor;
+	content: "";
+	display: inline-block;
+	height: 1.125em;
+	margin-inline-end: .5em;
+	mask: url(assets/icons/comment.svg) center / contain no-repeat;
+	vertical-align: calc((1cap - 1.125em) / 2);
+	width: 1.125em;
+}
+
 /* COMMENTS */
 
 .wp-block-comment-template li > ol {

@@ -59,6 +59,13 @@ function fukasawa_blocks_block_styles() {
 		)
 	);
 	register_block_style(
+		'core/post-comments-link',
+		array(
+			'name'  => 'icon-count',
+			'label' => __( 'Icon and count', 'fukasawa-blocks' ),
+		)
+	);
+	register_block_style(
 		'core/navigation',
 		array(
 			'name'  => 'accordion',
@@ -229,6 +236,53 @@ function fukasawa_blocks_styles() {
 	wp_enqueue_style( 'fukasawa-blocks-style', get_stylesheet_uri(), array(), wp_get_theme( get_template() )->get( 'Version' ) );
 }
 add_action( 'wp_enqueue_scripts', 'fukasawa_blocks_styles' );
+
+/**
+ * Register the theme's icons in their own collection, for the Icon block. The stylesheet uses the same files as masks.
+ */
+function fukasawa_blocks_icons() {
+
+	wp_register_icon_collection( 'fukasawa-blocks', array( 'label' => __( 'Fukasawa Blocks', 'fukasawa-blocks' ) ) );
+
+	$icons = array(
+		'comment' => __( 'Comment', 'fukasawa-blocks' ),
+		'slash'   => __( 'Slash', 'fukasawa-blocks' ),
+	);
+
+	foreach ( $icons as $name => $label ) {
+		wp_register_icon(
+			'fukasawa-blocks/' . $name,
+			array(
+				'label'     => $label,
+				'file_path' => get_template_directory() . '/assets/icons/' . $name . '.svg',
+			)
+		);
+	}
+}
+add_action( 'init', 'fukasawa_blocks_icons' );
+
+/**
+ * Show only the number in the Comments Link block with the "Icon and count" style. The block's own text, like
+ * "2 comments on Post title", moves into screen reader text. The icon is drawn in style.css.
+ */
+function fukasawa_blocks_comments_link_count( $block_content, $block, $instance ) {
+
+	if ( '' === $block_content || ! str_contains( $block['attrs']['className'] ?? '', 'is-style-icon-count' ) || empty( $instance->context['postId'] ) ) {
+		return $block_content;
+	}
+
+	$count = number_format_i18n( get_comments_number( $instance->context['postId'] ) );
+
+	return preg_replace_callback(
+		'/(<a\b[^>]*>)(.*?)(<\/a>)/s',
+		function ( $matches ) use ( $count ) {
+			return $matches[1] . '<span aria-hidden="true">' . esc_html( $count ) . '</span><span class="screen-reader-text">' . esc_html( wp_strip_all_tags( $matches[2] ) ) . '</span>' . $matches[3];
+		},
+		$block_content,
+		1
+	);
+}
+add_filter( 'render_block_core/post-comments-link', 'fukasawa_blocks_comments_link_count', 10, 3 );
 
 /**
  * Make the comment form title an H2 in the Heading 4 size, like the comments title. WordPress renders it as an H3,
