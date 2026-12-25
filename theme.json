@@ -215,29 +215,29 @@
 				},
 				{
 					"fluid": {
-						"min": "30px",
-						"max": "36px"
+						"min": "28px",
+						"max": "32px"
 					},
 					"name": "Heading 2",
-					"size": "36px",
+					"size": "32px",
 					"slug": "heading-2"
 				},
 				{
 					"fluid": {
-						"min": "27px",
-						"max": "32px"
+						"min": "25px",
+						"max": "29px"
 					},
 					"name": "Heading 3",
-					"size": "32px",
+					"size": "29px",
 					"slug": "heading-3"
 				},
 				{
 					"fluid": {
-						"min": "24px",
-						"max": "28px"
+						"min": "23px",
+						"max": "26px"
 					},
 					"name": "Heading 4",
-					"size": "28px",
+					"size": "26px",
 					"slug": "heading-4"
 				},
 				{
