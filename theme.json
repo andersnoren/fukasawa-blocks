@@ -393,8 +393,8 @@
 			"h1": {
 				"spacing": {
 					"margin": {
-						"bottom": "var:preset|spacing|60",
-						"top": "var:preset|spacing|80"
+						"bottom": "var:preset|spacing|50",
+						"top": "var:preset|spacing|70"
 					}
 				},
 				"typography": {
@@ -404,8 +404,8 @@
 			"h2": {
 				"spacing": {
 					"margin": {
-						"bottom": "var:preset|spacing|60",
-						"top": "var:preset|spacing|80"
+						"bottom": "var:preset|spacing|50",
+						"top": "var:preset|spacing|70"
 					}
 				},
 				"typography": {
@@ -415,8 +415,8 @@
 			"h3": {
 				"spacing": {
 					"margin": {
-						"bottom": "var:preset|spacing|60",
-						"top": "var:preset|spacing|80"
+						"bottom": "var:preset|spacing|50",
+						"top": "var:preset|spacing|70"
 					}
 				},
 				"typography": {
@@ -426,8 +426,8 @@
 			"h4": {
 				"spacing": {
 					"margin": {
-						"bottom": "var:preset|spacing|50",
-						"top": "var:preset|spacing|70"
+						"bottom": "var:preset|spacing|40",
+						"top": "var:preset|spacing|60"
 					}
 				},
 				"typography": {
@@ -437,8 +437,8 @@
 			"h5": {
 				"spacing": {
 					"margin": {
-						"bottom": "var:preset|spacing|50",
-						"top": "var:preset|spacing|70"
+						"bottom": "var:preset|spacing|40",
+						"top": "var:preset|spacing|60"
 					}
 				},
 				"typography": {
@@ -448,8 +448,8 @@
 			"h6": {
 				"spacing": {
 					"margin": {
-						"bottom": "var:preset|spacing|50",
-						"top": "var:preset|spacing|70"
+						"bottom": "var:preset|spacing|40",
+						"top": "var:preset|spacing|60"
 					}
 				},
 				"typography": {
