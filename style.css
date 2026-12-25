@@ -649,36 +649,85 @@ body {
 }
 
 /* POST NAVIGATION
-   Block style: Label above title. The label gets the Heading 6 typography from functions.php. In the editor, the label
-   and the title are separate links. */
+   Rows with a line between them. WordPress prints an empty block when there's no previous or next post, and the
+   whole section is hidden on a site with a single post. */
 
-/* The two links share the width. WordPress prints an empty block when there's no previous or next post, so the other
-   one keeps its place. */
-.fukasawa-blocks-post-navigation > .wp-block-post-navigation-link {
-	flex: 1 1 0;
+.fukasawa-blocks-post-navigation {
+	container-type: inline-size;
+}
+
+/* Without comments below it, the section ends the box. Its last line falls outside, on the same color. */
+:root .fukasawa-blocks-post-navigation:last-child {
+	margin-bottom: calc(-1 * var(--wp--preset--spacing--70) - 4px);
+}
+
+.fukasawa-blocks-post-navigation > .wp-block-post-navigation-link:has(a) ~ .wp-block-post-navigation-link:has(a) {
+	border-top: 4px solid var(--wp--preset--color--base-2);
+}
+
+.fukasawa-blocks-post-navigation > .wp-block-post-navigation-link:not(:has(a)),
+.fukasawa-blocks-post-navigation:not(:has(a)) {
+	display: none;
+}
+
+/* Block style: Image and arrow. The image is added in functions.php, and the label gets the Heading 6 typography there.
+   The text lines up with the content, and the arrow sits at the edge, where there's space for it. In the editor, the
+   label and the title are separate links. */
+.wp-block-post-navigation-link.is-style-image-arrow {
+	padding-inline: max(var(--wp--preset--spacing--body-margin), (100% - var(--wp--style--global--content-size)) / 2);
 	position: relative;
 }
 
-/* The link covers the space around it. Not in the editor, where the title is a separate link without this class. */
-.fukasawa-blocks-post-navigation a:has(> .post-navigation-link__title)::after {
+.is-style-image-arrow > a {
+	display: block;
+}
+
+.is-style-image-arrow > a:has(> .post-navigation-link__image) {
+	align-items: start;
+	column-gap: var(--wp--preset--spacing--50);
+	display: grid;
+	grid-template-columns: clamp(6rem, 30%, 8.25rem) 1fr;
+	grid-template-rows: auto 1fr;
+}
+
+.is-style-image-arrow .post-navigation-link__image {
+	aspect-ratio: 4 / 3;
+	background-color: var(--wp--preset--color--contrast-5); /* Shows when the post has no featured image. */
+	border-radius: var(--wp--preset--border-radius--small);
+	grid-row: span 2;
+	height: auto;
+	object-fit: cover;
+	width: 100%;
+}
+
+.is-style-image-arrow :is(.post-navigation-link__label, a.block-editor-rich-text__editable) {
+	color: var(--wp--preset--color--contrast-3);
+	margin-bottom: .5em;
+}
+
+/* The link covers the whole row. */
+.is-style-image-arrow > a:has(> .post-navigation-link__title)::after {
 	content: "";
 	inset: 0;
 	position: absolute;
 }
 
-/* On a site with a single post. */
-.fukasawa-blocks-post-navigation:not(:has(a)) {
-	display: none;
-}
+@container (min-width: 860px) {
+	.is-style-image-arrow > a:has(> .post-navigation-link__title)::before {
+		background-color: currentColor;
+		content: "";
+		height: 1em;
+		inset-block-start: calc(50% - .5em);
+		inset-inline-end: var(--wp--preset--spacing--body-margin);
+		mask: url(assets/icons/arrow-right.svg) center / contain no-repeat;
+		position: absolute;
+		width: 1em;
+	}
 
-.is-style-label-above > a,
-.is-style-label-above :is(.post-navigation-link__label, .post-navigation-link__title) {
-	display: block;
-}
-
-.is-style-label-above :is(.post-navigation-link__label, a.block-editor-rich-text__editable) {
-	color: var(--wp--preset--color--contrast-3);
-	margin-bottom: .5em;
+	.post-navigation-link-previous.is-style-image-arrow > a:has(> .post-navigation-link__title)::before {
+		inset-inline: var(--wp--preset--spacing--body-margin) auto;
+		mask-image: url(assets/icons/arrow-left.svg);
+	}
 }
 
 /* COMMENTS */

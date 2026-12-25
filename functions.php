@@ -61,8 +61,8 @@ function fukasawa_blocks_block_styles() {
 	register_block_style(
 		'core/post-navigation-link',
 		array(
-			'name'  => 'label-above',
-			'label' => __( 'Label above title', 'fukasawa-blocks' ),
+			'name'  => 'image-arrow',
+			'label' => __( 'Image and arrow', 'fukasawa-blocks' ),
 		)
 	);
 	register_block_style(
@@ -252,8 +252,10 @@ function fukasawa_blocks_icons() {
 	wp_register_icon_collection( 'fukasawa-blocks', array( 'label' => __( 'Fukasawa Blocks', 'fukasawa-blocks' ) ) );
 
 	$icons = array(
-		'comment' => __( 'Comment', 'fukasawa-blocks' ),
-		'slash'   => __( 'Slash', 'fukasawa-blocks' ),
+		'arrow-left'  => __( 'Arrow left', 'fukasawa-blocks' ),
+		'arrow-right' => __( 'Arrow right', 'fukasawa-blocks' ),
+		'comment'     => __( 'Comment', 'fukasawa-blocks' ),
+		'slash'       => __( 'Slash', 'fukasawa-blocks' ),
 	);
 
 	foreach ( $icons as $name => $label ) {
@@ -290,6 +292,45 @@ function fukasawa_blocks_comments_link_count( $block_content, $block, $instance 
 	);
 }
 add_filter( 'render_block_core/post-comments-link', 'fukasawa_blocks_comments_link_count', 10, 3 );
+
+/**
+ * Add the featured image to Post Navigation Link blocks with the "Image and arrow" style. Posts without one get an
+ * empty box, which has a background in style.css, so the links stay aligned.
+ */
+function fukasawa_blocks_post_navigation_image( $block_content, $block ) {
+
+	if ( ! str_contains( $block['attrs']['className'] ?? '', 'is-style-image-arrow' ) || ! str_contains( $block_content, '<a ' ) ) {
+		return $block_content;
+	}
+
+	// The same post as the block links to.
+	$previous = 'previous' === ( $block['attrs']['type'] ?? 'next' );
+	$taxonomy = $block['attrs']['taxonomy'] ?? '';
+	$post     = get_adjacent_post( (bool) $taxonomy, '', $previous, $taxonomy ? $taxonomy : 'category' );
+	$image    = $post ? get_the_post_thumbnail(
+		$post,
+		'medium',
+		array(
+			'alt'   => '',
+			'class' => 'post-navigation-link__image',
+			'sizes' => '132px',
+		)
+	) : '';
+
+	if ( ! $image ) {
+		$image = '<span class="post-navigation-link__image"></span>';
+	}
+
+	return preg_replace_callback(
+		'/<a\b[^>]*>/',
+		function ( $matches ) use ( $image ) {
+			return $matches[0] . $image;
+		},
+		$block_content,
+		1
+	);
+}
+add_filter( 'render_block_core/post-navigation-link', 'fukasawa_blocks_post_navigation_image', 10, 2 );
 
 /**
  * Make the comment form title an H2 in the Heading 4 size, like the comments title. WordPress renders it as an H3,
@@ -369,7 +410,7 @@ function fukasawa_blocks_heading_font_size_styles() {
 		$rules      = array( ':root :where(.has-heading-' . $level . '-font-size)' => $no_size );
 
 		if ( 6 === $level ) {
-			$rules[':root :where(.wp-block-details summary, .is-style-label-above .post-navigation-link__label, .is-style-label-above > a.block-editor-rich-text__editable)'] = $typography;
+			$rules[':root :where(.wp-block-details summary, .is-style-image-arrow .post-navigation-link__label, .is-style-image-arrow > a.block-editor-rich-text__editable)'] = $typography;
 
 			// The calendar header cells need a stronger selector than :where(), to override the font weight from Core.
 			$rules[':root :where(.wp-block-calendar caption, .wp-block-table th), .wp-block-calendar table th'] = $no_size;
