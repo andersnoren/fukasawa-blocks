@@ -336,7 +336,7 @@
 			"radiusSizes": [
 				{
 					"name": "Small",
-					"size": "3px",
+					"size": "4px",
 					"slug": "small"
 				},
 				{
