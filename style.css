@@ -161,9 +161,11 @@ body {
 /* Matches the selector that WordPress opens submenus with, which sets a minimum width. */
 .wp-block-navigation.is-style-accordion.is-vertical .has-child:not(.open-always) .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ .wp-block-navigation__submenu-container,
 .wp-block-navigation.is-style-accordion.is-vertical .block-editor-block-list__block.has-child:is(.is-selected, .has-child-selected) > .wp-block-navigation__submenu-container {
+	border-inline-start: 2px solid var(--wp--preset--color--contrast-5);
+	margin-block-start: var(--wp--preset--spacing--20);
 	min-width: 0;
-	padding-block-start: var(--wp--preset--spacing--20);
-	padding-inline-start: 1.25em;
+	padding-block-start: 0;
+	padding-inline-start: 1em;
 }
 
 /* Not in the editor, where submenus show when they're selected. */
@@ -191,7 +193,7 @@ body {
 	height: var(--disc);
 	line-height: inherit;
 	margin-block-start: calc((1lh - var(--disc)) / 2);
-	margin-inline-start: .45em;
+	margin-inline-start: .35em;
 	position: relative;
 	width: var(--disc);
 }
@@ -214,7 +216,7 @@ body {
 .wp-block-navigation.is-style-accordion.is-vertical .has-child > .wp-block-navigation-submenu__toggle.wp-block-navigation-item__content,
 .wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation__submenu-container > .wp-block-navigation-item > .wp-block-navigation-submenu__toggle.wp-block-navigation-item__content {
 	padding-block: 0;
-	padding-inline-end: calc(var(--disc) + .45em);
+	padding-inline-end: calc(var(--disc) + .35em);
 }
 
 .wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation-submenu__toggle + .wp-block-navigation__submenu-icon {
@@ -225,7 +227,7 @@ body {
 .is-style-accordion .wp-block-navigation__submenu-icon.wp-block-navigation-submenu__toggle::after {
 	content: "";
 	inset-block: calc((var(--disc) - 1lh - var(--wp--preset--spacing--20)) / 2);
-	inset-inline: -.45em -1em;
+	inset-inline: -.35em -1em;
 	position: absolute;
 }
 
