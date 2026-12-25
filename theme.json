@@ -592,6 +592,14 @@
 					}
 				}
 			},
+			"core/audio": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|70",
+						"top": "var:preset|spacing|70"
+					}
+				}
+			},
 			"core/button": {
 				"variations": {
 					"outline": {
@@ -609,14 +617,22 @@
 					}
 				}
 			},
+			"core/buttons": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|60",
+						"top": "var:preset|spacing|60"
+					}
+				}
+			},
 			"core/calendar": {
 				"color": {
 					"text": "var:preset|color|contrast-2"
 				},
 				"spacing": {
 					"margin": {
-						"top": "0",
-						"bottom": "0"
+						"bottom": "var:preset|spacing|60",
+						"top": "var:preset|spacing|60"
 					}
 				},
 				"typography": {
@@ -645,6 +661,10 @@
 				"spacing": {
 					"blockGap": {
 						"left": "var:preset|spacing|grid-gutter",
+						"top": "var:preset|spacing|70"
+					},
+					"margin": {
+						"bottom": "var:preset|spacing|70",
 						"top": "var:preset|spacing|70"
 					}
 				}
@@ -686,11 +706,47 @@
 			"core/cover": {
 				"border": {
 					"radius": "var:preset|border-radius|small"
+				},
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|70",
+						"top": "var:preset|spacing|70"
+					}
+				}
+			},
+			"core/embed": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|70",
+						"top": "var:preset|spacing|70"
+					}
+				}
+			},
+			"core/file": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|60",
+						"top": "var:preset|spacing|60"
+					}
+				}
+			},
+			"core/gallery": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|70",
+						"top": "var:preset|spacing|70"
+					}
 				}
 			},
 			"core/image": {
 				"border": {
 					"radius": "var:preset|border-radius|small"
+				},
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|70",
+						"top": "var:preset|spacing|70"
+					}
 				},
 				"variations": {
 					"rounded": {
@@ -725,6 +781,14 @@
 					}
 				}
 			},
+			"core/media-text": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|70",
+						"top": "var:preset|spacing|70"
+					}
+				}
+			},
 			"core/navigation": {
 				"color": {
 					"text": "var:preset|color|contrast"
@@ -747,6 +811,14 @@
 						"typography": {
 							"textDecoration": "none"
 						}
+					}
+				}
+			},
+			"core/playlist": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|70",
+						"top": "var:preset|spacing|70"
 					}
 				}
 			},
@@ -921,6 +993,10 @@
 					}
 				},
 				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|70",
+						"top": "var:preset|spacing|70"
+					},
 					"padding": {
 						"top": "0",
 						"right": "0",
@@ -933,6 +1009,16 @@
 					"lineHeight": "1.4"
 				}
 			},
+			"core/quote": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|60",
+						"left": "0",
+						"right": "0",
+						"top": "var:preset|spacing|60"
+					}
+				}
+			},
 			"core/search": {
 				"elements": {
 					"button": {
@@ -943,6 +1029,14 @@
 				},
 				"typography": {
 					"fontSize": "var:preset|font-size|small"
+				}
+			},
+			"core/separator": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|70",
+						"top": "var:preset|spacing|70"
+					}
 				}
 			},
 			"core/site-title": {
@@ -985,6 +1079,22 @@
 			"core/social-links": {
 				"spacing": {
 					"blockGap": "0.5em"
+				}
+			},
+			"core/table": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|60",
+						"top": "var:preset|spacing|60"
+					}
+				}
+			},
+			"core/tabs": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|60",
+						"top": "var:preset|spacing|60"
+					}
 				}
 			},
 			"core/tag-cloud": {
@@ -1059,6 +1169,14 @@
 						"typography": {
 							"textDecoration": "none"
 						}
+					}
+				}
+			},
+			"core/video": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|70",
+						"top": "var:preset|spacing|70"
 					}
 				}
 			}

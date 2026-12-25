@@ -16,6 +16,10 @@
 	<h2 class="wp-block-heading has-heading-6-font-size"><?php echo esc_html_x( 'Calendar', 'Widget heading', 'fukasawa-blocks' ); ?></h2>
 	<!-- /wp:heading -->
 
-	<!-- wp:calendar /-->
+	<!-- wp:group {"layout":{"type":"default"}} -->
+	<div class="wp-block-group">
+		<!-- wp:calendar /-->
+	</div>
+	<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
