@@ -1,0 +1,39 @@
+<?php
+/**
+ * Title: Masonry with image first, no excerpt
+ * Slug: fukasawa-blocks/query-image-first-no-excerpt
+ * Description: Posts in a masonry grid. Each card has the image, title and date.
+ * Categories: posts
+ * Block Types: core/query
+ *
+ * @package Fukasawa_Blocks
+ */
+
+?>
+<!-- wp:query {"queryId":1,"query":{"perPage":12,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"layout":{"type":"default"}} -->
+<div class="wp-block-query"><!-- wp:post-template {"className":"is-style-masonry","layout":{"type":"grid","minimumColumnWidth":"18rem"}} -->
+<!-- wp:group {"className":"is-style-card","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-card"><!-- wp:post-featured-image {"isLink":true} /-->
+
+<!-- wp:post-title {"level":2,"isLink":true,"fontSize":"medium"} /-->
+
+<!-- wp:separator {"className":"is-style-short","backgroundColor":"contrast-5"} -->
+<hr class="wp-block-separator has-text-color has-contrast-5-color has-alpha-channel-opacity has-contrast-5-background-color has-background is-style-short"/>
+<!-- /wp:separator -->
+
+<!-- wp:post-date {"isLink":true,"style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}},"typography":{"textTransform":"uppercase"}},"textColor":"contrast-3","fontSize":"xx-small"} /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-no-results -->
+<!-- wp:pattern {"slug":"fukasawa-blocks/hidden-no-results"} /-->
+<!-- /wp:query-no-results -->
+
+<!-- wp:query-pagination {"className":"is-style-load-more","layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|70"}}}} -->
+<!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination --></div>
+<!-- /wp:query -->

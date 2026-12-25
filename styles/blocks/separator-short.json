@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
+	"version": 3,
+	"title": "Short",
+	"slug": "short",
+	"blockTypes": [
+		"core/separator"
+	],
+	"styles": {
+		"css": "width: 48px; margin-inline-start: 0;"
+	}
+}

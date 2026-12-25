@@ -26,6 +26,54 @@ Tested up to: 7.2
 	}
 }
 
+/* IMAGE POSTS
+   In a Card with a featured image, posts with the Image format show only the photo. The title
+   appears on top of it on hover and keyboard focus. */
+
+:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) {
+	padding: 0;
+	position: relative;
+}
+
+:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > * {
+	margin-block: 0;
+}
+
+:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > :not(.wp-block-post-featured-image, .wp-block-post-title) {
+	display: none;
+}
+
+:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-post-title {
+	align-items: center;
+	background: rgb(17 17 17 / 60%);
+	color: #fff;
+	display: flex;
+	inset: 0;
+	justify-content: center;
+	opacity: 0;
+	padding: 16px;
+	pointer-events: none; /* Clicks go to the image link below. */
+	position: absolute;
+	text-align: center;
+	z-index: 1;
+}
+
+:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image):has(:focus-visible) > .wp-block-post-title {
+	opacity: 1;
+}
+
+@media (hover: hover) {
+	:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image):hover > .wp-block-post-title {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:where(.wp-block-post.format-image) .is-style-card > .wp-block-post-title {
+		transition: opacity .15s linear;
+	}
+}
+
 /* LOAD MORE
    Style for the Pagination block. The script in assets/js/load-more.js turns the next link into a button.
    Without JavaScript, the regular pagination shows. */
