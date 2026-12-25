@@ -108,6 +108,13 @@ function fukasawa_blocks_block_styles() {
 		)
 	);
 	register_block_style(
+		'core/query-title',
+		array(
+			'name'  => 'label-above',
+			'label' => __( 'Label above', 'fukasawa-blocks' ),
+		)
+	);
+	register_block_style(
 		array( 'core/archives', 'core/categories', 'core/page-list' ),
 		array(
 			'name'  => 'separated',
@@ -342,6 +349,27 @@ function fukasawa_blocks_post_navigation_image( $block_content, $block ) {
 add_filter( 'render_block_core/post-navigation-link', 'fukasawa_blocks_post_navigation_image', 10, 2 );
 
 /**
+ * Turn the prefix of an archive title, like "Category:", into a label above the title in Query Title blocks with the
+ * "Label above" style. The label is part of the heading, so screen readers still announce both.
+ */
+function fukasawa_blocks_archive_title_label( $block_content, $block ) {
+
+	if ( ! str_contains( $block['attrs']['className'] ?? '', 'is-style-label-above' ) ) {
+		return $block_content;
+	}
+
+	return preg_replace_callback(
+		'/^(\s*<h[1-6]\b[^>]*>)([^<]+)(<span>)/u',
+		function ( $matches ) {
+			$label = preg_replace( '/[\s:：]+$/u', '', $matches[2] );
+			return $matches[1] . '<span class="fukasawa-blocks-title-label">' . $label . '</span> ' . $matches[3];
+		},
+		$block_content
+	) ?? $block_content;
+}
+add_filter( 'render_block_core/query-title', 'fukasawa_blocks_archive_title_label', 10, 2 );
+
+/**
  * Make the comment form title an H2 in the Heading 3 size, like the comments title. WordPress renders it as an H3,
  * which skips a level on posts without comments and without an H2 in the content.
  *
@@ -418,9 +446,9 @@ add_action( 'enqueue_block_assets', 'fukasawa_blocks_editor_masonry_fallback' );
  *
  * Elements with a .has-heading-{level}-font-size class get the typography of that heading level from the global
  * styles (theme.json merged with changes made in the Site Editor), except the font size, which the class sets. The
- * Details summary and the label in the post navigation get the Heading 6 typography, font size included. The header
- * cells of tables and calendars and the calendar caption get it except the font size. The styles are generated, so
- * they stay in sync when the heading styles change.
+ * Details summary and the labels in the post navigation and archive titles get the Heading 6 typography, font size
+ * included. The header cells of tables and calendars and the calendar caption get it except the font size. The styles
+ * are generated, so they stay in sync when the heading styles change.
  */
 function fukasawa_blocks_heading_font_size_styles() {
 
@@ -435,7 +463,7 @@ function fukasawa_blocks_heading_font_size_styles() {
 		$rules      = array( ':root :where(.has-heading-' . $level . '-font-size)' => $no_size );
 
 		if ( 6 === $level ) {
-			$rules[':root :where(.wp-block-details summary, .is-style-image-arrow .post-navigation-link__label, .is-style-image-arrow > a.block-editor-rich-text__editable)'] = $typography;
+			$rules[':root :where(.fukasawa-blocks-title-label, .wp-block-details summary, .is-style-image-arrow .post-navigation-link__label, .is-style-image-arrow > a.block-editor-rich-text__editable)'] = $typography;
 
 			// The calendar header cells need a stronger selector than :where(), to override the font weight from Core.
 			$rules[':root :where(.wp-block-calendar caption, .wp-block-table th), .wp-block-calendar table th'] = $no_size;
