@@ -483,6 +483,21 @@
 					"radius": "var:preset|border-radius|small"
 				}
 			},
+			"caption": {
+				"color": {
+					"text": "var:preset|color|contrast-3"
+				},
+				"spacing": {
+					"margin": {
+						"top": "0.75em"
+					}
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent",
+					"fontSize": "var:preset|font-size|x-small",
+					"lineHeight": "1.4"
+				}
+			},
 			"textInput": {
 				"::placeholder": {
 					"color": {
