@@ -130,6 +130,11 @@
 					"slug": "body-margin"
 				},
 				{
+					"name": "Box Padding",
+					"size": "max(var(--wp--preset--spacing--body-margin), min(20vw - 152px, 96px))",
+					"slug": "box-padding"
+				},
+				{
 					"name": "Grid Gutter",
 					"size": "clamp(24px, 2vw + 12px, 32px)",
 					"slug": "grid-gutter"

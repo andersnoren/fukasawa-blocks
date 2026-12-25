@@ -796,7 +796,7 @@ body {
    The text lines up with the content, and the arrow sits at the edge, where there's space for it. In the editor, the
    label and the title are separate links. */
 .wp-block-post-navigation-link.is-style-image-arrow {
-	padding-inline: max(var(--wp--preset--spacing--body-margin), (100% - var(--wp--style--global--content-size)) / 2);
+	padding-inline: max(var(--wp--preset--spacing--box-padding), (100% - var(--wp--style--global--content-size)) / 2);
 	position: relative;
 }
 
