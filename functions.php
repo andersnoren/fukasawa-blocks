@@ -108,6 +108,20 @@ function fukasawa_blocks_block_styles() {
 		)
 	);
 	register_block_style(
+		'core/post-excerpt',
+		array(
+			'name'  => 'clamp-2',
+			'label' => __( 'Two lines', 'fukasawa-blocks' ),
+		)
+	);
+	register_block_style(
+		'core/post-excerpt',
+		array(
+			'name'  => 'clamp-3',
+			'label' => __( 'Three lines', 'fukasawa-blocks' ),
+		)
+	);
+	register_block_style(
 		'core/query-title',
 		array(
 			'name'  => 'label-above',
