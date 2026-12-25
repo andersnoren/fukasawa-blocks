@@ -9,6 +9,68 @@
  */
 ( function () {
 	const text = window.fukasawaBlocksLoadMore;
+	let batch = 0;
+
+	/**
+	 * Bring over the CSS that WordPress prints for single blocks on the fetched page, like block styles
+	 * and link colors. It numbers those classes from 1 on every page, so the same class can belong to
+	 * different blocks on the two pages. The ones in the new posts get a name of their own.
+	 */
+	function addStyles( page, items ) {
+		if ( ! CSSStyleSheet.prototype.replaceSync ) {
+			return;
+		}
+
+		batch++;
+		const names = new Map();
+
+		items.forEach( function ( item ) {
+			[ item, ...item.querySelectorAll( '[class]' ) ].forEach( function ( element ) {
+				Array.from( element.classList ).forEach( function ( name ) {
+					if ( /^(is-style-.+--|wp-elements-|wp-container-.+-)[\da-f]+$/.test( name ) ) {
+						names.set( name, name + '-more-' + batch );
+						element.classList.replace( name, names.get( name ) );
+					}
+				} );
+			} );
+		} );
+
+		if ( ! names.size ) {
+			return;
+		}
+
+		const selector = /\.((?:is-style-|wp-elements-|wp-container-)[\w-]+)/g;
+
+		page.querySelectorAll( 'style' ).forEach( function ( source ) {
+			if ( ! /is-style-.+--|wp-elements-|wp-container-/.test( source.textContent ) ) {
+				return;
+			}
+
+			const sheet = new CSSStyleSheet();
+			sheet.replaceSync( source.textContent );
+
+			const css = Array.from( sheet.cssRules, function ( rule ) {
+				let isUsed = false;
+				const renamed = rule.cssText.replace( selector, function ( match, name ) {
+					isUsed = isUsed || names.has( name );
+					return names.has( name ) ? '.' + names.get( name ) : match;
+				} );
+				return isUsed ? renamed : '';
+			} ).join( '' );
+
+			if ( css ) {
+				// Next to the same styles on this page, so the order of the CSS stays the same.
+				const style = document.createElement( 'style' );
+				const existing = source.id && document.getElementById( source.id );
+				style.textContent = css;
+				if ( existing ) {
+					existing.after( style );
+				} else {
+					document.head.append( style );
+				}
+			}
+		} );
+	}
 
 	function setup( query ) {
 		const grid = query.querySelector( '.wp-block-post-template' );
@@ -71,6 +133,7 @@
 				} );
 				return ! id || ! grid.querySelector( ':scope > .' + id );
 			} );
+			addStyles( page, items );
 			grid.append( ...items );
 
 			const nextLink = nextQuery.querySelector( 'a.wp-block-query-pagination-next' );
