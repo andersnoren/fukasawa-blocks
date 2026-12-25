@@ -575,6 +575,18 @@ body {
 	}
 }
 
+/* POST CONTENT
+   The block fills the white box, so wide and full images can use the space. Images aligned left and
+   right stay at the edges of the text. */
+
+.wp-block-post-content.is-layout-constrained > .alignleft {
+	margin-inline-start: max(0px, (100% - var(--wp--style--global--content-size)) / 2);
+}
+
+.wp-block-post-content.is-layout-constrained > .alignright {
+	margin-inline-end: max(0px, (100% - var(--wp--style--global--content-size)) / 2);
+}
+
 /* LOAD MORE
    Style for the Pagination block. The script in assets/js/load-more.js turns the next link into a button.
    Without JavaScript, the regular pagination shows. */
