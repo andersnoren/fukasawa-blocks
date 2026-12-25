@@ -236,6 +236,50 @@ function fukasawa_blocks_editor_masonry_fallback() {
 }
 add_action( 'enqueue_block_assets', 'fukasawa_blocks_editor_masonry_fallback' );
 
+/**
+ * Give the heading font size classes the typography of the matching heading level.
+ *
+ * Elements with a .has-heading-{level}-font-size class get the typography of that heading level from the global
+ * styles (theme.json merged with changes made in the Site Editor), except the font size, which the class sets. The
+ * Details summary gets the Heading 6 typography, font size included, and the header cells of tables and calendars
+ * and the calendar caption get it except the font size. The styles are generated, so they stay in sync when the
+ * heading styles change.
+ */
+function fukasawa_blocks_heading_font_size_styles() {
+
+	$css     = '';
+	$heading = (array) wp_get_global_styles( array( 'elements', 'heading', 'typography' ) );
+
+	foreach ( range( 1, 6 ) as $level ) {
+
+		// The shared heading styles, overridden by the styles for this level.
+		$typography = array_merge( $heading, (array) wp_get_global_styles( array( 'elements', 'h' . $level, 'typography' ) ) );
+		$no_size    = array_diff_key( $typography, array( 'fontSize' => true ) );
+		$rules      = array( ':root :where(.has-heading-' . $level . '-font-size)' => $no_size );
+
+		if ( 6 === $level ) {
+			$rules[':root :where(.wp-block-details summary)'] = $typography;
+
+			// The calendar header cells need a stronger selector than :where(), to override the font weight from Core.
+			$rules[':root :where(.wp-block-calendar caption, .wp-block-table th), .wp-block-calendar table th'] = $no_size;
+		}
+
+		foreach ( $rules as $selector => $rule ) {
+			$styles = wp_style_engine_get_styles( array( 'typography' => $rule ), array( 'selector' => $selector ) );
+			$css   .= $styles['css'] ?? '';
+		}
+	}
+
+	if ( ! $css ) {
+		return;
+	}
+
+	wp_register_style( 'fukasawa-blocks-heading-font-sizes', false, array(), wp_get_theme( get_template() )->get( 'Version' ) );
+	wp_add_inline_style( 'fukasawa-blocks-heading-font-sizes', $css );
+	wp_enqueue_style( 'fukasawa-blocks-heading-font-sizes' );
+}
+add_action( 'enqueue_block_assets', 'fukasawa_blocks_heading_font_size_styles' );
+
 function fukasawa_blocks_setup() {
 	add_editor_style( 'style.css' );
 	add_theme_support( 'post-formats', array( 'image' ) );

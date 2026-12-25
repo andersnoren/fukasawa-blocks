@@ -390,6 +390,38 @@
 					"letterSpacing": "var:custom|typography|letter-spacing|heading"
 				}
 			},
+			"h1": {
+				"typography": {
+					"fontSize": "var:preset|font-size|heading-1"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var:preset|font-size|heading-2"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "var:preset|font-size|heading-3"
+				}
+			},
+			"h4": {
+				"typography": {
+					"fontSize": "var:preset|font-size|heading-4"
+				}
+			},
+			"h5": {
+				"typography": {
+					"fontSize": "var:preset|font-size|heading-5"
+				}
+			},
+			"h6": {
+				"typography": {
+					"fontSize": "var:preset|font-size|heading-6",
+					"letterSpacing": "var:custom|typography|letter-spacing|uppercase",
+					"textTransform": "uppercase"
+				}
+			},
 			"button": {
 				"typography": {
 					"fontFamily": "var:preset|font-family|accent",

@@ -478,8 +478,9 @@ body {
 	padding-bottom: 0.75em;
 }
 
-/* Relative to the X-Small size, so it scales with the block's font size. */
-.wp-block-calendar :is(caption, th) {
+/* Relative to the block's font size, so it scales with it. The rest of the typography is Heading 6, from functions.php. */
+.wp-block-calendar :is(caption, th),
+.wp-block-table th {
 	font-size: 0.875em;
 }
 
@@ -507,13 +508,6 @@ body {
 
 .wp-block-calendar .wp-calendar-nav-next {
 	text-align: end;
-}
-
-.wp-block-calendar table caption,
-.wp-block-calendar table th {
-	font-weight: 600;
-	letter-spacing: var(--wp--custom--typography--letter-spacing--uppercase);
-	text-transform: uppercase;
 }
 
 .wp-block-archives-dropdown label,
