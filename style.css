@@ -124,8 +124,9 @@ body {
 /* ACCORDION MENU
    Style for vertical Navigation blocks. Submenus open in place, below their parent. */
 
-/* The title and the arrow share the first row, so the arrow stays beside a long title. */
+/* The title and the arrow share the first row, so the arrow stays beside the first line of a long title. */
 .wp-block-navigation.is-style-accordion.is-vertical .has-child {
+	align-items: baseline;
 	display: grid;
 	grid-template-columns: auto 1fr;
 }
@@ -159,20 +160,24 @@ body {
 }
 
 /* ARROW
-   A disc in the text color, with the arrow cut out of it by the mask. */
+   A disc in the text color, as tall as the capital letters, with the arrow cut out of it. The shape is
+   a single path, as Safari draws masks inside an SVG at a low resolution. */
 .wp-block-navigation.is-style-accordion .wp-block-navigation__submenu-icon {
+	align-self: baseline;
 	background: none;
 	border-radius: 50%;
-	height: 1.15em;
+	font: inherit;
+	height: 1cap;
+	line-height: 0;
 	margin-inline-start: .45em;
-	width: 1.15em;
+	width: 1cap;
 }
 
 .wp-block-navigation.is-style-accordion .wp-block-navigation__submenu-icon svg {
 	background: currentColor;
 	display: block;
 	margin: 0;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cmask id='m'%3E%3Cpath fill='%23fff' d='M0 0h16v16H0z'/%3E%3Cpath d='M4.75 6.5 8 9.75l3.25-3.25' fill='none' stroke='%23000' stroke-width='1.75'/%3E%3C/mask%3E%3Ccircle cx='8' cy='8' r='8' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.98 5.1 8 8.12l3.02-3.02 1.56 1.56L8 11.24 3.42 6.66z'/%3E%3C/svg%3E") center / contain no-repeat;
 	stroke: none;
 }
 
@@ -185,11 +190,11 @@ body {
 /* When the whole title is a button, the arrow sits in the space after the title. */
 .wp-block-navigation.is-style-accordion.is-vertical .has-child > .wp-block-navigation-submenu__toggle.wp-block-navigation-item__content,
 .wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation__submenu-container > .wp-block-navigation-item > .wp-block-navigation-submenu__toggle.wp-block-navigation-item__content {
-	padding-inline-end: 1.6em;
+	padding-inline-end: calc(1cap + .45em);
 }
 
 .wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation-submenu__toggle + .wp-block-navigation__submenu-icon {
-	margin-inline-start: -1.15em;
+	margin-inline-start: -1cap;
 }
 
 /* A larger click area for the arrow, when it's a button of its own. Reaches halfway to the items above and below. */
@@ -199,7 +204,7 @@ body {
 
 .is-style-accordion .wp-block-navigation__submenu-icon.wp-block-navigation-submenu__toggle::after {
 	content: "";
-	inset-block: -.6em;
+	inset-block: calc((1cap - 2.25em) / 2);
 	inset-inline: -.45em -1em;
 	position: absolute;
 }
