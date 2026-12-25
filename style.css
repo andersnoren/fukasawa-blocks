@@ -161,7 +161,7 @@ body {
 /* Matches the selector that WordPress opens submenus with, which sets a minimum width. */
 .wp-block-navigation.is-style-accordion.is-vertical .has-child:not(.open-always) .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ .wp-block-navigation__submenu-container,
 .wp-block-navigation.is-style-accordion.is-vertical .block-editor-block-list__block.has-child:is(.is-selected, .has-child-selected) > .wp-block-navigation__submenu-container {
-	border-inline-start: 2px solid var(--wp--preset--color--contrast-5);
+	border-inline-start: 1px solid var(--wp--preset--color--contrast-5);
 	margin-block-start: var(--wp--preset--spacing--20);
 	min-width: 0;
 	padding-block-start: 0;
@@ -180,7 +180,8 @@ body {
 
 /* ARROW
    A disc in the text color, slightly taller than the capital letters and centered on the first line, with
-   the arrow cut out of it. The shape is a single path, as Safari draws masks inside an SVG at a low resolution. */
+   the arrow cut out of it, slightly off center in the direction it points. The shape is a single path, as
+   Safari draws masks inside an SVG at a low resolution. */
 .wp-block-navigation.is-style-accordion {
 	--disc: calc(1cap + .25em);
 }
@@ -202,7 +203,7 @@ body {
 	background: currentColor;
 	display: block;
 	margin: 0;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.73 5.35 8 8.62l3.27-3.27 1.06 1.06L8 10.74 3.67 6.41z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.73 5.85 8 9.12l3.27-3.27 1.06 1.06L8 11.24 3.67 6.91z'/%3E%3C/svg%3E") center / contain no-repeat;
 	stroke: none;
 }
 
@@ -239,7 +240,7 @@ body {
 /* An arrow that points up, instead of rotating the disc, which makes it move by a pixel in Safari. */
 .wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation-submenu__toggle[aria-expanded="true"] + .wp-block-navigation__submenu-icon > svg,
 .wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation-submenu__toggle[aria-expanded="true"] > svg {
-	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.73 10.65 8 7.38l3.27 3.27 1.06-1.06L8 5.26 3.67 9.59z'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.73 10.15 8 6.88l3.27 3.27 1.06-1.06L8 4.76 3.67 9.09z'/%3E%3C/svg%3E");
 	transform: none;
 }
 
