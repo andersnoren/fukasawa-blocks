@@ -60,7 +60,6 @@
 				"letter-spacing": {
 					"heading": "-0.01em",
 					"heading-1": "-0.02em",
-					"site-title": "0.095em",
 					"uppercase": "0.05em"
 				}
 			}
@@ -1217,7 +1216,7 @@
 					"fontFamily": "var:preset|font-family|accent",
 					"fontSize": "17px",
 					"fontWeight": "700",
-					"letterSpacing": "var:custom|typography|letter-spacing|site-title",
+					"letterSpacing": "var:custom|typography|letter-spacing|uppercase",
 					"lineHeight": "1.5",
 					"textTransform": "uppercase"
 				},

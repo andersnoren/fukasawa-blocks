@@ -68,7 +68,7 @@ body {
 :where(.wp-block-site-title) > a {
 	-webkit-box-decoration-break: clone;
 	box-decoration-break: clone;
-	padding-inline: 3px calc(3px - var(--wp--custom--typography--letter-spacing--site-title)); /* Evens out the letter spacing after the last letter. */
+	padding-inline: 3px calc(3px - var(--wp--custom--typography--letter-spacing--uppercase)); /* Evens out the letter spacing after the last letter. */
 }
 
 :where(.wp-block-site-title) > a::after {
@@ -98,7 +98,7 @@ body {
 		outline: 3px solid;
 		outline-offset: -3px;
 		padding-block: 13px;
-		padding-inline: 16px calc(16px - var(--wp--custom--typography--letter-spacing--site-title));
+		padding-inline: 16px calc(16px - var(--wp--custom--typography--letter-spacing--uppercase));
 	}
 
 	:root .wp-block-site-title > a::after {
