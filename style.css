@@ -652,43 +652,23 @@ body {
    Block style: Label above title. The label gets the Heading 6 typography from functions.php. In the editor, the label
    and the title are separate links. */
 
-/* The two links share the width, with a line between them. A single link gets all of it, since WordPress prints an
-   empty block when there's no previous or next post. */
+/* The two links share the width. WordPress prints an empty block when there's no previous or next post, so the other
+   one keeps its place. */
 .fukasawa-blocks-post-navigation > .wp-block-post-navigation-link {
 	flex: 1 1 0;
 	position: relative;
 }
 
-/* The link covers its whole half. Not in the editor, where the title is a separate link without this class. */
+/* The link covers the space around it. Not in the editor, where the title is a separate link without this class. */
 .fukasawa-blocks-post-navigation a:has(> .post-navigation-link__title)::after {
 	content: "";
 	inset: 0;
 	position: absolute;
 }
 
-.fukasawa-blocks-post-navigation a:has(> .post-navigation-link__title):focus-visible {
-	outline: none;
-}
-
-.fukasawa-blocks-post-navigation a:has(> .post-navigation-link__title):focus-visible::after {
-	outline: 2px solid var(--wp--preset--color--accent-1);
-	outline-offset: -4px;
-}
-
-.fukasawa-blocks-post-navigation > .wp-block-post-navigation-link:has(a) + .wp-block-post-navigation-link:has(a) {
-	border-inline-start: 1px solid var(--wp--preset--color--contrast-5);
-}
-
-.fukasawa-blocks-post-navigation > .wp-block-post-navigation-link:not(:has(a)),
+/* On a site with a single post. */
 .fukasawa-blocks-post-navigation:not(:has(a)) {
 	display: none;
-}
-
-@media (max-width: 599px) {
-	.fukasawa-blocks-post-navigation > .wp-block-post-navigation-link:has(a) + .wp-block-post-navigation-link:has(a) {
-		border-block-start: 1px solid var(--wp--preset--color--contrast-5);
-		border-inline-start: 0;
-	}
 }
 
 .is-style-label-above > a,
@@ -772,18 +752,6 @@ body {
 
 .wp-block-post-comments-form .comment-form-cookies-consent #wp-comment-cookies-consent {
 	margin: 0;
-}
-
-/* Without comments, the form's title comes first in the box and doesn't need a margin above it. */
-
-:root :where(.wp-block-comments:not(:has(> .wp-block-comments-title)) > .comment-respond > .comment-reply-title) {
-	margin-top: 0;
-}
-
-/* The box around the comments is hidden when there are no comments and comments are closed. Remove the class
-   from the Group block to always show the box. */
-.fukasawa-blocks-comments:where(:not(:has(.wp-block-comments))) {
-	display: none;
 }
 
 /* LOAD MORE

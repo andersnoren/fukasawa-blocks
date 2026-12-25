@@ -11,7 +11,7 @@
 ?>
 <!-- wp:comments {"className":"wp-block-comments-query-loop"} -->
 <div class="wp-block-comments wp-block-comments-query-loop">
-	<!-- wp:comments-title {"showPostTitle":false,"style":{"spacing":{"margin":{"top":"0"}}},"fontSize":"heading-4"} /-->
+	<!-- wp:comments-title {"showPostTitle":false,"fontSize":"heading-4"} /-->
 
 	<!-- wp:comment-template {"className":"is-style-comments-separated"} -->
 		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
