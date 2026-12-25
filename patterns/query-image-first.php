@@ -20,7 +20,7 @@
 
 <!-- wp:post-excerpt {"excerptLength":20,"style":{"spacing":{"margin":{"top":"var:preset|spacing|20"}}},"textColor":"contrast-2","fontSize":"x-small"} /-->
 
-<!-- wp:post-date {"isLink":true,"style":{"typography":{"fontWeight":"600","letterSpacing":"0.05em","textTransform":"uppercase"}},"textColor":"contrast-3","fontSize":"xx-small"} /--></div>
+<!-- wp:post-date {"isLink":true,"style":{"typography":{"fontWeight":"600"}},"textColor":"contrast-3","fontSize":"xx-small"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 <!-- /wp:post-template -->
