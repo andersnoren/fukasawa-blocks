@@ -613,7 +613,7 @@ body {
 }
 
 /* POST META
-   An item with a slash is hidden when its block has nothing to show: posts without categories, or with comments closed. */
+   Hides the comments link, with its slash, when comments are closed, and the terms on posts without any. */
 
 .fukasawa-blocks-meta-item:not(:has(.wp-block-post-terms, .wp-block-post-comments-link)) {
 	display: none;
