@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
+	"version": 3,
+	"title": "Thin",
+	"slug": "thin",
+	"blockTypes": [
+		"core/separator"
+	],
+	"styles": {
+		"border": {
+			"top": {
+				"width": "1px"
+			}
+		}
+	}
+}
