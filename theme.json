@@ -309,6 +309,11 @@
 			"area": "navigation-overlay",
 			"name": "navigation-overlay",
 			"title": "Navigation Overlay"
+		},
+		{
+			"area": "uncategorized",
+			"name": "posts",
+			"title": "Posts"
 		}
 	],
 	"customTemplates": [
