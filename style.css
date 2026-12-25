@@ -1,0 +1,27 @@
+/*
+Theme Name: Fukasawa Blocks
+Text Domain: fukasawa-blocks
+Version: 0.1.0
+Description: A masonry blog theme, rebuilt from the classic Fukasawa theme as a block theme. In development.
+Author: Anders Norén
+Author URI: https://andersnoren.se
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Requires at least: 7.2
+Requires PHP: 7.4
+Tested up to: 7.2
+*/
+
+/* MASONRY
+   Uses the browser's own masonry (Grid Lanes) where it's supported. Other browsers get the
+   fallback script in assets/js/masonry-fallback.js, which only loads when this test fails. */
+
+.wp-block-post-template.is-style-masonry.is-layout-grid > li {
+	align-self: start;
+}
+
+@supports (display: grid-lanes) {
+	.wp-block-post-template.is-style-masonry.is-layout-grid {
+		display: grid-lanes;
+	}
+}
