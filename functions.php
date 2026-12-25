@@ -350,24 +350,31 @@ add_filter( 'render_block_core/post-navigation-link', 'fukasawa_blocks_post_navi
 
 /**
  * Turn the prefix of an archive title, like "Category:", into a label above the title in Query Title blocks with the
- * "Label above" style. The label is part of the heading, so screen readers still announce both.
+ * "Label above" style. On search results, the label is "Search results" and the title is the search term. The label is
+ * part of the heading, so screen readers still announce both.
  */
-function fukasawa_blocks_archive_title_label( $block_content, $block ) {
+function fukasawa_blocks_query_title_label( $block_content, $block ) {
 
-	if ( ! str_contains( $block['attrs']['className'] ?? '', 'is-style-label-above' ) ) {
+	if ( ! str_contains( $block['attrs']['className'] ?? '', 'is-style-label-above' ) || ! preg_match( '/^(\s*<h[1-6]\b[^>]*>)(.*)(<\/h[1-6]>)/su', $block_content, $matches ) ) {
 		return $block_content;
 	}
 
-	return preg_replace_callback(
-		'/^(\s*<h[1-6]\b[^>]*>)([^<]+)(<span>)/u',
-		function ( $matches ) {
-			$label = preg_replace( '/[\s:：]+$/u', '', $matches[2] );
-			return $matches[1] . '<span class="fukasawa-blocks-title-label">' . $label . '</span> ' . $matches[3];
-		},
-		$block_content
-	) ?? $block_content;
+	list( , $before, $title, $after ) = $matches;
+
+	if ( 'search' === ( $block['attrs']['type'] ?? '' ) ) {
+		$label = esc_html_x( 'Search results', 'Label above the search term', 'fukasawa-blocks' );
+		$title = ( $block['attrs']['showSearchTerm'] ?? true ) ? esc_html( trim( get_search_query( false ) ) ) : '';
+	} elseif ( preg_match( '/^([^<]+)(<span>.*)$/su', $title, $parts ) ) {
+		$label = preg_replace( '/[\s:：]+$/u', '', $parts[1] );
+		$title = $parts[2];
+	} else {
+		return $block_content;
+	}
+
+	// An empty search has no term, so the label is the title.
+	return '' === $title ? $before . $label . $after : $before . '<span class="fukasawa-blocks-title-label">' . $label . '</span> ' . $title . $after;
 }
-add_filter( 'render_block_core/query-title', 'fukasawa_blocks_archive_title_label', 10, 2 );
+add_filter( 'render_block_core/query-title', 'fukasawa_blocks_query_title_label', 10, 2 );
 
 /**
  * Make the comment form title an H2 in the Heading 3 size, like the comments title. WordPress renders it as an H3,

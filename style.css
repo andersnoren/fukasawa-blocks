@@ -293,6 +293,11 @@ body {
 	padding: 4px;
 }
 
+/* The text in the field is dark, so the field is light on a dark background. */
+:where(.has-contrast-background-color) .wp-block-search__button-inside .wp-block-search__inside-wrapper {
+	background-color: var(--wp--preset--color--base);
+}
+
 .wp-block-search__button-inside .wp-block-search__inside-wrapper:focus-within {
 	border-color: var(--wp--preset--color--accent-1);
 	box-shadow: 0 0 0 3px color-mix(in srgb, var(--wp--preset--color--accent-1) 25%, transparent);
@@ -629,6 +634,11 @@ body {
 
 /* ARCHIVE TITLE
    Block style: Label above. The label is added in functions.php, and gets the Heading 6 typography there. */
+
+/* Long search terms. */
+:where(.wp-block-query-title) {
+	overflow-wrap: anywhere;
+}
 
 .fukasawa-blocks-title-label {
 	display: block;
