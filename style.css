@@ -371,6 +371,24 @@ body {
 	margin-bottom: .5em;
 }
 
+/* The quotation mark. */
+.wp-block-pullquote::before {
+	background-color: currentColor;
+	content: "";
+	display: inline-block;
+	height: 1em;
+	margin-bottom: .66em;
+	mask: url(assets/icons/quote.svg) center / contain no-repeat;
+	vertical-align: top;
+	width: 1.274em;
+}
+
+@media (forced-colors: active) {
+	.wp-block-pullquote::before {
+		background-color: CanvasText;
+	}
+}
+
 /* SEARCH
    Lets the field shrink below the browser's default width, which depends on the font and can be wider than the sidebar. */
 

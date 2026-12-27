@@ -285,6 +285,7 @@ function fukasawa_blocks_icons() {
 		'calendar'    => __( 'Calendar', 'fukasawa-blocks' ),
 		'comment'     => __( 'Comment', 'fukasawa-blocks' ),
 		'folder'      => __( 'Folder', 'fukasawa-blocks' ),
+		'quote'       => __( 'Quotation mark', 'fukasawa-blocks' ),
 		'tag'         => __( 'Tag', 'fukasawa-blocks' ),
 	);
 
