@@ -9,6 +9,10 @@
  */
 
 ?>
+<!-- wp:paragraph {"align":"wide","style":{"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|60"}},"typography":{"fontWeight":"700","lineHeight":"0.8"}},"fitText":true} -->
+<p class="alignwide has-fit-text" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--60);font-weight:700;line-height:0.8">404</p>
+<!-- /wp:paragraph -->
+
 <!-- wp:heading {"level":1} -->
 <h1 class="wp-block-heading"><?php echo esc_html_x( 'Page not found', '404 page title', 'fukasawa-blocks' ); ?></h1>
 <!-- /wp:heading -->
