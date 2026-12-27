@@ -377,7 +377,7 @@ body {
 	content: "";
 	display: inline-block;
 	height: .95em;
-	margin: -.05em -.05em .55em;
+	margin: -.05em -.05em .35em;
 	mask: url(assets/icons/quote.svg) center / contain no-repeat;
 	vertical-align: top;
 	width: 1.087em;
