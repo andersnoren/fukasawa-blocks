@@ -30,7 +30,7 @@
 			</div>
 			<!-- /wp:group -->
 
-			<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40","padding":{"left":"64px"}},"@tablet":{"spacing":{"padding":{"left":"0"}}},"@mobile":{"spacing":{"padding":{"left":"0"}}}},"layout":{"type":"default"}} -->
+			<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40","padding":{"left":"64px"}},"@mobile":{"spacing":{"padding":{"left":"0"}}}},"layout":{"type":"default"}} -->
 			<div class="wp-block-group" style="padding-left:64px">
 				<!-- wp:comment-content /-->
 

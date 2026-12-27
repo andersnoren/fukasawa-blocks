@@ -326,7 +326,7 @@
 		},
 		"viewport": {
 			"mobile": "599px",
-			"tablet": "782px"
+			"tablet": "1023px"
 		},
 		"border": {
 			"radiusSizes": [
