@@ -1,5 +1,6 @@
 === Fukasawa Blocks ===
 Contributors: Anlino
+Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=anders%40andersnoren%2ese&lc=US&item_name=Free%20WordPress%20Themes%20from%20Anders%20Noren&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donateCC_LG%2egif%3aNonHosted
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -7,7 +8,53 @@ Stable tag: trunk
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A masonry blog theme, rebuilt from the classic Fukasawa theme as a block theme. In development.
+A masonry blog theme for photographers and collectors, rebuilt from the classic Fukasawa theme as a block theme.
+
+== Description ==
+
+Fukasawa Blocks is a masonry blog theme for photographers and collectors, rebuilt from the classic Fukasawa theme as a block theme. It keeps the white sidebar, the boxed site title and the photos in their original proportions, and lets you edit every part of it in the Site Editor. It comes with five color schemes, five layouts for lists of posts, and more than a dozen patterns for the sidebar. Posts can have the Image format, which shows them as nothing but a photo. A “Load more” button adds older posts to the page, and single posts end with related posts from the same categories.
+
+== Installation ==
+
+1. Make sure you’re running WordPress 7.2 or later.
+2. Upload the theme.
+3. Activate the theme.
+
+== Frequently Asked Questions ==
+
+= I’m switching from Fukasawa. What happens to my widgets? =
+Block themes don’t have widget areas, so your Fukasawa widgets won’t show in Fukasawa Blocks. They aren’t deleted, though. WordPress keeps them, and they come back if you switch back to Fukasawa.
+
+In Fukasawa Blocks, the sidebar is a template part that you edit with blocks in the Site Editor (Appearance → Editor). The Widgets pattern category has more than a dozen ready-made sections for it, like recent posts, recent comments, tags, a calendar and an About box.
+
+= I’m switching from Fukasawa. Where are my gallery slideshows? =
+Fukasawa Blocks doesn’t have a slideshow. In Fukasawa, posts with the Gallery format showed every image uploaded to the post, even if the images weren’t in the text. Fukasawa Blocks only shows what’s in the post. If images are missing from a post, add a Gallery block to it and pick them from the media library. They’re still there.
+
+= Does Fukasawa Blocks support post formats? =
+Yes, the Image format. In lists with cards, posts with the Image format and an image show only the image, and the title appears on top of it when you hover over it. You set a post’s format under Format in the post settings in the editor.
+
+Posts with the Video or Gallery format from Fukasawa look like all other posts.
+
+= How do I use a logo? =
+Open the Site Editor (Appearance → Editor), select the empty Site Logo block above the site title, and add your logo. To change the size of the logo, or to show it without the site title, choose “Edit original” in the sidebar. You can then change the settings of the Site Logo block, and remove the Site Title block below it.
+
+= How do I change the colors? =
+Open the Site Editor and go to Styles. There are five color schemes, and you can change any of the colors. If you had your own accent color in Fukasawa, change the Accent color in the palette.
+
+= How do I change how the posts are shown? =
+Open the Site Editor, select the list of posts, and choose “Edit original” in the sidebar. Then select the Query Loop block, and choose “Change design” in the block toolbar. You can show the image first, last or as the background, show the title first, or leave out the excerpt.
+
+= Why does a post without a featured image show an image? =
+If a post doesn’t have a featured image, the lists show the first image in the post instead. To show another image, set a featured image for the post.
+
+= Can I use page numbers instead of the “Load more” button? =
+Yes. Open the Site Editor, select the list of posts, and choose “Edit original” in the sidebar. Then select the Pagination block below the posts, and change its style from “Load more” to “Default” under Styles in the block settings. You can then add the Page Numbers block to it.
+
+= Where can I get support? =
+Post your question in the theme’s support forum on WordPress.org: https://wordpress.org/support/theme/fukasawa-blocks/
+
+= Where can I request a feature or report a bug? =
+Open an issue in the Fukasawa Blocks GitHub repository: https://github.com/andersnoren/fukasawa-blocks
 
 == Copyright ==
 
@@ -45,3 +92,9 @@ License: CC0 Public Domain, https://creativecommons.org/publicdomain/zero/1.0/
 Avatar placeholder image (assets/images/avatar.png)
 A gray placeholder with a head and shoulders figure, made for Hemingway Blocks.
 License: CC0 Public Domain, https://creativecommons.org/publicdomain/zero/1.0/
+
+== Changelog ==
+
+Version 0.1.0 (unreleased)
+-------------------------
+- Initial release.
