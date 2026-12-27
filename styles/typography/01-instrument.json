@@ -10,7 +10,8 @@
 				},
 				"letter-spacing": {
 					"heading": "0em",
-					"heading-1": "0em"
+					"heading-1": "0em",
+					"heading-6": "0em"
 				}
 			}
 		},
@@ -220,7 +221,6 @@
 			"h6": {
 				"typography": {
 					"fontWeight": "600",
-					"letterSpacing": "0em",
 					"textTransform": "none"
 				}
 			}
