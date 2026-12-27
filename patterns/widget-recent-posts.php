@@ -23,7 +23,7 @@
 			<div class="wp-block-group">
 				<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical"}} -->
 				<div class="wp-block-group">
-					<!-- wp:post-title {"level":0,"isLink":true,"style":{"typography":{"fontWeight":"600"}}} /-->
+					<!-- wp:post-title {"level":0,"isLink":true} /-->
 
 					<!-- wp:post-date {<?php echo fukasawa_blocks_short_date_format_attribute(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>"textColor":"contrast-2","fontSize":"xx-small"} /-->
 				</div>

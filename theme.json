@@ -1171,6 +1171,11 @@
 							"textDecoration": "none"
 						}
 					}
+				},
+				"typography": {
+					"fontWeight": {
+						"ref": "styles.elements.heading.typography.fontWeight"
+					}
 				}
 			},
 			"core/preformatted": {
