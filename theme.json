@@ -91,7 +91,7 @@
 				},
 				{
 					"name": "48px",
-					"size": "clamp(32px, 4.8vw, 48px)",
+					"size": "clamp(40px, 4.8vw, 48px)",
 					"slug": "70"
 				},
 				{
