@@ -347,7 +347,7 @@ body {
 /* The line follows the direction of the text. */
 :root :where(.wp-block-quote:is(.has-text-align-right, :dir(rtl)):not(.has-text-align-center, .is-style-plain)) {
 	border-left: 0;
-	border-right: 2px solid;
+	border-right: 2px solid var(--wp--preset--color--contrast-3);
 	padding-left: 0;
 	padding-right: var(--wp--preset--spacing--50);
 }

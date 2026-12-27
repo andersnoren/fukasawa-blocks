@@ -1177,7 +1177,7 @@
 			"core/quote": {
 				"border": {
 					"left": {
-						"color": "currentColor",
+						"color": "var:preset|color|contrast-3",
 						"style": "solid",
 						"width": "2px"
 					}
