@@ -574,11 +574,12 @@ body {
 	content: "";
 	inset: 0;
 	position: absolute;
+	z-index: 1; /* Above images. */
 }
 
 .wp-block-post-template:is(.is-style-clickable-posts, .is-style-separated-clickable) > .wp-block-post :is(a, button, input):not(.wp-block-post-title a) {
 	position: relative;
-	z-index: 1;
+	z-index: 2;
 }
 
 .wp-block-post-template:is(.is-style-clickable-posts, .is-style-separated-clickable) > .wp-block-post .wp-block-post-title a:focus-visible {
