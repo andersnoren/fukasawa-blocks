@@ -23,7 +23,7 @@
 			<div class="wp-block-group">
 				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","sizeSlug":"medium_large","useFirstImageFromPost":true,"className":"is-style-placeholder","style":{"border":{"radius":"var:preset|border-radius|small"},"spacing":{"margin":{"bottom":"var:preset|spacing|30"}}}} /-->
 
-				<!-- wp:post-title {"level":3,"isLink":true,"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"fontSize":"heading-5"} /-->
+				<!-- wp:post-title {"level":3,"isLink":true,"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"fontSize":"heading-4"} /-->
 
 				<!-- wp:post-excerpt {"excerptLength":20,"style":{"spacing":{"margin":{"top":"var:preset|spacing|20"}}},"fontSize":"x-small"} /-->
 
