@@ -2,14 +2,14 @@
 /**
  * Title: Credits
  * Slug: fukasawa-blocks/hidden-credits
- * Description: The copyright year, site title and theme credit at the bottom of the sidebar.
+ * Description: The copyright year, site title and theme credit in the footer.
  * Inserter: no
  *
  * @package Fukasawa_Blocks
  */
 
 ?>
-<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Credits', 'Block name in the editor', 'fukasawa-blocks' ); ?>"},"style":{"spacing":{"blockGap":"0"},"elements":{"link":{"color":{"text":"currentColor"},":hover":{"color":{"text":"var:preset|color|accent"}}}}},"textColor":"contrast-2","fontSize":"xx-small","layout":{"type":"default"}} -->
+<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Credits', 'Block name in the editor', 'fukasawa-blocks' ); ?>"},"style":{"spacing":{"blockGap":"0"},"elements":{"link":{"color":{"text":"currentColor"},":hover":{"color":{"text":"var:preset|color|accent"}}}},"@tablet":{"layout":{"type":"flex","orientation":"horizontal","justifyContent":"space-between","flexWrap":"wrap"}}},"textColor":"contrast-2","fontSize":"xx-small","layout":{"type":"flex","orientation":"vertical","justifyContent":"left"}} -->
 <div class="wp-block-group has-contrast-2-color has-text-color has-link-color has-xx-small-font-size">
 	<!-- wp:group {"style":{"spacing":{"blockGap":"0.3em"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 	<div class="wp-block-group">
