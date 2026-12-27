@@ -367,6 +367,7 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+	:where(input:not([type="submit"], [type="button"], [type="reset"]), textarea, select),
 	.wp-block-search__button-inside .wp-block-search__inside-wrapper {
 		transition: border-color .15s ease, box-shadow .15s ease;
 	}
