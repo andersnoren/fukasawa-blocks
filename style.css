@@ -922,6 +922,42 @@ span.post-navigation-link__image {
 	max-width: min(100%, var(--wp--style--global--content-size));
 }
 
+/* COLORS AND TEXT SIZES FROM FUKASAWA
+   Older posts can use the names from the classic theme's palette and text sizes. These keep them readable. As with
+   the presets in theme.json, the classes are !important. */
+
+.has-dark-gray-color {
+	color: #444 !important;
+}
+
+.has-dark-gray-background-color {
+	background-color: #444 !important;
+}
+
+.has-medium-gray-color {
+	color: #666 !important;
+}
+
+.has-medium-gray-background-color {
+	background-color: #666 !important;
+}
+
+.has-light-gray-color {
+	color: #767676 !important;
+}
+
+.has-light-gray-background-color {
+	background-color: #767676 !important;
+}
+
+.has-normal-font-size {
+	font-size: var(--wp--preset--font-size--medium) !important;
+}
+
+.has-larger-font-size {
+	font-size: var(--wp--preset--font-size--x-large) !important;
+}
+
 /* POST META */
 
 /* The categories and tags, on posts without any. */
