@@ -506,7 +506,7 @@ body {
 
 .is-style-separated li + li,
 .is-style-separated ul > li:first-child {
-	border-top: 1px solid var(--wp--preset--color--base-2);
+	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast-3) 60%, transparent);
 	margin-top: .5em;
 	padding-top: .5em;
 }
@@ -524,7 +524,7 @@ body {
 }
 
 .is-style-separated-clickable > li + li {
-	border-top: 1px solid var(--wp--preset--color--base-2);
+	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast-3) 60%, transparent);
 	margin-top: .5em;
 	padding-top: .5em;
 }
