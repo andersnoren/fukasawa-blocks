@@ -40,6 +40,14 @@ body {
 	text-wrap: balance;
 }
 
+/* UNDERLINES
+   theme.json has no settings for these. :root matches the specificity of WordPress's own link underline, which resets the thickness. */
+
+:root :where(a, u, ins) {
+	text-decoration-thickness: max(1px, .0625em);
+	text-underline-offset: .2em;
+}
+
 /* BUTTONS
    On hover, outline buttons fill with their text color, and the text gets the color of the background, so the contrast
    stays the same. That only happens where the background color is known. The text color is changed with
