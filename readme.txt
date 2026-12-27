@@ -89,6 +89,10 @@ Instrument Serif font
 License: SIL Open Font License, 1.1, https://opensource.org/licenses/OFL-1.1
 Source: https://fonts.google.com/specimen/Instrument+Serif
 
+Lato font
+License: SIL Open Font License, 1.1, https://opensource.org/licenses/OFL-1.1
+Source: https://www.latofonts.com
+
 Icons (assets/icons/)
 Custom arrow, calendar, comment, folder, image, quotation mark and tag icons, made for Fukasawa Blocks and Hemingway Blocks by Anders Norén.
 License: CC0 Public Domain, https://creativecommons.org/publicdomain/zero/1.0/
