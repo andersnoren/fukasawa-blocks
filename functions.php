@@ -101,7 +101,7 @@ function fukasawa_blocks_block_styles() {
 		)
 	);
 	register_block_style(
-		'core/term-template',
+		array( 'core/post-template', 'core/term-template' ),
 		array(
 			'name'  => 'separated-clickable',
 			'label' => __( 'Separated, clickable items', 'fukasawa-blocks' ),
@@ -129,7 +129,7 @@ function fukasawa_blocks_block_styles() {
 		)
 	);
 	register_block_style(
-		array( 'core/archives', 'core/categories', 'core/page-list' ),
+		array( 'core/archives', 'core/categories', 'core/latest-comments', 'core/page-list' ),
 		array(
 			'name'  => 'separated',
 			'label' => __( 'Separated items', 'fukasawa-blocks' ),

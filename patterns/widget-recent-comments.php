@@ -16,6 +16,6 @@
 	<h2 class="wp-block-heading has-contrast-2-color has-text-color has-heading-6-font-size"><?php echo esc_html_x( 'Recent Comments', 'Widget heading', 'fukasawa-blocks' ); ?></h2>
 	<!-- /wp:heading -->
 
-	<!-- wp:latest-comments {"displayAvatar":true,"displayDate":false,"displayExcerpt":false} /-->
+	<!-- wp:latest-comments {"displayAvatar":true,"displayDate":false,"displayExcerpt":false,"className":"is-style-separated"} /-->
 </div>
 <!-- /wp:group -->
