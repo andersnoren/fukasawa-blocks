@@ -21,7 +21,7 @@
 		<!-- wp:term-template {"className":"is-style-separated-clickable"} -->
 			<!-- wp:group {"style":{"spacing":{"blockGap":"0.5em"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 			<div class="wp-block-group">
-				<!-- wp:term-name {"isLink":true,"style":{"typography":{"fontWeight":"600"}}} /-->
+				<!-- wp:term-name {"isLink":true} /-->
 				<!-- wp:term-count {"bracketType":"none","style":{"typography":{"fontWeight":"400"}},"textColor":"contrast-2","fontSize":"xx-small"} /-->
 			</div>
 			<!-- /wp:group -->

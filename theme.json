@@ -1465,7 +1465,10 @@
 					}
 				},
 				"typography": {
-					"fontFamily": "var:preset|font-family|accent"
+					"fontFamily": "var:preset|font-family|accent",
+					"fontWeight": {
+						"ref": "styles.elements.heading.typography.fontWeight"
+					}
 				}
 			},
 			"core/verse": {
