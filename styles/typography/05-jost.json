@@ -110,6 +110,13 @@
 			}
 		},
 		"elements": {
+			"button": {
+				"typography": {
+					"fontWeight": "500",
+					"letterSpacing": "var:custom|typography|letter-spacing|uppercase",
+					"textTransform": "uppercase"
+				}
+			},
 			"heading": {
 				"typography": {
 					"fontWeight": "500"
