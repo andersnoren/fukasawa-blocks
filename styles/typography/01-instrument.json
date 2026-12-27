@@ -136,47 +136,47 @@
 				},
 				{
 					"fluid": {
-						"min": "40px",
-						"max": "56px"
+						"min": "42px",
+						"max": "58px"
 					},
 					"name": "Heading 1",
-					"size": "56px",
+					"size": "58px",
 					"slug": "heading-1"
 				},
 				{
 					"fluid": {
-						"min": "33px",
-						"max": "42px"
+						"min": "35px",
+						"max": "45px"
 					},
 					"name": "Heading 2",
-					"size": "42px",
+					"size": "45px",
 					"slug": "heading-2"
 				},
 				{
 					"fluid": {
-						"min": "29px",
-						"max": "35px"
+						"min": "31px",
+						"max": "38px"
 					},
 					"name": "Heading 3",
-					"size": "35px",
+					"size": "38px",
 					"slug": "heading-3"
 				},
 				{
 					"fluid": {
-						"min": "26px",
-						"max": "29px"
+						"min": "29px",
+						"max": "32px"
 					},
 					"name": "Heading 4",
-					"size": "29px",
+					"size": "32px",
 					"slug": "heading-4"
 				},
 				{
 					"fluid": {
-						"min": "23px",
-						"max": "25px"
+						"min": "26px",
+						"max": "28px"
 					},
 					"name": "Heading 5",
-					"size": "25px",
+					"size": "28px",
 					"slug": "heading-5"
 				},
 				{
