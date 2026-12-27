@@ -97,6 +97,11 @@
 				"typography": {
 					"fontWeight": "600"
 				}
+			},
+			"core/site-title": {
+				"typography": {
+					"fontWeight": "600"
+				}
 			}
 		},
 		"elements": {
