@@ -926,6 +926,14 @@ span.post-navigation-link__image {
 	}
 }
 
+/* POST CONTAINER
+   Rounds the corners of the first and last section, whichever they are. There are no related posts on a site with a
+   single post. */
+
+.fukasawa-blocks-post-container {
+	overflow: clip;
+}
+
 /* POST NAVIGATION
    Rows with a line between them. WordPress prints an empty block when there's no previous or next post, and the
    whole section is hidden on a site with a single post. */
@@ -934,7 +942,7 @@ span.post-navigation-link__image {
 	container-type: inline-size;
 }
 
-/* Without comments below it, the section ends the box. Its last line falls outside, on the same color. */
+/* Without comments below it, the section ends the white box, and its last line falls outside. */
 :root .fukasawa-blocks-post-navigation:last-child {
 	margin-bottom: calc(-1 * var(--wp--preset--spacing--80) - 1px);
 }
