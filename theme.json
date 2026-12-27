@@ -9,7 +9,7 @@
 			"defaultPalette": false,
 			"gradients": [
 				{
-					"gradient": "linear-gradient(color-mix(in srgb, var(--wp--preset--color--contrast) 30%, transparent), color-mix(in srgb, var(--wp--preset--color--contrast) 95%, transparent) 75%)",
+					"gradient": "linear-gradient(color-mix(in srgb, var(--wp--custom--color--dark-card--background) 30%, transparent), color-mix(in srgb, var(--wp--custom--color--dark-card--background) 95%, transparent) 75%)",
 					"name": "Contrast Fade",
 					"slug": "contrast-fade"
 				}
@@ -48,6 +48,13 @@
 			]
 		},
 		"custom": {
+			"color": {
+				"dark-card": {
+					"background": "var(--wp--preset--color--contrast)",
+					"muted": "var(--wp--preset--color--contrast-3)",
+					"text": "var(--wp--preset--color--base)"
+				}
+			},
 			"typography": {
 				"letter-spacing": {
 					"heading": "-0.01em",
