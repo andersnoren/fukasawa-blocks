@@ -1086,19 +1086,19 @@ span.post-navigation-link__image {
 }
 
 :where(.wp-block-post-comments-form) :is(.comment-notes, .logged-in-as) {
-	margin-block: var(--wp--preset--spacing--30) var(--wp--preset--spacing--50);
+	margin-block-start: var(--wp--preset--spacing--30);
 }
 
-/* Name and Email sit side by side where both fit. The margins don't collapse in a flex container, so only the bottom
-   ones are kept. */
+/* Name and Email sit side by side where both fit. */
 .comment-form {
-	column-gap: var(--wp--preset--spacing--grid-gutter);
 	display: flex;
 	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--50) var(--wp--preset--spacing--grid-gutter);
 }
 
 .comment-form > * {
 	flex: 1 0 100%;
+	margin-block-end: 0;
 }
 
 .comment-form > :not(:first-child) {
@@ -1107,10 +1107,6 @@ span.post-navigation-link__image {
 
 .comment-form > :is(.comment-form-author, .comment-form-email) {
 	flex: 1 1 13rem;
-}
-
-:where(.wp-block-post-comments-form) .form-submit {
-	margin-block-end: 0;
 }
 
 .comment-reply-title small:has(#cancel-comment-reply-link[style*="display:"][style*="none"]) {
