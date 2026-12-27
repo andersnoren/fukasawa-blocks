@@ -456,6 +456,7 @@
 				},
 				"typography": {
 					"fontSize": "var:preset|font-size|heading-6",
+					"fontWeight": "700",
 					"letterSpacing": "var:custom|typography|letter-spacing|uppercase",
 					"textTransform": "uppercase"
 				}
@@ -775,7 +776,7 @@
 						"ref": "styles.elements.h6.typography.fontSize"
 					},
 					"fontWeight": {
-						"ref": "styles.elements.heading.typography.fontWeight"
+						"ref": "styles.elements.h6.typography.fontWeight"
 					},
 					"letterSpacing": {
 						"ref": "styles.elements.h6.typography.letterSpacing"
@@ -812,7 +813,7 @@
 						"ref": "styles.elements.h6.typography.fontSize"
 					},
 					"fontWeight": {
-						"ref": "styles.elements.heading.typography.fontWeight"
+						"ref": "styles.elements.h6.typography.fontWeight"
 					},
 					"letterSpacing": {
 						"ref": "styles.elements.h6.typography.letterSpacing"
@@ -1145,7 +1146,7 @@
 							},
 							"fontStyle": "normal",
 							"fontWeight": {
-								"ref": "styles.elements.heading.typography.fontWeight"
+								"ref": "styles.elements.h6.typography.fontWeight"
 							},
 							"letterSpacing": {
 								"ref": "styles.elements.h6.typography.letterSpacing"
@@ -1194,7 +1195,7 @@
 							},
 							"fontStyle": "normal",
 							"fontWeight": {
-								"ref": "styles.elements.heading.typography.fontWeight"
+								"ref": "styles.elements.h6.typography.fontWeight"
 							},
 							"letterSpacing": {
 								"ref": "styles.elements.h6.typography.letterSpacing"
