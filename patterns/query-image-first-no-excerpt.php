@@ -38,6 +38,6 @@
 
 <!-- wp:query-pagination-numbers /-->
 
-<!-- wp:query-pagination-next {"style":{"typography":{"fontWeight":"600"}},"fontSize":"medium"} /-->
+<!-- wp:query-pagination-next {"style":{"typography":{"fontWeight":"600"}},"fontSize":"large"} /-->
 <!-- /wp:query-pagination --></div>
 <!-- /wp:query -->
