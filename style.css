@@ -601,6 +601,12 @@ body {
 	outline-offset: 2px;
 }
 
+/* The same height for all posts in a row. */
+.wp-block-post-template.is-style-clickable-posts.is-layout-grid > .wp-block-post {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
 /* Covers contain the link, so their content fills them. */
 .is-style-clickable-posts .wp-block-cover__inner-container {
 	align-self: stretch;
