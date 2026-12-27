@@ -861,10 +861,9 @@ span.post-navigation-link__image {
 }
 
 /* 404
-   A large number behind the text. The box grows when the text is higher than the number, like on phones. */
+   A large number behind the text, as wide as the section when there's room for its height. */
 
 .fukasawa-blocks-404 {
-	aspect-ratio: 1671 / 725;
 	isolation: isolate;
 	position: relative;
 }
@@ -872,7 +871,7 @@ span.post-navigation-link__image {
 .fukasawa-blocks-404::before {
 	background-color: var(--wp--preset--color--base);
 	content: "";
-	inset: 0;
+	inset: var(--wp--preset--spacing--body-margin) 0;
 	mask: url(assets/images/404.svg) center / contain no-repeat;
 	position: absolute;
 	z-index: -1;
