@@ -877,6 +877,14 @@ span.post-navigation-link__image {
 	z-index: -1;
 }
 
+/* On phones, the number is larger than the screen, and cropped at the edges. */
+@media (max-width: 599px) {
+	.fukasawa-blocks-404::before {
+		inset-inline: calc(-1 * var(--wp--preset--spacing--body-margin));
+		mask-size: 140% auto;
+	}
+}
+
 /* A solid color, so the number doesn't show through the field. The width is the width of the heading, 6.46em. */
 .fukasawa-blocks-404 .wp-block-search__inside-wrapper {
 	background-color: color-mix(in srgb, currentColor 8%, var(--wp--preset--color--base-2));
