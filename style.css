@@ -602,6 +602,11 @@ span.post-navigation-link__image {
 	position: relative;
 }
 
+/* It's inside the link, and shouldn't follow its hover color. */
+span.post-navigation-link__image {
+	color: var(--wp--preset--color--contrast);
+}
+
 :is(.wp-block-post-featured-image.is-style-placeholder.is-placeholder, span.post-navigation-link__image)::before {
 	background-color: currentColor;
 	content: "";
