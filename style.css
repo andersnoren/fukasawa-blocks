@@ -1100,9 +1100,9 @@ span.post-navigation-link__image {
 		display: none;
 	}
 
-	/* As wide as the grid, and looks like the cards. The previous link, from page 2, ends up on a row of its own. */
+	/* As wide as the grid. The previous link, from page 2, ends up on a row of its own. */
 	.is-style-load-more > .wp-block-query-pagination-next {
-		background-color: var(--wp--preset--color--base);
+		background-color: var(--wp--preset--color--contrast-3);
 		border-radius: var(--wp--preset--border-radius--small);
 		color: var(--wp--preset--color--contrast);
 		flex: 1 0 100%;
