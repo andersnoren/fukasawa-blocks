@@ -847,6 +847,7 @@ span.post-navigation-link__image {
 	display: -webkit-box;
 	-webkit-line-clamp: 3;
 	overflow: hidden;
+	overflow-wrap: anywhere;
 }
 
 .wp-block-post-excerpt.is-style-clamp-2 .wp-block-post-excerpt__excerpt {
