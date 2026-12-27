@@ -81,7 +81,7 @@ Hanken Grotesk font
 License: SIL Open Font License, 1.1, https://opensource.org/licenses/OFL-1.1
 Source: https://github.com/marcologous/hanken-grotesk
 
-IBM Plex Sans and IBM Plex Mono fonts
+IBM Plex Sans font
 License: SIL Open Font License, 1.1, https://opensource.org/licenses/OFL-1.1
 Source: https://github.com/IBM/plex
 
