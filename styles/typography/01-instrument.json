@@ -182,7 +182,7 @@
 				{
 					"fluid": false,
 					"name": "Heading 6",
-					"size": "14px",
+					"size": "16px",
 					"slug": "heading-6"
 				}
 			]
@@ -211,6 +211,13 @@
 			"heading": {
 				"typography": {
 					"fontWeight": "400"
+				}
+			},
+			"h6": {
+				"typography": {
+					"fontWeight": "600",
+					"letterSpacing": "0",
+					"textTransform": "none"
 				}
 			}
 		}
