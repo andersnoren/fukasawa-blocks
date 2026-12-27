@@ -17,5 +17,5 @@
 
 <!-- wp:query-pagination-numbers /-->
 
-<!-- wp:query-pagination-next {"style":{"@mobile":{"typography":{"fontSize":"var:preset|font-size|small"}}},"fontSize":"large"} /-->
+<!-- wp:query-pagination-next /-->
 <!-- /wp:query-pagination -->
