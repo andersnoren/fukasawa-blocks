@@ -402,7 +402,7 @@ body {
 	content: "";
 	display: inline-block;
 	height: 1.8cap;
-	margin: -.15cap -.15cap calc(.375em - .15cap);
+	margin: -.15cap -.15cap calc(.5em - .15cap);
 	mask: url(assets/icons/quote.svg) center / contain no-repeat;
 	vertical-align: top;
 	width: 2.041cap;
