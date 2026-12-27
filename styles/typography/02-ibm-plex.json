@@ -170,6 +170,110 @@
 					"name": "IBM Plex Mono",
 					"slug": "accent"
 				}
+			],
+			"fontSizes": [
+				{
+					"fluid": false,
+					"name": "XX-Small",
+					"size": "12px",
+					"slug": "xx-small"
+				},
+				{
+					"fluid": false,
+					"name": "X-Small",
+					"size": "13px",
+					"slug": "x-small"
+				},
+				{
+					"fluid": false,
+					"name": "Small",
+					"size": "16px",
+					"slug": "small"
+				},
+				{
+					"fluid": false,
+					"name": "Medium",
+					"size": "18px",
+					"slug": "medium"
+				},
+				{
+					"fluid": {
+						"min": "19px",
+						"max": "21px"
+					},
+					"name": "Large",
+					"size": "21px",
+					"slug": "large"
+				},
+				{
+					"fluid": {
+						"min": "22px",
+						"max": "26px"
+					},
+					"name": "Extra Large",
+					"size": "26px",
+					"slug": "x-large"
+				},
+				{
+					"fluid": {
+						"min": "27px",
+						"max": "32px"
+					},
+					"name": "Extra Extra Large",
+					"size": "32px",
+					"slug": "xx-large"
+				},
+				{
+					"fluid": {
+						"min": "35px",
+						"max": "48px"
+					},
+					"name": "Heading 1",
+					"size": "48px",
+					"slug": "heading-1"
+				},
+				{
+					"fluid": {
+						"min": "29px",
+						"max": "36px"
+					},
+					"name": "Heading 2",
+					"size": "36px",
+					"slug": "heading-2"
+				},
+				{
+					"fluid": {
+						"min": "25px",
+						"max": "30px"
+					},
+					"name": "Heading 3",
+					"size": "30px",
+					"slug": "heading-3"
+				},
+				{
+					"fluid": {
+						"min": "22px",
+						"max": "25px"
+					},
+					"name": "Heading 4",
+					"size": "25px",
+					"slug": "heading-4"
+				},
+				{
+					"fluid": {
+						"min": "20px",
+						"max": "21px"
+					},
+					"name": "Heading 5",
+					"size": "21px",
+					"slug": "heading-5"
+				},
+				{
+					"fluid": false,
+					"name": "Heading 6",
+					"size": "13px",
+					"slug": "heading-6"
+				}
 			]
 		}
 	},
