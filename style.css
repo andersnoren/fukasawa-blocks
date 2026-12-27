@@ -936,7 +936,7 @@ span.post-navigation-link__image {
 
 /* Without comments below it, the section ends the box. Its last line falls outside, on the same color. */
 :root .fukasawa-blocks-post-navigation:last-child {
-	margin-bottom: calc(-1 * var(--wp--preset--spacing--80) - 4px);
+	margin-bottom: calc(-1 * var(--wp--preset--spacing--80) - 1px);
 }
 
 .fukasawa-blocks-post-navigation > .wp-block-post-navigation-link:has(a) ~ .wp-block-post-navigation-link:has(a) {
