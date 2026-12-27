@@ -175,20 +175,20 @@
 				},
 				{
 					"fluid": {
-						"min": "20px",
-						"max": "23px"
+						"min": "19px",
+						"max": "21px"
 					},
 					"name": "Large",
-					"size": "23px",
+					"size": "21px",
 					"slug": "large"
 				},
 				{
 					"fluid": {
-						"min": "23px",
-						"max": "27px"
+						"min": "22px",
+						"max": "26px"
 					},
 					"name": "Extra Large",
-					"size": "27px",
+					"size": "26px",
 					"slug": "x-large"
 				},
 				{
