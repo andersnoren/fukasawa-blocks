@@ -149,7 +149,7 @@ body {
 
 /* Short cards get some height. Longer ones grow with their content. */
 :where(.is-style-masonry) .is-style-card {
-	aspect-ratio: 4 / 3;
+	aspect-ratio: 3 / 2;
 }
 
 @supports (display: grid-lanes) {
