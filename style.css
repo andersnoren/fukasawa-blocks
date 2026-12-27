@@ -272,7 +272,7 @@ body {
 	}
 
 	/* Fading from a solid color, as see-through lines would show where they overlap. */
-	.has-base-background-color .wp-block-site-title > a {
+	.has-base-background-color .wp-block-site-title > a:has(> span) {
 		background-color: var(--wp--preset--color--base);
 	}
 
