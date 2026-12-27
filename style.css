@@ -49,6 +49,19 @@ Tested up to: 7.2
 }
 
 @font-face {
+	font-family: "Jost Fallback";
+	font-weight: 100 500;
+	size-adjust: 101%;
+	src: local("Arial"), local("ArialMT");
+}
+
+@font-face {
+	font-family: "Jost Fallback";
+	font-weight: 600 900;
+	src: local("Arial Bold"), local("Arial-BoldMT");
+}
+
+@font-face {
 	font-family: "Lato Fallback";
 	font-weight: 100 500;
 	size-adjust: 97%;

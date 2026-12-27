@@ -1,0 +1,94 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
+	"version": 3,
+	"title": "Jost",
+	"settings": {
+		"custom": {
+			"typography": {
+				"drop-cap": {
+					"font-size": "5em",
+					"margin-top": ".1em"
+				}
+			}
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"fontFace": [
+						{
+							"fontFamily": "Jost",
+							"fontStyle": "normal",
+							"fontWeight": "400 700",
+							"sizeAdjust": "105%",
+							"src": [
+								"file:./assets/fonts/jost/jost.woff2"
+							]
+						},
+						{
+							"fontFamily": "Jost",
+							"fontStyle": "italic",
+							"fontWeight": "400 700",
+							"sizeAdjust": "105%",
+							"src": [
+								"file:./assets/fonts/jost/jost-italic.woff2"
+							]
+						}
+					],
+					"fontFamily": "Jost, \"Jost Fallback\", Futura, \"Century Gothic\", Helvetica, Arial, sans-serif",
+					"name": "Jost",
+					"slug": "body"
+				},
+				{
+					"fontFace": [
+						{
+							"fontFamily": "Jost",
+							"fontStyle": "normal",
+							"fontWeight": "400 700",
+							"sizeAdjust": "105%",
+							"src": [
+								"file:./assets/fonts/jost/jost.woff2"
+							]
+						},
+						{
+							"fontFamily": "Jost",
+							"fontStyle": "italic",
+							"fontWeight": "400 700",
+							"sizeAdjust": "105%",
+							"src": [
+								"file:./assets/fonts/jost/jost-italic.woff2"
+							]
+						}
+					],
+					"fontFamily": "Jost, \"Jost Fallback\", Futura, \"Century Gothic\", Helvetica, Arial, sans-serif",
+					"name": "Jost",
+					"slug": "heading"
+				},
+				{
+					"fontFace": [
+						{
+							"fontFamily": "Jost",
+							"fontStyle": "normal",
+							"fontWeight": "400 700",
+							"sizeAdjust": "105%",
+							"src": [
+								"file:./assets/fonts/jost/jost.woff2"
+							]
+						},
+						{
+							"fontFamily": "Jost",
+							"fontStyle": "italic",
+							"fontWeight": "400 700",
+							"sizeAdjust": "105%",
+							"src": [
+								"file:./assets/fonts/jost/jost-italic.woff2"
+							]
+						}
+					],
+					"fontFamily": "Jost, \"Jost Fallback\", Futura, \"Century Gothic\", Helvetica, Arial, sans-serif",
+					"name": "Jost",
+					"slug": "accent"
+				}
+			]
+		}
+	}
+}
