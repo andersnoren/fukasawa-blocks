@@ -302,6 +302,48 @@ function fukasawa_blocks_icons() {
 add_action( 'init', 'fukasawa_blocks_icons' );
 
 /**
+ * Related posts: in queries with "relatedPosts" set, pick posts that share a category with the current post. If there
+ * aren't enough, the rest are filled with other posts. The query's own settings, like the order, still apply.
+ */
+function fukasawa_blocks_related_posts_query( $query, $block ) {
+
+	$count   = (int) ( $query['posts_per_page'] ?? 0 );
+	$post_id = get_the_ID();
+
+	if ( empty( $block->context['query']['relatedPosts'] ) || $count < 1 || ! $post_id ) {
+		return $query;
+	}
+
+	$ids_query = array_merge( $query, array( 'fields' => 'ids', 'no_found_rows' => true ) );
+	$terms     = wp_get_post_categories( $post_id );
+	$ids       = $terms ? ( new WP_Query( array_merge( $ids_query, array( 'category__in' => $terms ) ) ) )->posts : array();
+
+	if ( count( $ids ) < $count ) {
+		$ids_query['posts_per_page'] = $count - count( $ids );
+		$ids_query['post__not_in']   = array_merge( $ids_query['post__not_in'] ?? array(), $ids );
+		$ids                         = array_merge( $ids, ( new WP_Query( $ids_query ) )->posts );
+	}
+
+	return array(
+		'post_type'           => $query['post_type'] ?? 'post',
+		'post__in'            => $ids ? $ids : array( 0 ), // An empty list would show all posts.
+		'orderby'             => 'post__in',
+		'posts_per_page'      => $count,
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+	);
+}
+add_filter( 'query_loop_block_query_vars', 'fukasawa_blocks_related_posts_query', 10, 2 );
+
+/**
+ * Leave out the whole section, with its heading, when there are no other posts.
+ */
+function fukasawa_blocks_related_posts_empty( $block_content, $block ) {
+	return empty( $block['attrs']['query']['relatedPosts'] ) || str_contains( $block_content, 'wp-block-post-template' ) ? $block_content : '';
+}
+add_filter( 'render_block_core/query', 'fukasawa_blocks_related_posts_empty', 10, 2 );
+
+/**
  * Get the format attribute for Date blocks in the widget patterns: the site's own date format, with a short month name,
  * like "Nov 26, 2026". Empty when the site's format has no full month name, so the block follows the site's setting.
  */
