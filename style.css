@@ -371,16 +371,16 @@ body {
 	margin-bottom: .5em;
 }
 
-/* The quotation mark is Hanken Grotesk's, .75em high. The icon has .05em of space around it, so the browser doesn't cut off its edges, and the margin makes up for it. */
+/* The quotation mark is .85em high. The icon has .05em of space around it, so the browser doesn't cut off its edges, and the margin makes up for it. */
 .wp-block-pullquote::before {
 	background-color: currentColor;
 	content: "";
 	display: inline-block;
-	height: .85em;
-	margin: -.05em -.05em .5em;
+	height: .95em;
+	margin: -.05em -.05em .55em;
 	mask: url(assets/icons/quote.svg) center / contain no-repeat;
 	vertical-align: top;
-	width: 1.138em;
+	width: 1.087em;
 }
 
 @media (forced-colors: active) {
