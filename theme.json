@@ -365,7 +365,7 @@
 			"text": "var:preset|color|contrast"
 		},
 		"spacing": {
-			"blockGap": "1.25em",
+			"blockGap": "1.1em",
 			"padding": {
 				"top": "0",
 				"right": "0",
@@ -929,7 +929,7 @@
 			"core/list-item": {
 				"spacing": {
 					"margin": {
-						"top": "0.5em"
+						"top": "0.333em"
 					}
 				}
 			},
