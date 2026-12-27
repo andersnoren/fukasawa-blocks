@@ -1171,7 +1171,7 @@
 					}
 				},
 				"typography": {
-					"fontWeight": "400",
+					"fontWeight": "600",
 					"letterSpacing": "var:custom|typography|letter-spacing|heading",
 					"lineHeight": "1.3"
 				}
