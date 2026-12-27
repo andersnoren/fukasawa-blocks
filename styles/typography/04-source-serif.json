@@ -1,13 +1,12 @@
 {
 	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
 	"version": 3,
-	"title": "Newsreader",
+	"title": "Source Serif",
 	"settings": {
 		"custom": {
 			"typography": {
 				"drop-cap": {
-					"font-size": "4.9em",
-					"margin-top": ".2em"
+					"font-size": "5.5em"
 				}
 			}
 		},
@@ -16,26 +15,24 @@
 				{
 					"fontFace": [
 						{
-							"fontFamily": "Newsreader",
+							"fontFamily": "Source Serif 4",
 							"fontStyle": "normal",
 							"fontWeight": "400 700",
-							"sizeAdjust": "112%",
 							"src": [
-								"file:./assets/fonts/newsreader/newsreader.woff2"
+								"file:./assets/fonts/source-serif-4/source-serif-4.woff2"
 							]
 						},
 						{
-							"fontFamily": "Newsreader",
+							"fontFamily": "Source Serif 4",
 							"fontStyle": "italic",
 							"fontWeight": "400 700",
-							"sizeAdjust": "112%",
 							"src": [
-								"file:./assets/fonts/newsreader/newsreader-italic.woff2"
+								"file:./assets/fonts/source-serif-4/source-serif-4-italic.woff2"
 							]
 						}
 					],
-					"fontFamily": "Newsreader, \"Newsreader Fallback\", \"Times New Roman\", Times, serif",
-					"name": "Newsreader",
+					"fontFamily": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Times New Roman\", Times, serif",
+					"name": "Source Serif 4",
 					"slug": "body"
 				},
 				{

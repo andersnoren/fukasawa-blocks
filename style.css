@@ -63,8 +63,8 @@ Tested up to: 7.2
 }
 
 @font-face {
-	font-family: "Newsreader Fallback";
-	size-adjust: 118%;
+	font-family: "Source Serif 4 Fallback";
+	size-adjust: 114%;
 	src: local("Times New Roman"), local("TimesNewRomanPSMT");
 }
 

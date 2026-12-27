@@ -93,9 +93,9 @@ Lato font
 License: SIL Open Font License, 1.1, https://opensource.org/licenses/OFL-1.1
 Source: https://fonts.google.com/specimen/Lato
 
-Newsreader font
+Source Serif 4 font
 License: SIL Open Font License, 1.1, https://opensource.org/licenses/OFL-1.1
-Source: https://fonts.google.com/specimen/Newsreader
+Source: https://fonts.google.com/specimen/Source+Serif+4
 
 Icons (assets/icons/)
 Custom arrow, calendar, comment, folder, image, quotation mark and tag icons, made for Fukasawa Blocks and Hemingway Blocks by Anders Norén.
