@@ -93,11 +93,6 @@
 	},
 	"styles": {
 		"blocks": {
-			"core/comment-author-name": {
-				"typography": {
-					"fontWeight": "600"
-				}
-			},
 			"core/navigation": {
 				"typography": {
 					"fontWeight": "500"
