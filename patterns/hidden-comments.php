@@ -11,7 +11,7 @@
 ?>
 <!-- wp:comments {"className":"wp-block-comments-query-loop"} -->
 <div class="wp-block-comments wp-block-comments-query-loop">
-	<!-- wp:comments-title {"showPostTitle":false,"style":{"spacing":{"margin":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|60"}}},"fontSize":"heading-3"} /-->
+	<!-- wp:comments-title {"showPostTitle":false,"style":{"spacing":{"margin":{"top":"var:preset|spacing|box-spacing","bottom":"var:preset|spacing|60"}}},"fontSize":"heading-3"} /-->
 
 	<!-- wp:comment-template {"className":"is-style-comments-separated"} -->
 		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
@@ -53,6 +53,6 @@
 		<!-- wp:comments-pagination-next /-->
 	<!-- /wp:comments-pagination -->
 
-	<!-- wp:post-comments-form {"style":{"spacing":{"margin":{"top":"var:preset|spacing|80"}}}} /-->
+	<!-- wp:post-comments-form {"style":{"spacing":{"margin":{"top":"var:preset|spacing|box-spacing"}}}} /-->
 </div>
 <!-- /wp:comments -->

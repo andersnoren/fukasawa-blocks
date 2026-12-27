@@ -96,18 +96,18 @@
 					"slug": "70"
 				},
 				{
-					"name": "96px",
-					"size": "clamp(48px, 2.2vw + 40px, 96px)",
+					"name": "64px",
+					"size": "clamp(48px, 6.4vw, 64px)",
 					"slug": "80"
 				},
 				{
-					"name": "128px",
-					"size": "clamp(64px, 9.6vw, max(96px, min(5vw, 128px)))",
+					"name": "96px",
+					"size": "clamp(64px, 9.6vw, 96px)",
 					"slug": "90"
 				},
 				{
-					"name": "160px",
-					"size": "clamp(64px, 12.8vw, max(128px, min(6.25vw, 160px)))",
+					"name": "128px",
+					"size": "clamp(64px, 12.8vw, 128px)",
 					"slug": "100"
 				},
 				{
@@ -129,6 +129,11 @@
 					"name": "Box Padding",
 					"size": "max(var(--wp--preset--spacing--body-margin), min(20vw - 152px, 96px))",
 					"slug": "box-padding"
+				},
+				{
+					"name": "Box Spacing",
+					"size": "clamp(48px, 2.2vw + 40px, 96px)",
+					"slug": "box-spacing"
 				},
 				{
 					"name": "Grid Gutter",
