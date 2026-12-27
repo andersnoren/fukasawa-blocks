@@ -41,13 +41,14 @@ body {
 }
 
 /* DROP CAP
-   Three lines high, from the top of the capitals on the first line to the bottom of the third. Matches WordPress's own selector. */
+   Three lines high, from the top of the capitals on the first line to the bottom of the third. Matches WordPress's own selector.
+   The values depend on the font, so they're in theme.json. */
 
 .has-drop-cap:not(:focus)::first-letter {
-	font-size: 5.3em;
-	font-weight: 600;
-	line-height: .75;
-	margin-top: .05em;
+	font-size: var(--wp--custom--typography--drop-cap--font-size);
+	font-weight: var(--wp--custom--typography--drop-cap--font-weight);
+	line-height: var(--wp--custom--typography--drop-cap--line-height);
+	margin-top: var(--wp--custom--typography--drop-cap--margin-top);
 }
 
 /* Keeps the next block below the letter when the paragraph is short. */

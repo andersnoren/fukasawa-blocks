@@ -56,6 +56,12 @@
 				}
 			},
 			"typography": {
+				"drop-cap": {
+					"font-size": "5.3em",
+					"font-weight": "600",
+					"line-height": ".75",
+					"margin-top": ".05em"
+				},
 				"letter-spacing": {
 					"heading": "-0.01em",
 					"heading-1": "-0.02em",
@@ -455,6 +461,7 @@
 					}
 				},
 				"typography": {
+					"fontFamily": "var:preset|font-family|accent",
 					"fontSize": "var:preset|font-size|heading-6",
 					"fontWeight": "700",
 					"letterSpacing": "var:custom|typography|letter-spacing|uppercase",
@@ -779,7 +786,7 @@
 				},
 				"typography": {
 					"fontFamily": {
-						"ref": "styles.elements.heading.typography.fontFamily"
+						"ref": "styles.elements.h6.typography.fontFamily"
 					},
 					"fontSize": {
 						"ref": "styles.elements.h6.typography.fontSize"
@@ -816,7 +823,7 @@
 				},
 				"typography": {
 					"fontFamily": {
-						"ref": "styles.elements.heading.typography.fontFamily"
+						"ref": "styles.elements.h6.typography.fontFamily"
 					},
 					"fontSize": {
 						"ref": "styles.elements.h6.typography.fontSize"
@@ -833,6 +840,11 @@
 					"textTransform": {
 						"ref": "styles.elements.h6.typography.textTransform"
 					}
+				}
+			},
+			"core/comments-pagination": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent"
 				}
 			},
 			"core/cover": {
@@ -969,6 +981,9 @@
 							"textDecoration": "none"
 						}
 					}
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent"
 				}
 			},
 			"core/post-comments-form": {
@@ -991,6 +1006,9 @@
 							"textDecoration": "none"
 						}
 					}
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent"
 				}
 			},
 			"core/post-content": {
@@ -1124,6 +1142,9 @@
 							"textDecoration": "none"
 						}
 					}
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent"
 				}
 			},
 			"core/post-title": {
@@ -1158,6 +1179,9 @@
 							"text": "color-mix(in srgb, currentColor 80%, transparent)"
 						},
 						"typography": {
+							"fontFamily": {
+								"ref": "styles.elements.h6.typography.fontFamily"
+							},
 							"fontSize": {
 								"ref": "styles.elements.h6.typography.fontSize"
 							},
@@ -1188,6 +1212,9 @@
 					}
 				},
 				"typography": {
+					"fontFamily": {
+						"ref": "styles.elements.h6.typography.fontFamily"
+					},
 					"fontSize": "var:preset|font-size|xx-large",
 					"fontWeight": {
 						"ref": "styles.elements.h6.typography.fontWeight"
@@ -1197,6 +1224,11 @@
 					"textTransform": {
 						"ref": "styles.elements.h6.typography.textTransform"
 					}
+				}
+			},
+			"core/query-pagination": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent"
 				}
 			},
 			"core/quote": {
@@ -1213,6 +1245,9 @@
 							"text": "color-mix(in srgb, currentColor 80%, transparent)"
 						},
 						"typography": {
+							"fontFamily": {
+								"ref": "styles.elements.h6.typography.fontFamily"
+							},
 							"fontSize": {
 								"ref": "styles.elements.h6.typography.fontSize"
 							},
@@ -1276,6 +1311,11 @@
 						"bottom": "var:preset|spacing|70",
 						"top": "var:preset|spacing|70"
 					}
+				}
+			},
+			"core/site-tagline": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent"
 				}
 			},
 			"core/site-title": {
@@ -1409,6 +1449,9 @@
 							"textDecoration": "none"
 						}
 					}
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|accent"
 				}
 			},
 			"core/verse": {
