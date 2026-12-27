@@ -1136,6 +1136,9 @@
 			"core/pullquote": {
 				"elements": {
 					"cite": {
+						"color": {
+							"text": "color-mix(in srgb, currentColor 80%, transparent)"
+						},
 						"typography": {
 							"fontStyle": "normal",
 							"fontSize": "var:preset|font-size|x-small",
@@ -1162,12 +1165,50 @@
 				}
 			},
 			"core/quote": {
+				"border": {
+					"left": {
+						"color": "currentColor",
+						"style": "solid",
+						"width": "2px"
+					}
+				},
+				"elements": {
+					"cite": {
+						"color": {
+							"text": "color-mix(in srgb, currentColor 80%, transparent)"
+						},
+						"typography": {
+							"fontStyle": "normal",
+							"fontSize": "var:preset|font-size|x-small",
+							"lineHeight": "1.4"
+						}
+					}
+				},
 				"spacing": {
 					"margin": {
 						"bottom": "var:preset|spacing|60",
 						"left": "0",
 						"right": "0",
 						"top": "var:preset|spacing|60"
+					},
+					"blockGap": "0.75em",
+					"padding": {
+						"left": "var:preset|spacing|50"
+					}
+				},
+				"variations": {
+					"plain": {
+						"border": {
+							"left": {
+								"style": "none",
+								"width": "0"
+							}
+						},
+						"spacing": {
+							"padding": {
+								"left": "0"
+							}
+						}
 					}
 				}
 			},

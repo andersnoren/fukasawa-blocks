@@ -36,7 +36,7 @@ body {
 /* HEADINGS
    Evens out the length of the lines, so a title doesn't end with a single word on the last line. */
 
-:where(h1, h2, h3, h4, h5, h6, [class*="has-heading-"]) {
+:where(h1, h2, h3, h4, h5, h6, [class*="has-heading-"], .wp-block-pullquote p) {
 	text-wrap: balance;
 }
 
@@ -339,6 +339,36 @@ body {
 .wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation-submenu__toggle[aria-expanded="true"] > svg {
 	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.73 10.15 8 6.88l3.27 3.27 1.06-1.06L8 4.76 3.67 9.09z'/%3E%3C/svg%3E");
 	transform: none;
+}
+
+/* QUOTES
+   The rest is in theme.json. */
+
+/* The line follows the direction of the text. */
+:root :where(.wp-block-quote:is(.has-text-align-right, :dir(rtl)):not(.has-text-align-center, .is-style-plain)) {
+	border-left: 0;
+	border-right: 2px solid;
+	padding-left: 0;
+	padding-right: var(--wp--preset--spacing--50);
+}
+
+:root :where(.wp-block-quote.has-text-align-center) {
+	border: 0;
+	padding: 0;
+}
+
+/* The background is enough, without the line. */
+:root :where(.wp-block-quote.has-background) {
+	border: 0;
+}
+
+:root :where(.wp-block-quote.has-background, .wp-block-pullquote.has-background) {
+	padding: var(--wp--preset--spacing--60);
+}
+
+/* Less space above the citation. */
+:where(.wp-block-pullquote p:not(:last-child)) {
+	margin-bottom: .5em;
 }
 
 /* SEARCH
