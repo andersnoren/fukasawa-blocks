@@ -916,6 +916,11 @@ span.post-navigation-link__image {
 	padding-inline: var(--wp--preset--spacing--body-margin);
 }
 
+/* Images with captions from the classic editor have a fixed width, which can be wider than the screen. */
+.wp-caption {
+	max-width: min(100%, var(--wp--style--global--content-size));
+}
+
 /* POST META */
 
 /* The categories and tags, on posts without any. */
