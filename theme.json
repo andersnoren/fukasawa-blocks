@@ -946,7 +946,8 @@
 					"text": "var:preset|color|contrast"
 				},
 				"typography": {
-					"fontFamily": "var:preset|font-family|accent"
+					"fontFamily": "var:preset|font-family|accent",
+					"fontWeight": "600"
 				}
 			},
 			"core/page-list": {
