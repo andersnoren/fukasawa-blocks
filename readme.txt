@@ -38,6 +38,10 @@ Icons (assets/icons/)
 Custom arrow, calendar, comment, folder, image, quotation mark and tag icons, made for Fukasawa Blocks and Hemingway Blocks by Anders Norén.
 License: CC0 Public Domain, https://creativecommons.org/publicdomain/zero/1.0/
 
+404 image (assets/images/404.svg)
+The number 404, drawn with the Hanken Grotesk font.
+License: CC0 Public Domain, https://creativecommons.org/publicdomain/zero/1.0/
+
 Avatar placeholder image (assets/images/avatar.png)
 A gray placeholder with a head and shoulders figure, made for Hemingway Blocks.
 License: CC0 Public Domain, https://creativecommons.org/publicdomain/zero/1.0/

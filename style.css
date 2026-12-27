@@ -860,6 +860,29 @@ span.post-navigation-link__image {
 	overflow-wrap: anywhere;
 }
 
+/* 404
+   A large number behind the text. The box grows when the text is higher than the number, like on phones. */
+
+.fukasawa-blocks-404 {
+	aspect-ratio: 1671 / 725;
+	isolation: isolate;
+	position: relative;
+}
+
+.fukasawa-blocks-404::before {
+	background-color: var(--wp--preset--color--base);
+	content: "";
+	inset: 0;
+	mask: url(assets/images/404.svg) center / contain no-repeat;
+	position: absolute;
+	z-index: -1;
+}
+
+/* A solid color, so the number doesn't show through the field. */
+.fukasawa-blocks-404 .wp-block-search__inside-wrapper {
+	background-color: color-mix(in srgb, currentColor 8%, var(--wp--preset--color--base-2));
+}
+
 /* POST CONTENT
    The block fills the white box, so wide and full images can use the space. Images aligned left and
    right stay at the edges of the text. */
