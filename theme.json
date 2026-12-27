@@ -1140,10 +1140,20 @@
 							"text": "color-mix(in srgb, currentColor 80%, transparent)"
 						},
 						"typography": {
+							"fontSize": {
+								"ref": "styles.elements.h6.typography.fontSize"
+							},
 							"fontStyle": "normal",
-							"fontSize": "var:preset|font-size|x-small",
-							"textTransform": "none",
-							"fontWeight": "400"
+							"fontWeight": {
+								"ref": "styles.elements.heading.typography.fontWeight"
+							},
+							"letterSpacing": {
+								"ref": "styles.elements.h6.typography.letterSpacing"
+							},
+							"lineHeight": "1.4",
+							"textTransform": {
+								"ref": "styles.elements.h6.typography.textTransform"
+							}
 						}
 					}
 				},
@@ -1178,9 +1188,20 @@
 							"text": "color-mix(in srgb, currentColor 80%, transparent)"
 						},
 						"typography": {
+							"fontSize": {
+								"ref": "styles.elements.h6.typography.fontSize"
+							},
 							"fontStyle": "normal",
-							"fontSize": "var:preset|font-size|x-small",
-							"lineHeight": "1.4"
+							"fontWeight": {
+								"ref": "styles.elements.heading.typography.fontWeight"
+							},
+							"letterSpacing": {
+								"ref": "styles.elements.h6.typography.letterSpacing"
+							},
+							"lineHeight": "1.4",
+							"textTransform": {
+								"ref": "styles.elements.h6.typography.textTransform"
+							}
 						}
 					}
 				},
