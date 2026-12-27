@@ -9,7 +9,7 @@
 			"defaultPalette": false,
 			"gradients": [
 				{
-					"gradient": "linear-gradient(color-mix(in srgb, var(--wp--preset--color--contrast) 10%, transparent), color-mix(in srgb, var(--wp--preset--color--contrast) 90%, transparent) 75%)",
+					"gradient": "linear-gradient(color-mix(in srgb, var(--wp--preset--color--contrast) 30%, transparent), color-mix(in srgb, var(--wp--preset--color--contrast) 95%, transparent) 75%)",
 					"name": "Contrast Fade",
 					"slug": "contrast-fade"
 				}
