@@ -118,6 +118,11 @@
 					"fontWeight": "500"
 				}
 			},
+			"core/post-terms": {
+				"typography": {
+					"fontWeight": "500"
+				}
+			},
 			"core/query-pagination-next": {
 				"typography": {
 					"fontSize": "var:preset|font-size|small"

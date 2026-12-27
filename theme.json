@@ -1156,7 +1156,8 @@
 					}
 				},
 				"typography": {
-					"fontFamily": "var:preset|font-family|accent"
+					"fontFamily": "var:preset|font-family|accent",
+					"fontWeight": "600"
 				}
 			},
 			"core/post-title": {
