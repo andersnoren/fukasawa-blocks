@@ -894,14 +894,16 @@ span.post-navigation-link__image {
 
 /* POST CONTENT
    The block fills the white box, so wide and full images can use the space. Images aligned left and
-   right stay at the edges of the text. */
+   right stay at the edges of the text. The sides are the same in right-to-left languages. */
 
 .wp-block-post-content.is-layout-constrained > .alignleft {
-	margin-inline-start: max(0px, (100% - var(--wp--style--global--content-size)) / 2);
+	margin-left: max(0px, (100% - var(--wp--style--global--content-size)) / 2);
+	margin-right: 2em;
 }
 
 .wp-block-post-content.is-layout-constrained > .alignright {
-	margin-inline-end: max(0px, (100% - var(--wp--style--global--content-size)) / 2);
+	margin-left: 2em;
+	margin-right: max(0px, (100% - var(--wp--style--global--content-size)) / 2);
 }
 
 /* Full width covers and images meet the edges of the box, so they have square corners. Corners set on the block, and
@@ -1105,6 +1107,10 @@ span.post-navigation-link__image {
 	.post-navigation-link-previous.is-style-image-arrow > a:has(> .post-navigation-link__title)::before {
 		inset-inline: var(--wp--preset--spacing--body-margin) auto;
 		mask-image: url(assets/icons/arrow-left.svg);
+	}
+
+	.is-style-image-arrow:dir(rtl) > a:has(> .post-navigation-link__title)::before {
+		transform: scaleX(-1);
 	}
 }
 
