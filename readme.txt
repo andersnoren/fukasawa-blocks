@@ -91,7 +91,7 @@ Source: https://fonts.google.com/specimen/Instrument+Serif
 
 Lato font
 License: SIL Open Font License, 1.1, https://opensource.org/licenses/OFL-1.1
-Source: https://www.latofonts.com
+Source: https://fonts.google.com/specimen/Lato
 
 Icons (assets/icons/)
 Custom arrow, calendar, comment, folder, image, quotation mark and tag icons, made for Fukasawa Blocks and Hemingway Blocks by Anders Norén.
