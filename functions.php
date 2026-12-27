@@ -345,10 +345,10 @@ function fukasawa_blocks_related_posts_empty( $block_content, $block ) {
 add_filter( 'render_block_core/query', 'fukasawa_blocks_related_posts_empty', 10, 2 );
 
 /**
- * Get the format attribute for Date blocks in the widget patterns: the site's own date format, with a short month name,
+ * Get the format attribute for Date blocks in widgets and cards: the site's own date format, with a short month name,
  * like "Nov 26, 2026". Empty when the site's format has no full month name, so the block follows the site's setting.
  */
-function fukasawa_blocks_widget_date_format_attribute() {
+function fukasawa_blocks_short_date_format_attribute() {
 
 	$format       = (string) get_option( 'date_format' );
 	$short_format = preg_replace( '/(?<!\\\\)F/', 'M', $format ); // Leaves escaped letters alone.
