@@ -132,6 +132,11 @@
 				"typography": {
 					"fontWeight": "600"
 				}
+			},
+			"label": {
+				"typography": {
+					"fontWeight": "500"
+				}
 			}
 		}
 	}
