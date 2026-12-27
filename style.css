@@ -637,7 +637,7 @@ body {
 /* The accent color is hard to read on top of images, so links get an underline on hover instead. */
 .is-style-clickable-posts .wp-block-cover :is(.wp-block-post-title, .wp-block-post-date, .wp-block-post-comments-link) a:hover {
 	color: inherit;
-	text-decoration: underline;
+	text-decoration-line: underline; /* Keeps the thickness. */
 }
 
 .editor-styles-wrapper .wp-block-post-template:is(.is-style-clickable-posts, .is-style-separated-clickable) > .wp-block-post .wp-block-post-title a::after {
