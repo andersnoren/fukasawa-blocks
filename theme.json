@@ -45,7 +45,8 @@
 				"letter-spacing": {
 					"heading": "-0.01em",
 					"heading-1": "-0.02em",
-					"uppercase": "0.05em"
+					"uppercase": "0.05em",
+					"uppercase-large": "0.02em"
 				}
 			}
 		},
@@ -1175,9 +1176,7 @@
 					"fontWeight": {
 						"ref": "styles.elements.h6.typography.fontWeight"
 					},
-					"letterSpacing": {
-						"ref": "styles.elements.h6.typography.letterSpacing"
-					},
+					"letterSpacing": "var:custom|typography|letter-spacing|uppercase-large",
 					"lineHeight": "1.2",
 					"textTransform": {
 						"ref": "styles.elements.h6.typography.textTransform"
