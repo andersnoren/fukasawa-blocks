@@ -658,6 +658,7 @@
 			},
 			"core/buttons": {
 				"spacing": {
+					"blockGap": "var:preset|spacing|30",
 					"margin": {
 						"bottom": "var:preset|spacing|60",
 						"top": "var:preset|spacing|60"
