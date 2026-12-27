@@ -445,6 +445,41 @@ function fukasawa_blocks_post_navigation_image( $block_content, $block ) {
 add_filter( 'render_block_core/post-navigation-link', 'fukasawa_blocks_post_navigation_image', 10, 2 );
 
 /**
+ * Make images from the post content work like featured images in linked Featured Image blocks. They get the post title
+ * as their alt text, since the link has no name without one, and lose the size they were given in the content.
+ */
+function fukasawa_blocks_first_image( $block_content, $block, $instance ) {
+
+	$attrs = $block['attrs'];
+
+	if ( empty( $attrs['useFirstImageFromPost'] ) || empty( $attrs['isLink'] ) || ! isset( $instance->context['postId'] ) ) {
+		return $block_content;
+	}
+
+	$tags = new WP_HTML_Tag_Processor( $block_content );
+
+	if ( ! $tags->next_tag( 'img' ) || $tags->has_class( 'wp-post-image' ) ) {
+		return $block_content;
+	}
+
+	$title = trim( wp_strip_all_tags( get_the_title( $instance->context['postId'] ) ) );
+
+	if ( $title ) {
+		$tags->set_attribute( 'alt', html_entity_decode( $title, ENT_QUOTES, get_bloginfo( 'charset' ) ) );
+	}
+
+	// The block's own size settings are in the same attribute, and take precedence.
+	$style = $tags->get_attribute( 'style' );
+
+	if ( is_string( $style ) && empty( $attrs['aspectRatio'] ) && empty( $attrs['width'] ) && empty( $attrs['height'] ) ) {
+		$tags->set_attribute( 'style', preg_replace( '/(?<=^|;)\s*(?:width|height|aspect-ratio)\s*:[^;]*(?:;|$)/i', '', $style ) );
+	}
+
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/post-featured-image', 'fukasawa_blocks_first_image', 10, 3 );
+
+/**
  * Make the comment form title an H2 in the Heading 3 size, like the comments title. WordPress renders it as an H3,
  * which skips a level on posts without comments and without an H2 in the content.
  *
