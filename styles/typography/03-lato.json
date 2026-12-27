@@ -193,16 +193,20 @@
 	},
 	"styles": {
 		"elements": {
-			"heading": {
-				"typography": {
-					"fontWeight": "700"
-				}
-			},
 			"h6": {
 				"typography": {
 					"fontWeight": "700"
 				}
+			},
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|heading",
+					"fontWeight": "700"
+				}
 			}
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|body"
 		}
 	}
 }

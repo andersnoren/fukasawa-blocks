@@ -138,14 +138,15 @@
 					"textTransform": "uppercase"
 				}
 			},
-			"heading": {
-				"typography": {
-					"fontWeight": "500"
-				}
-			},
 			"h6": {
 				"typography": {
 					"fontWeight": "600"
+				}
+			},
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|heading",
+					"fontWeight": "500"
 				}
 			},
 			"label": {
@@ -153,6 +154,9 @@
 					"fontWeight": "500"
 				}
 			}
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|body"
 		}
 	}
 }
