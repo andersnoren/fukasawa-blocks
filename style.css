@@ -226,11 +226,11 @@ body {
 @media (prefers-reduced-motion: no-preference) {
 	.wp-block-site-title,
 	.wp-block-site-title > a {
-		transition: background-color .15s ease-in-out;
+		transition: background-color .15s ease;
 	}
 
 	.wp-block-site-title > a > span {
-		transition: color .15s ease-in-out;
+		transition: color .15s ease;
 	}
 }
 
@@ -340,7 +340,7 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
 	.wp-block-navigation.is-style-accordion .wp-block-navigation-submenu__toggle {
-		transition: color .15s ease-in-out;
+		transition: color .15s ease;
 	}
 }
 
@@ -800,7 +800,7 @@ span.post-navigation-link__image {
 
 @media (prefers-reduced-motion: no-preference) {
 	:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group {
-		transition: opacity .15s linear;
+		transition: opacity .15s ease;
 	}
 }
 
