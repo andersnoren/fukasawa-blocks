@@ -25,7 +25,7 @@
 				<div class="wp-block-group">
 					<!-- wp:post-title {"level":0,"isLink":true} /-->
 
-					<!-- wp:post-date {<?php echo fukasawa_blocks_short_date_format_attribute(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>"textColor":"contrast-2","fontSize":"xx-small"} /-->
+					<!-- wp:post-date {<?php echo fukasawa_blocks_short_date_format_attribute(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>"style":{"typography":{"fontWeight":"400"}},"textColor":"contrast-2","fontSize":"xx-small"} /-->
 				</div>
 				<!-- /wp:group -->
 

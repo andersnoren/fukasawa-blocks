@@ -992,7 +992,8 @@
 					}
 				},
 				"typography": {
-					"fontFamily": "var:preset|font-family|accent"
+					"fontFamily": "var:preset|font-family|accent",
+					"fontWeight": "600"
 				}
 			},
 			"core/post-comments-form": {
@@ -1017,7 +1018,8 @@
 					}
 				},
 				"typography": {
-					"fontFamily": "var:preset|font-family|accent"
+					"fontFamily": "var:preset|font-family|accent",
+					"fontWeight": "600"
 				}
 			},
 			"core/post-content": {
@@ -1101,7 +1103,8 @@
 			},
 			"core/post-date": {
 				"typography": {
-					"fontFamily": "var:preset|font-family|accent"
+					"fontFamily": "var:preset|font-family|accent",
+					"fontWeight": "600"
 				},
 				"elements": {
 					"link": {
