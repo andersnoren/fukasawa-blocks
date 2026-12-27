@@ -10,7 +10,7 @@
 				},
 				"letter-spacing": {
 					"heading": "0em",
-					"heading-1": "0em",
+					"heading-1": "-0.01em",
 					"heading-6": "0em"
 				}
 			}
