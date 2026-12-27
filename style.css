@@ -147,9 +147,9 @@ body {
 	align-self: start;
 }
 
-/* In wide cards, the text gets the same height whether it's short or long. Not when it's split in two by the image. */
-:where(.is-style-masonry) .is-style-card > .wp-block-group:only-of-type {
-	aspect-ratio: 2 / 1;
+/* Cards without an image get some height. Longer ones grow with their content. */
+:where(.is-style-masonry) .is-style-card:not(:has(> .wp-block-post-featured-image)) {
+	aspect-ratio: 4 / 3;
 }
 
 @supports (display: grid-lanes) {
@@ -805,7 +805,6 @@ span.post-navigation-link__image {
 
 :where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group {
 	align-items: center;
-	aspect-ratio: auto;
 	background: rgb(17 17 17 / 60%);
 	border-radius: var(--wp--preset--border-radius--small);
 	color: #fff;
