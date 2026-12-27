@@ -169,7 +169,7 @@
 				{
 					"fluid": false,
 					"name": "Medium",
-					"size": "19px",
+					"size": "18px",
 					"slug": "medium"
 				},
 				{
@@ -1059,7 +1059,7 @@
 					}
 				},
 				"typography": {
-					"fontSize": "18px"
+					"fontSize": "var:preset|font-size|medium"
 				}
 			},
 			"core/post-date": {
