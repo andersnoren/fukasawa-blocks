@@ -1066,7 +1066,7 @@
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var:preset|color|contrast"
+								"text": "var:preset|color|accent"
 							}
 						},
 						"color": {
