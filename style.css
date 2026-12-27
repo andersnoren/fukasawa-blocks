@@ -634,9 +634,10 @@ body {
 	color: inherit;
 }
 
-/* The accent color is too dark on top of images, so it's mixed with the text color. */
+/* The accent color is hard to read on top of images, so links get an underline on hover instead. */
 .is-style-clickable-posts .wp-block-cover :is(.wp-block-post-title, .wp-block-post-date, .wp-block-post-comments-link) a:hover {
-	color: color-mix(in srgb, var(--wp--preset--color--accent), currentColor);
+	color: inherit;
+	text-decoration: underline;
 }
 
 .editor-styles-wrapper .wp-block-post-template:is(.is-style-clickable-posts, .is-style-separated-clickable) > .wp-block-post .wp-block-post-title a::after {
