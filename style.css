@@ -259,7 +259,7 @@ body {
 	box-sizing: border-box;
 	color: inherit;
 	font-weight: 400;
-	gap: var(--wp--preset--spacing--20);
+	gap: var(--item-gap);
 	grid-column: 1 / -1;
 	position: static;
 }
@@ -290,6 +290,11 @@ body {
    backgrounds too. */
 .wp-block-navigation.is-style-accordion {
 	--disc: calc(1cap + .25em);
+	--item-gap: var(--wp--preset--spacing--20);
+}
+
+.is-style-accordion .wp-block-navigation__submenu-container {
+	--item-gap: var(--wp--preset--spacing--10);
 }
 
 .wp-block-navigation.is-style-accordion .wp-block-navigation__submenu-icon {
@@ -333,7 +338,7 @@ body {
 /* A larger click area for the arrow, when it's a button of its own. Reaches halfway to the items above and below. */
 .is-style-accordion .wp-block-navigation__submenu-icon.wp-block-navigation-submenu__toggle::after {
 	content: "";
-	inset-block: calc((var(--disc) - 1lh - var(--wp--preset--spacing--20)) / 2);
+	inset-block: calc((var(--disc) - 1lh - var(--item-gap)) / 2);
 	inset-inline: -.35em -1em;
 	position: absolute;
 }
