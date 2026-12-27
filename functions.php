@@ -285,6 +285,7 @@ function fukasawa_blocks_icons() {
 		'calendar'    => __( 'Calendar', 'fukasawa-blocks' ),
 		'comment'     => __( 'Comment', 'fukasawa-blocks' ),
 		'folder'      => __( 'Folder', 'fukasawa-blocks' ),
+		'image'       => __( 'Image', 'fukasawa-blocks' ),
 		'quote'       => __( 'Quotation mark', 'fukasawa-blocks' ),
 		'tag'         => __( 'Tag', 'fukasawa-blocks' ),
 	);
@@ -379,8 +380,33 @@ function fukasawa_blocks_comments_link_count( $block_content, $block, $instance 
 add_filter( 'render_block_core/post-comments-link', 'fukasawa_blocks_comments_link_count', 10, 3 );
 
 /**
- * Add the featured image to Post Navigation Link blocks with the "Image and arrow" style. Posts without one get an
- * empty box, which has a background in style.css, so the links stay aligned.
+ * Get the first image in a post's content, for posts without a featured image. The Featured Image block has the same
+ * option, which the widget patterns use.
+ */
+function fukasawa_blocks_first_content_image( $post, $size, $attr ) {
+
+	$tags = new WP_HTML_Tag_Processor( $post->post_content );
+
+	if ( post_password_required( $post ) || ! $tags->next_tag( 'img' ) ) {
+		return '';
+	}
+
+	// Images from the media library have their ID in a class name, so they can be loaded in the right size.
+	if ( preg_match( '/\bwp-image-(\d+)\b/', (string) $tags->get_attribute( 'class' ), $matches ) ) {
+		$image = wp_get_attachment_image( (int) $matches[1], $size, false, $attr );
+		if ( $image ) {
+			return $image;
+		}
+	}
+
+	$src = $tags->get_attribute( 'src' );
+
+	return is_string( $src ) && '' !== $src ? sprintf( '<img src="%1$s" alt="" class="%2$s" loading="lazy" decoding="async">', esc_url( $src ), esc_attr( $attr['class'] ) ) : '';
+}
+
+/**
+ * Add an image to Post Navigation Link blocks with the "Image and arrow" style: the featured image, or the first image
+ * in the content. Posts without images get an empty box, which has an icon in style.css, so the links stay aligned.
  */
 function fukasawa_blocks_post_navigation_image( $block_content, $block ) {
 
@@ -392,15 +418,16 @@ function fukasawa_blocks_post_navigation_image( $block_content, $block ) {
 	$previous = 'previous' === ( $block['attrs']['type'] ?? 'next' );
 	$taxonomy = $block['attrs']['taxonomy'] ?? '';
 	$post     = get_adjacent_post( (bool) $taxonomy, '', $previous, $taxonomy ? $taxonomy : 'category' );
-	$image    = $post ? get_the_post_thumbnail(
-		$post,
-		'medium',
-		array(
-			'alt'   => '',
-			'class' => 'post-navigation-link__image',
-			'sizes' => '132px',
-		)
-	) : '';
+	$attr     = array(
+		'alt'   => '',
+		'class' => 'post-navigation-link__image',
+		'sizes' => '132px',
+	);
+	$image    = $post ? get_the_post_thumbnail( $post, 'medium', $attr ) : '';
+
+	if ( ! $image && $post ) {
+		$image = fukasawa_blocks_first_content_image( $post, 'medium', $attr );
+	}
 
 	if ( ! $image ) {
 		$image = '<span class="post-navigation-link__image"></span>';
