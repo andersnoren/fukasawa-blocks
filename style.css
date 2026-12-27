@@ -851,12 +851,11 @@ span.post-navigation-link__image {
 	display: none;
 }
 
-/* Block style: Icon, for dates, categories and tags. The icon sits in the space before the text, so long lists wrap
-   beside it, and is centered on the first line. */
-.is-style-icon:is(.wp-block-post-date, .wp-block-post-terms) {
+/* Block styles: Icon, for dates, categories and tags, and Icon and count, for the comments link. The icon sits in the
+   space before the text, so long lists wrap beside it, and is centered on the first line. Linked dates and comments
+   have it inside the link, so it's clickable and follows the link color. */
+.is-style-icon {
 	--icon: url(assets/icons/calendar.svg);
-	padding-inline-start: 1.625em;
-	position: relative;
 }
 
 .is-style-icon.taxonomy-category {
@@ -867,7 +866,21 @@ span.post-navigation-link__image {
 	--icon: url(assets/icons/tag.svg);
 }
 
-.is-style-icon:is(.wp-block-post-date, .wp-block-post-terms)::before {
+.is-style-icon-count {
+	--icon: url(assets/icons/comment.svg);
+	white-space: nowrap;
+}
+
+.is-style-icon:is(.wp-block-post-terms, .wp-block-post-date:not(:has(a))),
+.is-style-icon.wp-block-post-date a,
+.is-style-icon-count a {
+	padding-inline-start: 1.625em;
+	position: relative;
+}
+
+.is-style-icon:is(.wp-block-post-terms, .wp-block-post-date:not(:has(a)))::before,
+.is-style-icon.wp-block-post-date a::before,
+.is-style-icon-count a::before {
 	background-color: currentColor;
 	content: "";
 	height: 1.125em;
@@ -876,6 +889,11 @@ span.post-navigation-link__image {
 	mask: var(--icon) center / contain no-repeat;
 	position: absolute;
 	width: 1.125em;
+}
+
+.is-style-icon.wp-block-post-date a,
+.is-style-icon-count a {
+	display: inline-block;
 }
 
 /* Block style: Pill (styles/blocks/post-terms-pill.json) */
@@ -893,29 +911,6 @@ span.post-navigation-link__image {
 	.is-style-terms-pill a {
 		transition: background-color .15s ease, color .15s ease;
 	}
-}
-
-/* Block style: Icon and count. The icon sits in the padding of the link, so all of it is clickable and it follows the
-   link color. It's centered on the line, like the icons above. */
-.wp-block-post-comments-link.is-style-icon-count {
-	white-space: nowrap;
-}
-
-.is-style-icon-count a {
-	display: block;
-	padding-inline-start: 1.625em;
-	position: relative;
-}
-
-.is-style-icon-count a::before {
-	background-color: currentColor;
-	content: "";
-	height: 1.125em;
-	inset-block-start: calc((1lh - 1.125em) / 2);
-	inset-inline-start: 0;
-	mask: url(assets/icons/comment.svg) center / contain no-repeat;
-	position: absolute;
-	width: 1.125em;
 }
 
 /* POST NAVIGATION
