@@ -40,13 +40,6 @@ body {
 	text-wrap: balance;
 }
 
-/* PARAGRAPHS AND LISTS
-   A bit more space than the default in post content. A block gap in theme.json would also override the margins of images and other blocks. */
-
-:root :where(.wp-block-post-content > :is(p, ul, ol, dl):not(:first-child)) {
-	margin-block-start: 1.25em;
-}
-
 /* DROP CAP
    Three lines high, from the top of the capitals on the first line to the bottom of the third. Matches WordPress's own selector. */
 

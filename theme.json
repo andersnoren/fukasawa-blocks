@@ -364,7 +364,7 @@
 			"text": "var:preset|color|contrast"
 		},
 		"spacing": {
-			"blockGap": "1em",
+			"blockGap": "1.25em",
 			"padding": {
 				"top": "0",
 				"right": "0",
