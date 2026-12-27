@@ -877,9 +877,10 @@ span.post-navigation-link__image {
 	z-index: -1;
 }
 
-/* A solid color, so the number doesn't show through the field. */
+/* A solid color, so the number doesn't show through the field. The width is the width of the heading, 6.46em. */
 .fukasawa-blocks-404 .wp-block-search__inside-wrapper {
 	background-color: color-mix(in srgb, currentColor 8%, var(--wp--preset--color--base-2));
+	max-width: calc(6.46 * var(--wp--preset--font-size--heading-1));
 }
 
 /* POST CONTENT
