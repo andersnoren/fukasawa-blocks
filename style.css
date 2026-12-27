@@ -613,6 +613,27 @@ body {
 	display: grid;
 }
 
+/* On hover, covers are tinted with the accent color. The overlay color can't change, since it's set with !important. */
+.is-style-clickable-posts .wp-block-cover__background::after {
+	background-color: var(--wp--preset--color--accent);
+	content: "";
+	inset: 0;
+	opacity: 0;
+	position: absolute;
+}
+
+@media (hover: hover) {
+	.is-style-clickable-posts > .wp-block-post:hover .wp-block-cover__background::after {
+		opacity: .6;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.is-style-clickable-posts .wp-block-cover__background::after {
+		transition: opacity .15s ease;
+	}
+}
+
 .editor-styles-wrapper .wp-block-post-template:is(.is-style-clickable-posts, .is-style-separated-clickable) > .wp-block-post .wp-block-post-title a::after {
 	content: none;
 }
