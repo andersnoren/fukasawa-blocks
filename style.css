@@ -147,6 +147,11 @@ body {
 	align-self: start;
 }
 
+/* Short cards get some height. Longer ones grow with their content. */
+:where(.is-style-masonry) .is-style-card {
+	aspect-ratio: 4 / 3;
+}
+
 @supports (display: grid-lanes) {
 	.wp-block-post-template.is-style-masonry.is-layout-grid {
 		display: grid-lanes;
@@ -769,6 +774,7 @@ span.post-navigation-link__image {
    appears on top of it on hover and keyboard focus. */
 
 :where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) {
+	aspect-ratio: auto;
 	position: relative;
 }
 
@@ -796,8 +802,8 @@ span.post-navigation-link__image {
 	z-index: 1;
 }
 
-:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group:not(:has(> .wp-block-post-title)),
-:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group > :not(.wp-block-post-title) {
+:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group:not(:has(.wp-block-post-title)),
+:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group :not(:has(.wp-block-post-title), .wp-block-post-title, .wp-block-post-title *) {
 	display: none;
 }
 
