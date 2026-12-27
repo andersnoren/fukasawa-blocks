@@ -81,10 +81,6 @@ Hanken Grotesk font
 License: SIL Open Font License, 1.1, https://opensource.org/licenses/OFL-1.1
 Source: https://github.com/marcologous/hanken-grotesk
 
-Instrument Sans font (at the normal width)
-License: SIL Open Font License, 1.1, https://opensource.org/licenses/OFL-1.1
-Source: https://fonts.google.com/specimen/Instrument+Sans
-
 Instrument Serif font
 License: SIL Open Font License, 1.1, https://opensource.org/licenses/OFL-1.1
 Source: https://fonts.google.com/specimen/Instrument+Serif
