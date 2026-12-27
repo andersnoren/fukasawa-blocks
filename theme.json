@@ -510,12 +510,12 @@
 			"textInput": {
 				"::placeholder": {
 					"color": {
-						"text": "var:preset|color|contrast-2"
+						"text": "color-mix(in srgb, currentColor 80%, transparent)"
 					}
 				},
 				":focus": {
 					"border": {
-						"color": "var:preset|color|accent"
+						"color": "currentColor"
 					},
 					"outline": {
 						"style": "none"
@@ -529,8 +529,8 @@
 					"width": "1px"
 				},
 				"color": {
-					"background": "color-mix(in srgb, var(--wp--preset--color--contrast) 8%, transparent)",
-					"text": "var:preset|color|contrast"
+					"background": "color-mix(in srgb, currentColor 8%, transparent)",
+					"text": "inherit"
 				},
 				"spacing": {
 					"margin": {
@@ -556,7 +556,7 @@
 			"select": {
 				":focus": {
 					"border": {
-						"color": "var:preset|color|accent"
+						"color": "currentColor"
 					},
 					"outline": {
 						"style": "none"
@@ -570,8 +570,8 @@
 					"width": "1px"
 				},
 				"color": {
-					"background": "color-mix(in srgb, var(--wp--preset--color--contrast) 8%, transparent)",
-					"text": "var:preset|color|contrast"
+					"background": "color-mix(in srgb, currentColor 8%, transparent)",
+					"text": "inherit"
 				},
 				"dimensions": {
 					"width": "100%"

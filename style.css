@@ -355,20 +355,14 @@ body {
 }
 
 .wp-block-search__button-inside .wp-block-search__inside-wrapper {
-	background-color: color-mix(in srgb, var(--wp--preset--color--contrast) 8%, transparent); /* Works on both Base and Base 2. */
+	background-color: color-mix(in srgb, currentColor 8%, transparent); /* Same as the other fields, in theme.json. */
 	border: 1px solid transparent; /* Shows on focus. */
 	border-radius: var(--wp--preset--border-radius--small);
 	padding: 4px;
 }
 
-/* The text in the fields is dark, so they're light on dark backgrounds. */
-:where(.has-contrast-background-color, .has-contrast-2-background-color, .has-accent-background-color) .wp-block-search__button-inside .wp-block-search__inside-wrapper,
-:root :where(.has-contrast-background-color, .has-contrast-2-background-color, .has-accent-background-color) :is(input:where(:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"])), textarea, select) {
-	background-color: var(--wp--preset--color--base);
-}
-
 .wp-block-search__button-inside .wp-block-search__inside-wrapper:focus-within {
-	border-color: var(--wp--preset--color--accent);
+	border-color: currentColor;
 	box-shadow: 0 0 0 3px color-mix(in srgb, var(--wp--preset--color--accent) 25%, transparent);
 }
 
@@ -394,34 +388,22 @@ body {
 .wp-block-search__button-inside .wp-block-search__inside-wrapper .wp-block-search__button {
 	background: transparent;
 	border-radius: calc(var(--wp--preset--border-radius--small) - 2px);
-	color: var(--wp--preset--color--contrast-2);
+	color: color-mix(in srgb, currentColor 80%, transparent);
 	margin-inline-start: 0;
 	padding: 0 calc(.75em - 4px);
 }
 
 .wp-block-search__button-inside .wp-block-search__inside-wrapper .wp-block-search__button:is(:hover, :focus-visible) {
-	background-color: color-mix(in srgb, var(--wp--preset--color--accent) 12%, transparent);
-	color: var(--wp--preset--color--accent);
+	background-color: color-mix(in srgb, currentColor 12%, transparent);
+	color: inherit;
 }
 
 /* Block style: Large. A dark card, for a field that's the main thing on the page. */
 .wp-block-search.is-style-large .wp-block-search__inside-wrapper {
 	background-color: var(--wp--preset--color--contrast);
 	border-radius: var(--wp--preset--border-radius--small);
+	color: var(--wp--preset--color--base);
 	color-scheme: dark; /* For the browser's clear button. */
-}
-
-.wp-block-search.is-style-large .wp-block-search__inside-wrapper :is(.wp-block-search__input, .wp-block-search__button) {
-	color: var(--wp--preset--color--base);
-}
-
-.wp-block-search.is-style-large .wp-block-search__input::placeholder {
-	color: var(--wp--preset--color--contrast-3);
-}
-
-.wp-block-search.is-style-large .wp-block-search__inside-wrapper .wp-block-search__button:is(:hover, :focus-visible) {
-	background-color: color-mix(in srgb, var(--wp--preset--color--base) 12%, transparent);
-	color: var(--wp--preset--color--base);
 }
 
 .wp-block-search.is-style-large .wp-block-search__button svg {
@@ -657,20 +639,27 @@ body {
 	margin-bottom: .25em;
 }
 
-/* The chevron is #767676 (4:1 on inputs in every scheme), since an SVG can't use the text color. :root :where() wins over theme.json but lets plugins override. */
+/* The chevron is drawn with two gradients, since an SVG can't use the text color. :root :where() wins over theme.json but lets plugins override. */
 :root :where(select:not([multiple], [size]:not([size="1"]))) {
+	--chevron-line: transparent calc(50% - .75px), currentColor calc(50% - .75px) calc(50% + .75px), transparent calc(50% + .75px);
 	appearance: none;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23767676' stroke-width='1.5'/%3E%3C/svg%3E");
-	background-position: right 1em center;
+	background-image: linear-gradient(45deg, var(--chevron-line)), linear-gradient(-45deg, var(--chevron-line));
+	background-position: right calc(1em + 5px) center, right 1em center;
 	background-repeat: no-repeat;
-	background-size: .75em auto;
+	background-size: 6px 6px;
 	padding-right: 2.75em;
 }
 
 :root :where(select:not([multiple], [size]:not([size="1"])):dir(rtl)) {
-	background-position: left 1em center;
+	background-position: left 1em center, left calc(1em + 5px) center;
 	padding-left: 2.75em;
 	padding-right: 1em;
+}
+
+/* The open list is light in some browsers, also when the text around it is light. */
+:where(option, optgroup) {
+	background-color: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
 }
 
 /* IMAGE POSTS
