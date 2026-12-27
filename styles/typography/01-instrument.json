@@ -194,6 +194,17 @@
 				"typography": {
 					"fontWeight": "600"
 				}
+			},
+			"core/pullquote": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|heading",
+					"fontSize": "var:preset|font-size|heading-2",
+					"fontStyle": "italic",
+					"fontWeight": "400",
+					"letterSpacing": "var:custom|typography|letter-spacing|heading",
+					"lineHeight": "1.15",
+					"textTransform": "none"
+				}
 			}
 		},
 		"elements": {
