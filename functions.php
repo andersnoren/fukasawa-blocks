@@ -302,6 +302,18 @@ function fukasawa_blocks_icons() {
 add_action( 'init', 'fukasawa_blocks_icons' );
 
 /**
+ * Get the format attribute for Date blocks in the widget patterns: the site's own date format, with a short month name,
+ * like "Nov 26, 2026". Empty when the site's format has no full month name, so the block follows the site's setting.
+ */
+function fukasawa_blocks_widget_date_format_attribute() {
+
+	$format       = (string) get_option( 'date_format' );
+	$short_format = preg_replace( '/(?<!\\\\)F/', 'M', $format ); // Leaves escaped letters alone.
+
+	return $short_format === $format ? '' : '"format":' . wp_json_encode( $short_format, JSON_HEX_TAG | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ',';
+}
+
+/**
  * Show only the number in the Comments Link block with the "Icon and count" style. The block's own text, like
  * "2 comments on Post title", moves into screen reader text. The icon is drawn in style.css.
  */
