@@ -484,7 +484,10 @@ function fukasawa_blocks_preload_fonts( $resources ) {
 		foreach ( $family['fontFace'] ?? array() as $face ) {
 			$src = ( (array) ( $face['src'] ?? '' ) )[0] ?? '';
 
-			if ( 'normal' === ( $face['fontStyle'] ?? 'normal' ) && 0 === strpos( $src, 'file:./' ) ) {
+			// Fonts can be split into files for different languages. Only the one with the basic letters is always needed.
+			$is_basic = empty( $face['unicodeRange'] ) || str_contains( $face['unicodeRange'], 'U+0020' );
+
+			if ( $is_basic && 'normal' === ( $face['fontStyle'] ?? 'normal' ) && 0 === strpos( $src, 'file:./' ) ) {
 				$sources[] = get_theme_file_uri( substr( $src, 7 ) );
 			}
 		}
