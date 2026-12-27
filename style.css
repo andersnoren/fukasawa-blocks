@@ -493,6 +493,17 @@ body {
 	width: 1em;
 }
 
+/* TABLE
+   WordPress has a fixed light gray for the Stripes style. This follows the text color, so it works on dark backgrounds. */
+
+.wp-block-table.is-style-stripes {
+	border-bottom-color: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.wp-block-table.is-style-stripes tbody tr:nth-child(odd) {
+	background-color: color-mix(in srgb, currentColor 6%, transparent);
+}
+
 /* WIDGETS
    Block styles and small fixes for the widget patterns (patterns/widget-*.php), brought over from Hemingway Blocks. */
 
