@@ -1,0 +1,207 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
+	"version": 3,
+	"title": "Instrument",
+	"settings": {
+		"custom": {
+			"typography": {
+				"drop-cap": {
+					"font-size": "5.17em"
+				}
+			}
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"fontFace": [
+						{
+							"fontFamily": "Instrument Sans",
+							"fontStyle": "normal",
+							"fontWeight": "400 700",
+							"src": [
+								"file:./assets/fonts/instrument-sans/instrument-sans.woff2"
+							]
+						},
+						{
+							"fontFamily": "Instrument Sans",
+							"fontStyle": "italic",
+							"fontWeight": "400 700",
+							"src": [
+								"file:./assets/fonts/instrument-sans/instrument-sans-italic.woff2"
+							]
+						}
+					],
+					"fontFamily": "\"Instrument Sans\", \"Instrument Sans Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Instrument Sans",
+					"slug": "body"
+				},
+				{
+					"fontFace": [
+						{
+							"fontFamily": "Instrument Serif",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"src": [
+								"file:./assets/fonts/instrument-serif/instrument-serif.woff2"
+							]
+						},
+						{
+							"fontFamily": "Instrument Serif",
+							"fontStyle": "italic",
+							"fontWeight": "400",
+							"src": [
+								"file:./assets/fonts/instrument-serif/instrument-serif-italic.woff2"
+							]
+						}
+					],
+					"fontFamily": "\"Instrument Serif\", \"Instrument Serif Fallback\", \"Times New Roman\", Times, serif",
+					"name": "Instrument Serif",
+					"slug": "heading"
+				},
+				{
+					"fontFace": [
+						{
+							"fontFamily": "Instrument Sans",
+							"fontStyle": "normal",
+							"fontWeight": "400 700",
+							"src": [
+								"file:./assets/fonts/instrument-sans/instrument-sans.woff2"
+							]
+						},
+						{
+							"fontFamily": "Instrument Sans",
+							"fontStyle": "italic",
+							"fontWeight": "400 700",
+							"src": [
+								"file:./assets/fonts/instrument-sans/instrument-sans-italic.woff2"
+							]
+						}
+					],
+					"fontFamily": "\"Instrument Sans\", \"Instrument Sans Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Instrument Sans",
+					"slug": "accent"
+				}
+			],
+			"fontSizes": [
+				{
+					"fluid": false,
+					"name": "XX-Small",
+					"size": "13px",
+					"slug": "xx-small"
+				},
+				{
+					"fluid": false,
+					"name": "X-Small",
+					"size": "14px",
+					"slug": "x-small"
+				},
+				{
+					"fluid": false,
+					"name": "Small",
+					"size": "16px",
+					"slug": "small"
+				},
+				{
+					"fluid": false,
+					"name": "Medium",
+					"size": "18px",
+					"slug": "medium"
+				},
+				{
+					"fluid": {
+						"min": "19px",
+						"max": "21px"
+					},
+					"name": "Large",
+					"size": "21px",
+					"slug": "large"
+				},
+				{
+					"fluid": {
+						"min": "22px",
+						"max": "26px"
+					},
+					"name": "Extra Large",
+					"size": "26px",
+					"slug": "x-large"
+				},
+				{
+					"fluid": {
+						"min": "27px",
+						"max": "32px"
+					},
+					"name": "Extra Extra Large",
+					"size": "32px",
+					"slug": "xx-large"
+				},
+				{
+					"fluid": {
+						"min": "40px",
+						"max": "56px"
+					},
+					"name": "Heading 1",
+					"size": "56px",
+					"slug": "heading-1"
+				},
+				{
+					"fluid": {
+						"min": "33px",
+						"max": "42px"
+					},
+					"name": "Heading 2",
+					"size": "42px",
+					"slug": "heading-2"
+				},
+				{
+					"fluid": {
+						"min": "29px",
+						"max": "35px"
+					},
+					"name": "Heading 3",
+					"size": "35px",
+					"slug": "heading-3"
+				},
+				{
+					"fluid": {
+						"min": "26px",
+						"max": "29px"
+					},
+					"name": "Heading 4",
+					"size": "29px",
+					"slug": "heading-4"
+				},
+				{
+					"fluid": {
+						"min": "23px",
+						"max": "25px"
+					},
+					"name": "Heading 5",
+					"size": "25px",
+					"slug": "heading-5"
+				},
+				{
+					"fluid": false,
+					"name": "Heading 6",
+					"size": "14px",
+					"slug": "heading-6"
+				}
+			]
+		}
+	},
+	"styles": {
+		"blocks": {
+			"core/comment-author-name": {
+				"typography": {
+					"fontWeight": "600"
+				}
+			}
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontWeight": "400"
+				}
+			}
+		}
+	}
+}

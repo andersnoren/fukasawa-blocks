@@ -12,8 +12,8 @@ Requires PHP: 7.4
 Tested up to: 7.2
 */
 
-/* FALLBACK FONT
-   Arial, scaled to the width of Hanken Grotesk, so the layout stays in place while the font loads. */
+/* FALLBACK FONTS
+   Fonts from the visitor's device, scaled to the width of the theme's fonts, so the layout stays in place while they load. */
 
 @font-face {
 	font-family: "Hanken Grotesk Fallback";
@@ -26,6 +26,26 @@ Tested up to: 7.2
 	font-weight: 600 900;
 	size-adjust: 93%;
 	src: local("Arial Bold"), local("Arial-BoldMT");
+}
+
+@font-face {
+	font-family: "Instrument Sans Fallback";
+	font-weight: 100 500;
+	size-adjust: 103%;
+	src: local("Arial"), local("ArialMT");
+}
+
+@font-face {
+	font-family: "Instrument Sans Fallback";
+	font-weight: 600 900;
+	size-adjust: 98%;
+	src: local("Arial Bold"), local("Arial-BoldMT");
+}
+
+@font-face {
+	font-family: "Instrument Serif Fallback";
+	size-adjust: 85%;
+	src: local("Times New Roman"), local("TimesNewRomanPSMT");
 }
 
 body {
