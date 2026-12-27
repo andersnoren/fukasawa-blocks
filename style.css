@@ -361,8 +361,9 @@ body {
 	padding: 4px;
 }
 
-/* The text in the field is dark, so the field is light on a dark background. */
-:where(.has-contrast-background-color) .wp-block-search__button-inside .wp-block-search__inside-wrapper {
+/* The text in the fields is dark, so they're light on dark backgrounds. */
+:where(.has-contrast-background-color, .has-contrast-2-background-color, .has-accent-background-color) .wp-block-search__button-inside .wp-block-search__inside-wrapper,
+:root :where(.has-contrast-background-color, .has-contrast-2-background-color, .has-accent-background-color) :is(input:where(:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"])), textarea, select) {
 	background-color: var(--wp--preset--color--base);
 }
 

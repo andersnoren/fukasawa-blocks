@@ -523,13 +523,13 @@
 					"shadow": "0 0 0 3px color-mix(in srgb, var(--wp--preset--color--accent) 25%, transparent)"
 				},
 				"border": {
-					"color": "color-mix(in srgb, currentColor 59%, var(--wp--preset--color--base))",
+					"color": "transparent",
 					"radius": "var:preset|border-radius|small",
 					"style": "solid",
 					"width": "1px"
 				},
 				"color": {
-					"background": "var:preset|color|base",
+					"background": "color-mix(in srgb, var(--wp--preset--color--contrast) 8%, transparent)",
 					"text": "var:preset|color|contrast"
 				},
 				"spacing": {
@@ -564,13 +564,13 @@
 					"shadow": "0 0 0 3px color-mix(in srgb, var(--wp--preset--color--accent) 25%, transparent)"
 				},
 				"border": {
-					"color": "color-mix(in srgb, currentColor 59%, var(--wp--preset--color--base))",
+					"color": "transparent",
 					"radius": "var:preset|border-radius|small",
 					"style": "solid",
 					"width": "1px"
 				},
 				"color": {
-					"background": "var:preset|color|base",
+					"background": "color-mix(in srgb, var(--wp--preset--color--contrast) 8%, transparent)",
 					"text": "var:preset|color|contrast"
 				},
 				"dimensions": {
