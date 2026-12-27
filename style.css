@@ -506,7 +506,7 @@ body {
 
 .is-style-separated li + li,
 .is-style-separated ul > li:first-child {
-	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast-3) 60%, transparent);
+	border-top: 1px solid var(--wp--preset--color--base-2);
 	margin-top: .5em;
 	padding-top: .5em;
 }
@@ -524,7 +524,7 @@ body {
 }
 
 .is-style-separated-clickable > li + li {
-	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast-3) 60%, transparent);
+	border-top: 1px solid var(--wp--preset--color--base-2);
 	margin-top: .5em;
 	padding-top: .5em;
 }
@@ -532,7 +532,6 @@ body {
 /* Rows with images. */
 .wp-block-post-template.is-style-separated-clickable > li + li,
 .wp-block-latest-comments.is-style-separated > li + li {
-	border-top-color: var(--wp--preset--color--base-2);
 	margin-top: var(--wp--preset--spacing--30);
 	padding-top: var(--wp--preset--spacing--30);
 }
