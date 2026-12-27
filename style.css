@@ -40,6 +40,21 @@ body {
 	text-wrap: balance;
 }
 
+/* DROP CAP
+   Three lines high, from the top of the capitals on the first line to the bottom of the third. Matches WordPress's own selector. */
+
+.has-drop-cap:not(:focus)::first-letter {
+	font-size: 5.3em;
+	font-weight: 600;
+	line-height: .75;
+	margin-top: .05em;
+}
+
+/* Keeps the next block below the letter when the paragraph is short. */
+:where(.has-drop-cap) {
+	display: flow-root;
+}
+
 /* UNDERLINES
    theme.json has no settings for these. :root matches the specificity of WordPress's own link underline, which resets the thickness. */
 
