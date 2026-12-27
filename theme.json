@@ -1171,7 +1171,7 @@
 					}
 				},
 				"typography": {
-					"fontSize": "var:preset|font-size|medium",
+					"fontSize": "var:preset|font-size|xx-large",
 					"fontWeight": {
 						"ref": "styles.elements.h6.typography.fontWeight"
 					},
