@@ -121,6 +121,11 @@
 					"slug": "box-margin"
 				},
 				{
+					"name": "Grid Margin",
+					"size": "max(var(--wp--preset--spacing--body-margin), min(10vw - 96px, 96px))",
+					"slug": "grid-margin"
+				},
+				{
 					"name": "Box Padding",
 					"size": "max(var(--wp--preset--spacing--body-margin), min(20vw - 152px, 96px))",
 					"slug": "box-padding"
