@@ -25,7 +25,7 @@
 					"radius": "var:preset|border-radius|full"
 				},
 				"color": {
-					"background": "color-mix(in srgb, var(--wp--preset--color--accent) 10%, transparent)",
+					"background": "color-mix(in srgb, currentColor 10%, transparent)",
 					"text": "var:preset|color|accent"
 				},
 				"spacing": {

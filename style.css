@@ -601,6 +601,12 @@ body {
 	outline-offset: 2px;
 }
 
+/* Covers contain the link, so their content fills them. */
+.is-style-clickable-posts .wp-block-cover__inner-container {
+	align-self: stretch;
+	display: grid;
+}
+
 .editor-styles-wrapper .wp-block-post-template:is(.is-style-clickable-posts, .is-style-separated-clickable) > .wp-block-post .wp-block-post-title a::after {
 	content: none;
 }
