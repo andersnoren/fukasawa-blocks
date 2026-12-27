@@ -928,7 +928,7 @@ span.post-navigation-link__image {
 
 /* Without comments below it, the section ends the box. Its last line falls outside, on the same color. */
 :root .fukasawa-blocks-post-navigation:last-child {
-	margin-bottom: calc(-1 * var(--wp--preset--spacing--box-spacing) - 4px);
+	margin-bottom: calc(-1 * var(--wp--preset--spacing--80) - 4px);
 }
 
 .fukasawa-blocks-post-navigation > .wp-block-post-navigation-link:has(a) ~ .wp-block-post-navigation-link:has(a) {
@@ -944,7 +944,7 @@ span.post-navigation-link__image {
    The text lines up with the content, and the arrow sits at the edge, where there's space for it. In the editor, the
    label and the title are separate links. */
 .wp-block-post-navigation-link.is-style-image-arrow {
-	padding-inline: max(var(--wp--preset--spacing--box-padding), (100% - var(--wp--style--global--content-size)) / 2);
+	padding-inline: max(var(--wp--preset--spacing--body-margin), (100% - var(--wp--style--global--content-size)) / 2);
 	position: relative;
 }
 

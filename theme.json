@@ -116,34 +116,9 @@
 					"slug": "body-margin"
 				},
 				{
-					"name": "Box Margin",
-					"size": "max(var(--wp--preset--spacing--body-margin), min(50vw - 576px, 96px))",
-					"slug": "box-margin"
-				},
-				{
-					"name": "Grid Margin",
-					"size": "max(var(--wp--preset--spacing--body-margin), min(10vw - 96px, 96px))",
-					"slug": "grid-margin"
-				},
-				{
-					"name": "Box Padding",
-					"size": "max(var(--wp--preset--spacing--body-margin), min(20vw - 152px, 96px))",
-					"slug": "box-padding"
-				},
-				{
-					"name": "Box Spacing",
-					"size": "clamp(48px, 2.2vw + 40px, 96px)",
-					"slug": "box-spacing"
-				},
-				{
 					"name": "Grid Gutter",
 					"size": "clamp(24px, 2vw + 12px, 32px)",
 					"slug": "grid-gutter"
-				},
-				{
-					"name": "Hero Padding",
-					"size": "clamp( 30px, 10vw, 100px )",
-					"slug": "hero-padding"
 				}
 			],
 			"units": [
