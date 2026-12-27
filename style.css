@@ -515,7 +515,13 @@ body {
 }
 
 /* TABLE
-   WordPress has a fixed light gray for the Stripes style. This follows the text color, so it works on dark backgrounds. */
+   Lines like in the calendar. The stripes follow the text color, so they work on dark backgrounds. */
+
+/* Not for tables with a border color of their own. Set on each part, since Firefox doesn't pass the color on to the cells. */
+.wp-block-table:not(.is-style-stripes) table:not(.has-border-color) :is(thead, tbody, tfoot, tr, td, th),
+.wp-block-table.is-style-stripes table:not(.has-border-color) :is(thead, tfoot) {
+	border-color: var(--wp--preset--color--contrast-3);
+}
 
 .wp-block-table.is-style-stripes {
 	border-bottom-color: color-mix(in srgb, currentColor 6%, transparent);
