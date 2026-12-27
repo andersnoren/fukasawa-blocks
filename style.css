@@ -62,6 +62,12 @@ Tested up to: 7.2
 	src: local("Arial Bold"), local("Arial-BoldMT");
 }
 
+@font-face {
+	font-family: "Newsreader Fallback";
+	size-adjust: 118%;
+	src: local("Times New Roman"), local("TimesNewRomanPSMT");
+}
+
 body {
 	-moz-osx-font-smoothing: grayscale;
 	-webkit-font-smoothing: antialiased;

@@ -1,0 +1,90 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
+	"version": 3,
+	"title": "Newsreader",
+	"settings": {
+		"custom": {
+			"typography": {
+				"drop-cap": {
+					"font-size": "4.9em",
+					"margin-top": ".2em"
+				}
+			}
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"fontFace": [
+						{
+							"fontFamily": "Newsreader",
+							"fontStyle": "normal",
+							"fontWeight": "400 700",
+							"sizeAdjust": "112%",
+							"src": [
+								"file:./assets/fonts/newsreader/newsreader.woff2"
+							]
+						},
+						{
+							"fontFamily": "Newsreader",
+							"fontStyle": "italic",
+							"fontWeight": "400 700",
+							"sizeAdjust": "112%",
+							"src": [
+								"file:./assets/fonts/newsreader/newsreader-italic.woff2"
+							]
+						}
+					],
+					"fontFamily": "Newsreader, \"Newsreader Fallback\", \"Times New Roman\", Times, serif",
+					"name": "Newsreader",
+					"slug": "body"
+				},
+				{
+					"fontFace": [
+						{
+							"fontFamily": "Hanken Grotesk",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"src": [
+								"file:./assets/fonts/hanken-grotesk/hanken-grotesk.woff2"
+							]
+						},
+						{
+							"fontFamily": "Hanken Grotesk",
+							"fontStyle": "italic",
+							"fontWeight": "100 900",
+							"src": [
+								"file:./assets/fonts/hanken-grotesk/hanken-grotesk-italic.woff2"
+							]
+						}
+					],
+					"fontFamily": "\"Hanken Grotesk\", \"Hanken Grotesk Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Hanken Grotesk",
+					"slug": "heading"
+				},
+				{
+					"fontFace": [
+						{
+							"fontFamily": "Hanken Grotesk",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"src": [
+								"file:./assets/fonts/hanken-grotesk/hanken-grotesk.woff2"
+							]
+						},
+						{
+							"fontFamily": "Hanken Grotesk",
+							"fontStyle": "italic",
+							"fontWeight": "100 900",
+							"src": [
+								"file:./assets/fonts/hanken-grotesk/hanken-grotesk-italic.woff2"
+							]
+						}
+					],
+					"fontFamily": "\"Hanken Grotesk\", \"Hanken Grotesk Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"name": "Hanken Grotesk",
+					"slug": "accent"
+				}
+			]
+		}
+	}
+}
