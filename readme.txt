@@ -12,7 +12,7 @@ A masonry blog theme for photographers and collectors, rebuilt from the classic 
 
 == Description ==
 
-Fukasawa Blocks is a masonry blog theme for photographers and collectors, rebuilt from the classic Fukasawa theme as a block theme. It keeps the white sidebar, the boxed site title and the photos in their original proportions, and lets you edit every part of it in the Site Editor. It comes with five color schemes, including a dark one, five layouts for lists of posts, and more than a dozen patterns for the sidebar. Posts can have the Image format, which shows them as nothing but a photo. A “Load more” button adds older posts to the page, and single posts end with related posts from the same categories.
+Fukasawa Blocks is a masonry blog theme for photographers and collectors, rebuilt from the classic Fukasawa theme as a block theme. It keeps the white sidebar, the boxed site title and the photos in their original proportions, and lets you edit every part of it in the Site Editor. It comes with five color schemes, including a dark one, six sets of fonts, five layouts for lists of posts, and more than a dozen patterns for the sidebar. Posts can have the Image format, which shows them as nothing but a photo. A “Load more” button adds older posts to the page, and single posts end with related posts from the same categories.
 
 == Installation ==
 
@@ -40,6 +40,18 @@ Open the Site Editor (Appearance → Editor), select the empty Site Logo block a
 
 = How do I change the colors? =
 Open the Site Editor and go to Styles. There are five color schemes, and you can change any of the colors. If you had your own accent color in Fukasawa, change the Accent color in the palette.
+
+= How do I change the fonts? =
+Open the Site Editor, go to Styles and choose “Browse styles”. There are six sets of fonts under Typography, and you can combine them with any of the color schemes:
+
+* Hanken Grotesk, the default
+* Instrument Serif in the titles, with Hanken Grotesk for the rest
+* IBM Plex Sans
+* Lato, the font in Fukasawa
+* Source Serif in the text, with Hanken Grotesk for the rest
+* Jost, a geometric font
+
+Lato doesn’t have all the letters in some languages, like Czech, Hungarian, Romanian and Turkish. If you write in one of them, choose another set.
 
 = How do I change how the posts are shown? =
 Open the Site Editor, select the list of posts, and choose “Edit original” in the sidebar. Then select the Query Loop block, and choose “Change design” in the block toolbar. You can show the image first, last or as the background, show the title first, or leave out the excerpt.
