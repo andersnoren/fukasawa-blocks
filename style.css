@@ -59,7 +59,7 @@ body {
    theme.json has no settings for these. :root matches the specificity of WordPress's own link underline, which resets the thickness. */
 
 :root :where(a, u, ins) {
-	text-decoration-thickness: max(1px, .0625em);
+	text-decoration-thickness: max(1px, .05em);
 	text-underline-offset: .2em;
 }
 
