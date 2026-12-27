@@ -940,7 +940,7 @@ span.post-navigation-link__image {
 }
 
 .fukasawa-blocks-post-navigation > .wp-block-post-navigation-link:has(a) ~ .wp-block-post-navigation-link:has(a) {
-	border-top: 4px solid var(--wp--preset--color--base-2);
+	border-top: 1px solid var(--wp--preset--color--base-2);
 }
 
 .fukasawa-blocks-post-navigation > .wp-block-post-navigation-link:not(:has(a)),
