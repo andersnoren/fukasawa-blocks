@@ -696,6 +696,14 @@
 					}
 				}
 			},
+			"core/code": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|60",
+						"top": "var:preset|spacing|60"
+					}
+				}
+			},
 			"core/columns": {
 				"spacing": {
 					"blockGap": {
@@ -1140,6 +1148,14 @@
 					}
 				}
 			},
+			"core/preformatted": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|60",
+						"top": "var:preset|spacing|60"
+					}
+				}
+			},
 			"core/pullquote": {
 				"elements": {
 					"cite": {
@@ -1397,6 +1413,14 @@
 						"typography": {
 							"textDecoration": "none"
 						}
+					}
+				}
+			},
+			"core/verse": {
+				"spacing": {
+					"margin": {
+						"bottom": "var:preset|spacing|60",
+						"top": "var:preset|spacing|60"
 					}
 				}
 			},
