@@ -1007,6 +1007,12 @@ span.post-navigation-link__image {
 	max-width: min(100%, var(--wp--style--global--content-size));
 }
 
+/* Preformatted text from the classic editor. Long lines wrap, like in the block. */
+:where(pre) {
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
 /* COLORS AND TEXT SIZES FROM FUKASAWA
    Older posts can use the names from the classic theme's palette and text sizes. These keep them readable. As with
    the presets in theme.json, the classes are !important. */
