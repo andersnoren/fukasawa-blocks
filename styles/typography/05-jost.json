@@ -90,5 +90,26 @@
 				}
 			]
 		}
+	},
+	"styles": {
+		"blocks": {
+			"core/comment-author-name": {
+				"typography": {
+					"fontWeight": "600"
+				}
+			}
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontWeight": "500"
+				}
+			},
+			"h6": {
+				"typography": {
+					"fontWeight": "600"
+				}
+			}
+		}
 	}
 }
