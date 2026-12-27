@@ -910,6 +910,12 @@ span.post-navigation-link__image {
 	border-radius: 0;
 }
 
+/* Their captions keep their distance to the edges, and line up with wide blocks. */
+:where(.wp-block-post-content .alignfull) > figcaption {
+	box-sizing: border-box;
+	padding-inline: var(--wp--preset--spacing--body-margin);
+}
+
 /* POST META */
 
 /* The categories and tags, on posts without any. */
