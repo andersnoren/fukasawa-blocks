@@ -33,15 +33,6 @@
 <!-- /wp:group -->
 <!-- /wp:post-template -->
 
-<!-- wp:query-no-results -->
-<!-- wp:pattern {"slug":"fukasawa-blocks/hidden-no-results"} /-->
-<!-- /wp:query-no-results -->
-
-<!-- wp:query-pagination {"className":"is-style-load-more","layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|70"}}}} -->
-<!-- wp:query-pagination-previous /-->
-
-<!-- wp:query-pagination-numbers /-->
-
-<!-- wp:query-pagination-next {"style":{"typography":{"fontWeight":"600"},"@mobile":{"typography":{"fontSize":"var:preset|font-size|small"}}},"fontSize":"large"} /-->
-<!-- /wp:query-pagination --></div>
+<?php require get_theme_file_path( 'inc/query-end.php' ); ?>
+</div>
 <!-- /wp:query -->
