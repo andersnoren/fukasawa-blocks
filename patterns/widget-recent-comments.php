@@ -2,7 +2,7 @@
 /**
  * Title: Recent comments
  * Slug: fukasawa-blocks/widget-recent-comments
- * Description: The latest comments with avatars, as in the sidebar. Takes its colors from where it's placed.
+ * Description: The latest comments with avatars. Takes its colors from where it's placed.
  * Categories: fukasawa-blocks, fukasawa-blocks-widgets
  * Keywords: comments, recent, latest, widget, sidebar
  *
