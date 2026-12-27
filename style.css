@@ -371,16 +371,21 @@ body {
 	margin-bottom: .5em;
 }
 
-/* The quotation mark is .85em high. The icon has .05em of space around it, so the browser doesn't cut off its edges, and the margin makes up for it. */
+/* The quotation mark is as high as the capital letters. The icon has .1cap of space around it, so the browser doesn't cut off its edges, and the margin makes up for it. */
 .wp-block-pullquote::before {
 	background-color: currentColor;
 	content: "";
 	display: inline-block;
-	height: .95em;
-	margin: -.05em -.05em .35em;
+	height: 1.2cap;
+	margin: -.1cap;
 	mask: url(assets/icons/quote.svg) center / contain no-repeat;
 	vertical-align: top;
-	width: 1.087em;
+	width: 1.361cap;
+}
+
+/* The gap below the mark is the same as the gap between the lines. */
+.wp-block-pullquote blockquote {
+	margin-top: -.25em;
 }
 
 @media (forced-colors: active) {
