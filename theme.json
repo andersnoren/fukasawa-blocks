@@ -1538,6 +1538,11 @@
 		},
 		{
 			"area": "uncategorized",
+			"name": "post-preview-aside",
+			"title": "Post Preview: Aside"
+		},
+		{
+			"area": "uncategorized",
 			"name": "post-preview-gallery",
 			"title": "Post Preview: Gallery"
 		},

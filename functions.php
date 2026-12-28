@@ -638,13 +638,14 @@ add_action( 'enqueue_block_assets', 'fukasawa_blocks_heading_font_size_styles' )
  */
 function fukasawa_blocks_setup() {
 	add_editor_style( 'style.css' );
-	add_theme_support( 'post-formats', array( 'gallery', 'image' ) );
+	add_theme_support( 'post-formats', array( 'aside', 'gallery', 'image' ) );
 }
 add_action( 'after_setup_theme', 'fukasawa_blocks_setup' );
 
 /**
- * Use a separate template part for posts with the Gallery and Image formats, so they can be edited in the Site Editor.
- * They replace the Post Preview template part in lists of posts. Posts without an image keep the regular one.
+ * Use a separate template part for posts with the Aside, Gallery and Image formats, so they can be edited in the Site
+ * Editor. They replace the Post Preview template part in lists of posts. Asides and image posts look the same whatever
+ * the other cards look like, so they also replace the cards in the other card patterns.
  *
  * @param string|null $pre_render   The pre-rendered content, or null to render the block as usual.
  * @param array       $parsed_block The parsed block.
@@ -652,25 +653,35 @@ add_action( 'after_setup_theme', 'fukasawa_blocks_setup' );
  */
 function fukasawa_blocks_post_format_preview( $pre_render, $parsed_block ) {
 
-	if ( null !== $pre_render || 'core/template-part' !== $parsed_block['blockName'] || 'post-preview' !== ( $parsed_block['attrs']['slug'] ?? '' ) ) {
+	$attrs   = $parsed_block['attrs'] ?? array();
+	$is_part = 'core/template-part' === $parsed_block['blockName'] && 'post-preview' === ( $attrs['slug'] ?? '' );
+	$is_card = 'core/group' === $parsed_block['blockName'] && in_array( 'fukasawa-blocks-post-card', explode( ' ', $attrs['className'] ?? '' ), true );
+
+	if ( null !== $pre_render || ( ! $is_part && ! $is_card ) ) {
 		return $pre_render;
 	}
 
 	$post   = get_post();
 	$format = get_post_format( $post );
 
-	if ( ! in_array( $format, array( 'gallery', 'image' ), true ) ) {
+	if ( ! in_array( $format, $is_part ? array( 'aside', 'gallery', 'image' ) : array( 'aside', 'image' ), true ) ) {
 		return $pre_render;
 	}
 
-	// The same images as the Featured Image block shows.
-	if ( ! has_post_thumbnail( $post ) && ! ( new WP_HTML_Tag_Processor( $post->post_content ) )->next_tag( 'img' ) ) {
+	// Gallery and image posts without an image keep the regular card. These are the images the Featured Image block shows.
+	if ( 'aside' !== $format && ! has_post_thumbnail( $post ) && ! ( new WP_HTML_Tag_Processor( $post->post_content ) )->next_tag( 'img' ) ) {
 		return $pre_render;
 	}
 
-	$parsed_block['attrs']['slug'] = 'post-preview-' . $format;
-
-	return render_block( $parsed_block );
+	return render_block(
+		array(
+			'blockName'    => 'core/template-part',
+			'attrs'        => array( 'slug' => 'post-preview-' . $format ),
+			'innerBlocks'  => array(),
+			'innerHTML'    => '',
+			'innerContent' => array(),
+		)
+	);
 }
 add_filter( 'pre_render_block', 'fukasawa_blocks_post_format_preview', 10, 2 );
 

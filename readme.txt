@@ -31,14 +31,15 @@ In Fukasawa Blocks, the sidebar is a template part that you edit with blocks in 
 Fukasawa Blocks doesn’t have a slideshow. In Fukasawa, posts with the Gallery format showed every image uploaded to the post, even if the images weren’t in the text. Fukasawa Blocks only shows what’s in the post. If images are missing from a post, add a Gallery block to it and pick them from the media library. They’re still there.
 
 = Does Fukasawa Blocks support post formats? =
-Yes, the Image and Gallery formats. You set a post’s format under Format in the post settings in the editor. The formats change the cards in the default list of posts:
+Yes, the Aside, Gallery and Image formats. You set a post’s format under Format in the post settings in the editor. The formats change how posts look in lists with cards:
 
+* Aside: the card shows the whole post, without the title. It’s meant for short notes.
+* Gallery: the image has a small icon in the corner, as a sign that there are more images in the post. This only works in the default list.
 * Image: the card shows only the image, and the title appears on top of it when you hover over it.
-* Gallery: the image has a small icon in the corner, as a sign that there are more images in the post.
 
 The image is the post’s featured image, or the first image in the post if it doesn’t have one. If a Gallery post from Fukasawa doesn’t show an image, give it a featured image.
 
-To change how the cards look, edit the template parts Post Preview: Image and Post Preview: Gallery in the Site Editor. The Site Editor shows the regular card for all posts in the list, but your site shows the right one for each format.
+To change how the cards look, edit the template parts Post Preview: Aside, Post Preview: Gallery and Post Preview: Image in the Site Editor. The Site Editor shows the regular card for all posts in the list, but your site shows the right one for each format.
 
 Posts with the Video format from Fukasawa look like all other posts.
 
