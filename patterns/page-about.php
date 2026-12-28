@@ -23,8 +23,8 @@
 <p><?php echo esc_html_x( 'Use this page to tell people who you are. Write about where you live, how you got started, and what you’re working on right now.', 'About page placeholder text', 'fukasawa-blocks' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:social-links {"customIconColor":"currentColor","iconColorValue":"currentColor","className":"is-style-logos-only"} -->
-<ul class="wp-block-social-links has-icon-color is-style-logos-only"><!-- wp:social-link {"url":"mailto:hello@example.com","service":"mail"} /-->
+<!-- wp:social-links {"iconColor":"base","iconColorValue":"var(--wp--preset--color--base)","iconBackgroundColor":"accent","iconBackgroundColorValue":"var(--wp--preset--color--accent)"} -->
+<ul class="wp-block-social-links has-icon-color has-icon-background-color"><!-- wp:social-link {"url":"mailto:hello@example.com","service":"mail"} /-->
 
 <!-- wp:social-link {"url":"https://bsky.app/","service":"bluesky"} /-->
 
