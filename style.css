@@ -1404,7 +1404,7 @@ body {
 		font-weight: 400;
 		letter-spacing: -0.02em;
 		line-height: 1.2;
-		padding: var(--wp--preset--spacing--30);
+		padding: var(--wp--preset--spacing--60);
 		text-align: center;
 		text-decoration: none;
 		text-transform: none;
