@@ -1404,8 +1404,8 @@ span.post-navigation-link__image {
 /* New posts fade in while they slide up, one after the other. */
 @media (prefers-reduced-motion: no-preference) {
 	.fukasawa-blocks-new-post {
-		animation: fukasawa-blocks-new-post .5s cubic-bezier(.2, .7, .3, 1) backwards;
-		animation-delay: calc(var(--fukasawa-blocks-new-post-index, 0) * 60ms);
+		animation: fukasawa-blocks-new-post .8s cubic-bezier(.2, .7, .3, 1) backwards;
+		animation-delay: calc(var(--fukasawa-blocks-new-post-index, 0) * 90ms);
 	}
 }
 
