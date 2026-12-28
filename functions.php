@@ -321,6 +321,7 @@ function fukasawa_blocks_icons() {
 		'folder'      => __( 'Folder', 'fukasawa-blocks' ),
 		'gallery'     => __( 'Gallery', 'fukasawa-blocks' ),
 		'image'       => __( 'Image', 'fukasawa-blocks' ),
+		'plus'        => __( 'Plus', 'fukasawa-blocks' ),
 		'quote'       => __( 'Quotation mark', 'fukasawa-blocks' ),
 		'tag'         => __( 'Tag', 'fukasawa-blocks' ),
 	);

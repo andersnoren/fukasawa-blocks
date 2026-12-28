@@ -1254,18 +1254,6 @@
 					"fontFamily": "var:preset|font-family|accent"
 				}
 			},
-			"core/query-pagination-next": {
-				"typography": {
-					"fontSize": "var:preset|font-size|large",
-					"letterSpacing": "-0.01em"
-				},
-				"@mobile": {
-					"typography": {
-						"fontSize": "var:preset|font-size|small",
-						"letterSpacing": "0em"
-					}
-				}
-			},
 			"core/quote": {
 				"border": {
 					"left": {
