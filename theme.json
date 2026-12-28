@@ -55,6 +55,9 @@
 					"text": "var(--wp--preset--color--base)"
 				}
 			},
+			"content": {
+				"width": "1280px"
+			},
 			"sidebar": {
 				"width": "clamp(320px, 20vw, 400px)"
 			},
