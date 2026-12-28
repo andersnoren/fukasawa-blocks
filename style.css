@@ -1422,10 +1422,38 @@ body {
 	}
 }
 
-/* Not on touch screens, where the hover color would stay after a tap. */
+/* The plus turns on hover and keyboard focus. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+	.is-style-load-more .wp-block-query-pagination-next-arrow {
+		transition: rotate .5s cubic-bezier(.2, .7, .3, 1);
+	}
+
+	.is-style-load-more > .wp-block-query-pagination-next:focus-visible > .wp-block-query-pagination-next-arrow {
+		rotate: 90deg;
+	}
+}
+
+/* Not on touch screens, where the hover styles would stay after a tap. */
+@media (scripting: enabled) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.is-style-load-more > .wp-block-query-pagination-next:hover > .wp-block-query-pagination-next-arrow {
+		rotate: 90deg;
+	}
+}
+
+/* An underline instead, for visitors who prefer reduced motion, and when the plus is turned off. */
 @media (scripting: enabled) and (hover: hover) {
-	.is-style-load-more > .wp-block-query-pagination-next:hover {
-		color: var(--wp--preset--color--accent);
+	.is-style-load-more > .wp-block-query-pagination-next:hover:not([aria-disabled="true"], :has(> .wp-block-query-pagination-next-arrow)) {
+		text-decoration-line: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: .2em;
+	}
+}
+
+@media (scripting: enabled) and (hover: hover) and (prefers-reduced-motion: reduce) {
+	.is-style-load-more > .wp-block-query-pagination-next:hover:not([aria-disabled="true"]) {
+		text-decoration-line: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: .2em;
 	}
 }
 
