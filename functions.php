@@ -8,6 +8,10 @@
 /**
  * Load the masonry fallback only in browsers without Grid Lanes, and only on pages with a
  * masonry Post Template. A tiny inline check decides; the script itself is fetched only when needed.
+ *
+ * @param string $block_content The block content.
+ * @param array  $block         The parsed block.
+ * @return string The block content, unchanged.
  */
 function fukasawa_blocks_masonry_fallback( $block_content, $block ) {
 
@@ -21,10 +25,11 @@ function fukasawa_blocks_masonry_fallback( $block_content, $block ) {
 		return $block_content;
 	}
 
-	$done = true;
-	$src  = get_template_directory_uri() . '/assets/js/masonry-fallback.js?ver=' . wp_get_theme( get_template() )->get( 'Version' );
+	$done    = true;
+	$version = wp_get_theme( get_template() )->get( 'Version' );
+	$src     = get_template_directory_uri() . '/assets/js/masonry-fallback.js?ver=' . $version;
 
-	wp_register_script( 'fukasawa-blocks-masonry-loader', false, array(), false, array( 'in_footer' => true ) );
+	wp_register_script( 'fukasawa-blocks-masonry-loader', false, array(), $version, array( 'in_footer' => true ) );
 	wp_enqueue_script( 'fukasawa-blocks-masonry-loader' );
 	wp_add_inline_script( 'fukasawa-blocks-masonry-loader', 'if(!(window.CSS&&CSS.supports("display","grid-lanes"))){var s=document.createElement("script");s.src=' . wp_json_encode( $src ) . ';document.body.appendChild(s);}' );
 
@@ -147,6 +152,9 @@ add_action( 'init', 'fukasawa_blocks_block_styles' );
 
 /**
  * Check whether a parsed block is a Pagination block with the Load more style.
+ *
+ * @param array $block The parsed block.
+ * @return bool Whether the block is a Pagination block with the Load more style.
  */
 function fukasawa_blocks_is_load_more( $block ) {
 	return 'core/query-pagination' === ( $block['blockName'] ?? '' )
@@ -155,6 +163,9 @@ function fukasawa_blocks_is_load_more( $block ) {
 
 /**
  * Check whether a list of parsed blocks has a Load more pagination, leaving out nested queries.
+ *
+ * @param array $blocks The parsed blocks.
+ * @return bool Whether there is a Load more pagination.
  */
 function fukasawa_blocks_has_load_more( $blocks ) {
 	foreach ( $blocks as $block ) {
@@ -172,6 +183,9 @@ function fukasawa_blocks_has_load_more( $blocks ) {
  * Prepare a block and everything inside it for Load more:
  * - The next link says "Load more", unless the user has given it a label of their own.
  * - Paging without a page reload is turned off for the query, since it handles the same link.
+ *
+ * @param array $block The parsed block.
+ * @return array The prepared block.
  */
 function fukasawa_blocks_prepare_load_more( $block ) {
 	if ( 'core/query' === $block['blockName'] && ! empty( $block['attrs']['enhancedPagination'] ) && fukasawa_blocks_has_load_more( $block['innerBlocks'] ?? array() ) ) {
@@ -192,6 +206,11 @@ function fukasawa_blocks_prepare_load_more( $block ) {
 /**
  * Run the above on outermost blocks only. By the time this filter runs for a nested block,
  * WordPress has already read the block's attributes, and changes to them have no effect.
+ *
+ * @param array         $parsed_block The parsed block.
+ * @param array         $source_block The parsed block, before any changes by filters.
+ * @param WP_Block|null $parent_block The parent block, if there is one.
+ * @return array The filtered parsed block.
  */
 function fukasawa_blocks_load_more_block_data( $parsed_block, $source_block, $parent_block ) {
 	return $parent_block ? $parsed_block : fukasawa_blocks_prepare_load_more( $parsed_block );
@@ -201,6 +220,10 @@ add_filter( 'render_block_data', 'fukasawa_blocks_load_more_block_data', 10, 3 )
 /**
  * Mark queries that use Load more, so the script finds the same query on the next page, and
  * load the script on pages that have one.
+ *
+ * @param string $block_content The block content.
+ * @param array  $block         The parsed block.
+ * @return string The filtered block content.
  */
 function fukasawa_blocks_load_more_query( $block_content, $block ) {
 	if ( ! fukasawa_blocks_has_load_more( $block['innerBlocks'] ?? array() ) ) {
@@ -242,6 +265,10 @@ add_filter( 'render_block_core/query', 'fukasawa_blocks_load_more_query', 10, 2 
  * Accordion menus: submenus open and close only with their button. WordPress also opens them on
  * hover, and closes them when the focus leaves, which would make the content below jump. The
  * submenu with the current page starts open.
+ *
+ * @param string $block_content The block content.
+ * @param array  $block         The parsed block.
+ * @return string The filtered block content.
  */
 function fukasawa_blocks_accordion_menu( $block_content, $block ) {
 	$classes = explode( ' ', $block['attrs']['className'] ?? '' );
@@ -312,6 +339,10 @@ add_action( 'init', 'fukasawa_blocks_icons' );
 /**
  * Related posts: in queries with "relatedPosts" set, pick posts that share a category with the current post. If there
  * aren't enough, the rest are filled with other posts. The query's own settings, like the order, still apply.
+ *
+ * @param array    $query The query arguments.
+ * @param WP_Block $block The block instance.
+ * @return array The filtered query arguments.
  */
 function fukasawa_blocks_related_posts_query( $query, $block ) {
 
@@ -322,9 +353,16 @@ function fukasawa_blocks_related_posts_query( $query, $block ) {
 		return $query;
 	}
 
-	$ids_query = array_merge( $query, array( 'fields' => 'ids', 'no_found_rows' => true ) );
-	$terms     = wp_get_post_categories( $post_id );
-	$ids       = $terms ? ( new WP_Query( array_merge( $ids_query, array( 'category__in' => $terms ) ) ) )->posts : array();
+	$ids_query = array_merge(
+		$query,
+		array(
+			'fields'        => 'ids',
+			'no_found_rows' => true,
+		)
+	);
+
+	$terms = wp_get_post_categories( $post_id );
+	$ids   = $terms ? ( new WP_Query( array_merge( $ids_query, array( 'category__in' => $terms ) ) ) )->posts : array();
 
 	if ( count( $ids ) < $count ) {
 		$ids_query['posts_per_page'] = $count - count( $ids );
@@ -345,6 +383,10 @@ add_filter( 'query_loop_block_query_vars', 'fukasawa_blocks_related_posts_query'
 
 /**
  * Leave out the whole section, with its heading, when there are no other posts.
+ *
+ * @param string $block_content The block content.
+ * @param array  $block         The parsed block.
+ * @return string The filtered block content.
  */
 function fukasawa_blocks_related_posts_empty( $block_content, $block ) {
 	return empty( $block['attrs']['query']['relatedPosts'] ) || str_contains( $block_content, 'wp-block-post-template' ) ? $block_content : '';
@@ -354,6 +396,8 @@ add_filter( 'render_block_core/query', 'fukasawa_blocks_related_posts_empty', 10
 /**
  * Get the format attribute for Date blocks in widgets and cards: the site's own date format, with a short month name,
  * like "Nov 26, 2026". Empty when the site's format has no full month name, so the block follows the site's setting.
+ *
+ * @return string The attribute as JSON, with a comma after it, or an empty string.
  */
 function fukasawa_blocks_short_date_format_attribute() {
 
@@ -366,6 +410,11 @@ function fukasawa_blocks_short_date_format_attribute() {
 /**
  * Show only the number in the Comments Link block with the "Icon and count" style. The block's own text, like
  * "2 comments on Post title", moves into screen reader text. The icon is drawn in style.css.
+ *
+ * @param string   $block_content The block content.
+ * @param array    $block         The parsed block.
+ * @param WP_Block $instance      The block instance.
+ * @return string The filtered block content.
  */
 function fukasawa_blocks_comments_link_count( $block_content, $block, $instance ) {
 
@@ -389,6 +438,11 @@ add_filter( 'render_block_core/post-comments-link', 'fukasawa_blocks_comments_li
 /**
  * Get the first image in a post's content, for posts without a featured image. The Featured Image block has the same
  * option, which the widget patterns use.
+ *
+ * @param WP_Post $post The post.
+ * @param string  $size The image size, for images from the media library.
+ * @param array   $attr The attributes for images from the media library.
+ * @return string The image element, or an empty string.
  */
 function fukasawa_blocks_first_content_image( $post, $size, $attr ) {
 
@@ -414,6 +468,10 @@ function fukasawa_blocks_first_content_image( $post, $size, $attr ) {
 /**
  * Add an image to Post Navigation Link blocks with the "Image and arrow" style: the featured image, or the first image
  * in the content. Posts without images get an empty box, which has an icon in style.css, so the links stay aligned.
+ *
+ * @param string $block_content The block content.
+ * @param array  $block         The parsed block.
+ * @return string The filtered block content.
  */
 function fukasawa_blocks_post_navigation_image( $block_content, $block ) {
 
@@ -455,6 +513,9 @@ add_filter( 'render_block_core/post-navigation-link', 'fukasawa_blocks_post_navi
  *
  * The title and the button also get sentence case. Only the English originals are replaced, so sites in other
  * languages keep the translations from WordPress.
+ *
+ * @param array $defaults The default comment form arguments.
+ * @return array The filtered arguments.
  */
 function fukasawa_blocks_comment_form_defaults( $defaults ) {
 	$defaults['title_reply_before'] = '<h2 id="reply-title" class="comment-reply-title has-heading-3-font-size">';
@@ -479,6 +540,9 @@ add_filter( 'comment_form_defaults', 'fukasawa_blocks_comment_form_defaults' );
 /**
  * Preload the upright files of the fonts in use, so the text doesn't change width when they load. The fonts are read
  * from the global settings, so a style variation with other fonts preloads those instead.
+ *
+ * @param array $resources The resources to preload.
+ * @return array The filtered resources.
  */
 function fukasawa_blocks_preload_fonts( $resources ) {
 
@@ -568,6 +632,9 @@ function fukasawa_blocks_heading_font_size_styles() {
 }
 add_action( 'enqueue_block_assets', 'fukasawa_blocks_heading_font_size_styles' );
 
+/**
+ * Set up the theme supports and the editor styles.
+ */
 function fukasawa_blocks_setup() {
 	add_editor_style( 'style.css' );
 	add_theme_support( 'post-formats', array( 'image' ) );
@@ -576,6 +643,10 @@ add_action( 'after_setup_theme', 'fukasawa_blocks_setup' );
 
 /**
  * Zoom on hover: gives the link the same rounded corners as the image, so the image keeps its shape when it zooms.
+ *
+ * @param string $block_content The block content.
+ * @param array  $block         The parsed block.
+ * @return string The filtered block content.
  */
 function fukasawa_blocks_zoom_corners( $block_content, $block ) {
 	if ( ! in_array( 'is-style-zoom', explode( ' ', $block['attrs']['className'] ?? '' ), true ) ) {
@@ -602,6 +673,9 @@ add_filter( 'render_block_core/post-featured-image', 'fukasawa_blocks_zoom_corne
  * Wraps the text of a linked site title in two spans.
  *
  * The first one draws the inside of the box around each line, and the second one keeps the text in front of it.
+ *
+ * @param string $block_content The block content.
+ * @return string The filtered block content.
  */
 function fukasawa_blocks_site_title_span( $block_content ) {
 	return preg_replace( '#(<a\b[^>]*>)(.*)(</a>)#s', '$1<span><span>$2</span></span>$3', $block_content );
@@ -686,6 +760,8 @@ add_action( 'init', 'fukasawa_blocks_pattern_categories' );
 
 /**
  * Get the copyright text for the credits, with the current year.
+ *
+ * @return string The copyright text.
  */
 function fukasawa_blocks_get_copyright() {
 	/* translators: %s: Current year. */
@@ -695,6 +771,8 @@ function fukasawa_blocks_get_copyright() {
 /**
  * Get the type of the current archive, like "Category" or "Month". This is the prefix that WordPress puts before
  * archive titles, without the colon. Empty on archives without a prefix.
+ *
+ * @return string The archive type, or an empty string.
  */
 function fukasawa_blocks_get_archive_type() {
 
@@ -735,6 +813,10 @@ add_action( 'init', 'fukasawa_blocks_register_block_bindings' );
 
 /**
  * Remove the archive type paragraph on archives without one, so it doesn't leave an empty line.
+ *
+ * @param string $block_content The block content.
+ * @param array  $block         The parsed block.
+ * @return string The filtered block content.
  */
 function fukasawa_blocks_hide_empty_archive_type( $block_content, $block ) {
 	$source = $block['attrs']['metadata']['bindings']['content']['source'] ?? '';
