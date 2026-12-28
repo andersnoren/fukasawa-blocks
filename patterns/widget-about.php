@@ -18,8 +18,8 @@
 
 	<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
 	<div class="wp-block-group">
-		<!-- wp:image {"width":"96px","height":"96px","scale":"cover","sizeSlug":"full","linkDestination":"none","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}}} -->
-		<figure class="wp-block-image size-full is-resized" style="margin-top:0;margin-bottom:0"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/avatar.png" alt="" style="object-fit:cover;width:96px;height:96px"/></figure>
+		<!-- wp:image {"width":"96px","height":"96px","scale":"cover","sizeSlug":"full","linkDestination":"none","className":"is-style-rounded","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}}} -->
+		<figure class="wp-block-image size-full is-resized is-style-rounded" style="margin-top:0;margin-bottom:0"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/avatar.png" alt="" style="object-fit:cover;width:96px;height:96px"/></figure>
 		<!-- /wp:image -->
 
 		<!-- wp:paragraph -->
