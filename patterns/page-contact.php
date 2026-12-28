@@ -21,8 +21,8 @@
 <p><?php echo esc_html_x( 'Use this page to tell people how to reach you, and what you’d like to hear about. If you take on work or sell prints, this is a good place to say so.', 'Contact page placeholder text', 'fukasawa-blocks' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading -->
-<h2 class="wp-block-heading"><?php echo esc_html_x( 'Before you write', 'Contact page placeholder heading', 'fukasawa-blocks' ); ?></h2>
+<!-- wp:heading {"fontSize":"heading-6"} -->
+<h2 class="wp-block-heading has-heading-6-font-size"><?php echo esc_html_x( 'Before you write', 'Contact page placeholder heading', 'fukasawa-blocks' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:accordion -->
