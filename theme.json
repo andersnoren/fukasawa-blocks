@@ -56,7 +56,11 @@
 				}
 			},
 			"content": {
-				"width": "1280px"
+				"width": "1280px",
+				"wide-width": "1920px"
+			},
+			"credits": {
+				"width": "var(--wp--custom--content--width)"
 			},
 			"sidebar": {
 				"width": "clamp(320px, 20vw, 400px)"

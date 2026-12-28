@@ -168,6 +168,14 @@ body {
 	list-style-type: square;
 }
 
+/* CREDITS
+   As wide as the content above. The class is on the column with the content and the footer, in the templates with lists of posts and
+   the 404. All other templates use the default in theme.json. */
+
+:where(.fukasawa-blocks-wide-content) {
+	--wp--custom--credits--width: var(--wp--custom--content--wide-width);
+}
+
 /* 404
    A large number behind the text, as wide as the section when there's room for its height. */
 
