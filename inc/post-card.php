@@ -13,7 +13,7 @@
 <div class="wp-block-group is-style-card" style="padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"><!-- wp:post-featured-image {"isLink":true,"useFirstImageFromPost":true,"className":"is-style-zoom","style":{"border":{"radius":{"topLeft":"var:preset|border-radius|small","topRight":"var:preset|border-radius|small"}}}} /-->
 <?php if ( $is_gallery ) : ?>
 
-<!-- wp:icon {"icon":"fukasawa-blocks/gallery","className":"fukasawa-blocks-gallery-icon","style":{"color":{"text":"#ffffff","background":"#11111199"},"border":{"radius":"var:preset|border-radius|small"},"spacing":{"padding":{"top":"var:preset|spacing|20","right":"var:preset|spacing|20","bottom":"var:preset|spacing|20","left":"var:preset|spacing|20"}},"dimensions":{"width":"32px"}}} /-->
+<!-- wp:icon {"icon":"fukasawa-blocks/gallery","className":"fukasawa-blocks-gallery-icon","style":{"color":{"text":"#ffffff","background":"#11111199"},"border":{"radius":"var:preset|border-radius|x-small"},"spacing":{"padding":{"top":"var:preset|spacing|20","right":"var:preset|spacing|20","bottom":"var:preset|spacing|20","left":"var:preset|spacing|20"}},"dimensions":{"width":"32px"}}} /-->
 <?php endif; ?>
 
 <!-- wp:group {"style":{"layout":{"selfStretch":"fill","flexSize":null},"spacing":{"padding":{"top":"var:preset|spacing|50","right":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50"},"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap","justifyContent":"stretch","verticalAlignment":"space-between"}} -->

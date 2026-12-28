@@ -337,6 +337,11 @@
 		"border": {
 			"radiusSizes": [
 				{
+					"name": "X-Small",
+					"size": "4px",
+					"slug": "x-small"
+				},
+				{
 					"name": "Small",
 					"size": "6px",
 					"slug": "small"
