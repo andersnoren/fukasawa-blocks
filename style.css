@@ -554,7 +554,7 @@ body {
 }
 
 .wp-block-search__button-inside .wp-block-search__inside-wrapper:focus-within {
-	border-color: currentColor;
+	border-color: var(--wp--preset--color--accent);
 	box-shadow: 0 0 0 3px color-mix(in srgb, var(--wp--preset--color--accent) 25%, transparent);
 }
 

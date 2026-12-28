@@ -529,7 +529,7 @@
 				},
 				":focus": {
 					"border": {
-						"color": "currentColor"
+						"color": "var:preset|color|accent"
 					},
 					"outline": {
 						"style": "none"
@@ -570,7 +570,7 @@
 			"select": {
 				":focus": {
 					"border": {
-						"color": "currentColor"
+						"color": "var:preset|color|accent"
 					},
 					"outline": {
 						"style": "none"
