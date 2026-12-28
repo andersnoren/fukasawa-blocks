@@ -494,7 +494,7 @@
 				},
 				"typography": {
 					"fontFamily": "var:preset|font-family|accent",
-					"fontSize": "var:preset|font-size|medium",
+					"fontSize": "var:preset|font-size|small",
 					"fontWeight": "600"
 				},
 				":hover": {
@@ -1402,9 +1402,6 @@
 					"button": {
 						"border": {
 							"radius": "var:preset|border-radius|small"
-						},
-						"typography": {
-							"fontSize": "var:preset|font-size|small"
 						}
 					}
 				},
