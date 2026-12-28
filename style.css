@@ -1412,6 +1412,11 @@ body {
 	margin-inline-start: 0;
 }
 
+/* WordPress fades it on hover and focus, and when the link has been visited. */
+.wp-block-file .wp-block-file__button {
+	opacity: 1;
+}
+
 /* ACCORDION
    The plus is drawn here, so it's the same in every font. */
 
