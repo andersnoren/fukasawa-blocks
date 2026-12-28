@@ -134,6 +134,12 @@
 				return ! id || ! grid.querySelector( ':scope > .' + id );
 			} );
 			addStyles( page, items );
+
+			// For the animation, in style.css.
+			items.forEach( function ( item, index ) {
+				item.classList.add( 'fukasawa-blocks-new-post' );
+				item.style.setProperty( '--fukasawa-blocks-new-post-index', index );
+			} );
 			grid.append( ...items );
 
 			const nextLink = nextQuery.querySelector( 'a.wp-block-query-pagination-next' );

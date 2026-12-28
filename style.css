@@ -1401,6 +1401,21 @@ span.post-navigation-link__image {
 	}
 }
 
+/* New posts fade in while they slide up, one after the other. */
+@media (prefers-reduced-motion: no-preference) {
+	.fukasawa-blocks-new-post {
+		animation: fukasawa-blocks-new-post .5s cubic-bezier(.2, .7, .3, 1) backwards;
+		animation-delay: calc(var(--fukasawa-blocks-new-post-index, 0) * 60ms);
+	}
+}
+
+@keyframes fukasawa-blocks-new-post {
+	from {
+		opacity: 0;
+		translate: 0 24px;
+	}
+}
+
 /* The editor always shows the previous link. On the site, it's only there from page 2. */
 .wp-block-query-pagination.is-style-load-more > .wp-block-query-pagination-previous.block-editor-block-list__block {
 	display: none;
