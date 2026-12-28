@@ -2,7 +2,7 @@
 /**
  * Title: Contact page
  * Slug: fukasawa-blocks/page-contact
- * Description: A contact page with an introduction, answers to common questions, and a box with your email address and social profiles.
+ * Description: A contact page with an introduction, answers to common questions, and two boxes with your email address and social profiles.
  * Categories: fukasawa-blocks, contact
  * Keywords: contact, email, social, get in touch, message, form, questions, faq
  * Block Types: core/post-content
@@ -63,10 +63,9 @@
 <!-- /wp:accordion-item --></div>
 <!-- /wp:accordion -->
 
-<!-- wp:group {"align":"wide","style":{"border":{"radius":"var:preset|border-radius|small"},"spacing":{"margin":{"top":"var:preset|spacing|70"},"padding":{"top":"var:preset|spacing|body-margin","right":"var:preset|spacing|body-margin","bottom":"var:preset|spacing|body-margin","left":"var:preset|spacing|body-margin"}}},"backgroundColor":"base-2","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide has-base-2-background-color has-background" style="border-radius:var(--wp--preset--border-radius--small);margin-top:var(--wp--preset--spacing--70);padding-top:var(--wp--preset--spacing--body-margin);padding-right:var(--wp--preset--spacing--body-margin);padding-bottom:var(--wp--preset--spacing--body-margin);padding-left:var(--wp--preset--spacing--body-margin)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60"}}}} -->
-<div class="wp-block-columns"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}},"textColor":"contrast-2","fontSize":"heading-6"} -->
+<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"},"margin":{"top":"var:preset|spacing|70"}}}} -->
+<div class="wp-block-columns alignwide" style="margin-top:var(--wp--preset--spacing--70)"><!-- wp:column {"style":{"border":{"radius":"var:preset|border-radius|small"},"spacing":{"padding":{"top":"var:preset|spacing|60","right":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60"}}},"backgroundColor":"base-2"} -->
+<div class="wp-block-column has-base-2-background-color has-background" style="border-radius:var(--wp--preset--border-radius--small);padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}},"textColor":"contrast-2","fontSize":"heading-6"} -->
 <h2 class="wp-block-heading has-contrast-2-color has-text-color has-heading-6-font-size" style="margin-bottom:var(--wp--preset--spacing--40)"><?php echo esc_html_x( 'Say hello', 'Contact page placeholder heading', 'fukasawa-blocks' ); ?></h2>
 <!-- /wp:heading -->
 
@@ -81,8 +80,8 @@
 <!-- /wp:buttons --></div>
 <!-- /wp:column -->
 
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}},"textColor":"contrast-2","fontSize":"heading-6"} -->
+<!-- wp:column {"style":{"border":{"radius":"var:preset|border-radius|small"},"spacing":{"padding":{"top":"var:preset|spacing|60","right":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60"}}},"backgroundColor":"base-2"} -->
+<div class="wp-block-column has-base-2-background-color has-background" style="border-radius:var(--wp--preset--border-radius--small);padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}},"textColor":"contrast-2","fontSize":"heading-6"} -->
 <h2 class="wp-block-heading has-contrast-2-color has-text-color has-heading-6-font-size" style="margin-bottom:var(--wp--preset--spacing--40)"><?php echo esc_html_x( 'Follow along', 'Contact page placeholder heading', 'fukasawa-blocks' ); ?></h2>
 <!-- /wp:heading -->
 
@@ -94,5 +93,4 @@
 <!-- wp:social-link {"url":"<?php echo esc_url( get_feed_link() ); ?>","service":"feed"} /--></ul>
 <!-- /wp:social-links --></div>
 <!-- /wp:column --></div>
-<!-- /wp:columns --></div>
-<!-- /wp:group -->
+<!-- /wp:columns -->
