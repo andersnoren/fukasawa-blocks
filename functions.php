@@ -134,13 +134,6 @@ function fukasawa_blocks_block_styles() {
 		)
 	);
 	register_block_style(
-		'core/search',
-		array(
-			'name'  => 'large',
-			'label' => __( 'Large', 'fukasawa-blocks' ),
-		)
-	);
-	register_block_style(
 		array( 'core/archives', 'core/categories', 'core/latest-comments', 'core/page-list' ),
 		array(
 			'name'  => 'separated',

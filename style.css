@@ -576,15 +576,12 @@ body {
 	color: inherit;
 }
 
-/* Block style: Large. A dark card, for a field that's the main thing on the page. */
-.wp-block-search.is-style-large .wp-block-search__inside-wrapper {
-	background-color: var(--wp--custom--color--dark-card--background);
-	border-radius: var(--wp--preset--border-radius--small);
-	color: var(--wp--custom--color--dark-card--text);
-	color-scheme: dark; /* For the browser's clear button. */
+/* The search page's own field is white, like the cards below it. */
+.fukasawa-blocks-search-form .wp-block-search__inside-wrapper {
+	background-color: var(--wp--preset--color--base);
 }
 
-.wp-block-search.is-style-large .wp-block-search__button svg {
+.fukasawa-blocks-search-form .wp-block-search__button svg {
 	height: 1em;
 	width: 1em;
 }
