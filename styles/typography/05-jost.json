@@ -120,6 +120,7 @@
 			},
 			"core/site-title": {
 				"typography": {
+					"fontSize": "var:preset|font-size|small",
 					"fontWeight": "600"
 				}
 			}

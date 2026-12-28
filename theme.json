@@ -1448,7 +1448,7 @@
 				},
 				"typography": {
 					"fontFamily": "var:preset|font-family|accent",
-					"fontSize": "17px",
+					"fontSize": "var:preset|font-size|medium",
 					"fontWeight": "700",
 					"letterSpacing": "var:custom|typography|letter-spacing|uppercase",
 					"lineHeight": "1.5",

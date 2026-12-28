@@ -931,10 +931,13 @@ body {
 	padding-bottom: 0.75em;
 }
 
-/* Relative to the block's font size, so it scales with it. The rest of the typography is Heading 6, from functions.php. */
-.wp-block-calendar :is(caption, th),
+/* The rest of the typography is Heading 6, from functions.php. */
+.wp-block-calendar :is(caption, th) {
+	font-size: var(--wp--preset--font-size--xx-small);
+}
+
 .wp-block-table th {
-	font-size: 0.875em;
+	font-size: var(--wp--preset--font-size--heading-6);
 }
 
 .wp-block-calendar th,
