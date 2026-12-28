@@ -408,7 +408,7 @@ function fukasawa_blocks_first_content_image( $post, $size, $attr ) {
 
 	$src = $tags->get_attribute( 'src' );
 
-	return is_string( $src ) && '' !== $src ? sprintf( '<img src="%1$s" alt="" class="%2$s" loading="lazy" decoding="async">', esc_url( $src ), esc_attr( $attr['class'] ) ) : '';
+	return is_string( $src ) && '' !== $src ? sprintf( '<img src="%s" alt="" loading="lazy" decoding="async">', esc_url( $src ) ) : '';
 }
 
 /**
@@ -427,7 +427,6 @@ function fukasawa_blocks_post_navigation_image( $block_content, $block ) {
 	$post     = get_adjacent_post( (bool) $taxonomy, '', $previous, $taxonomy ? $taxonomy : 'category' );
 	$attr     = array(
 		'alt'   => '',
-		'class' => 'post-navigation-link__image',
 		'sizes' => '132px',
 	);
 	$image    = $post ? get_the_post_thumbnail( $post, 'medium', $attr ) : '';
@@ -436,9 +435,8 @@ function fukasawa_blocks_post_navigation_image( $block_content, $block ) {
 		$image = fukasawa_blocks_first_content_image( $post, 'medium', $attr );
 	}
 
-	if ( ! $image ) {
-		$image = '<span class="post-navigation-link__image"></span>';
-	}
+	// The box crops the image when it zooms on hover.
+	$image = '<span class="post-navigation-link__image">' . $image . '</span>';
 
 	return preg_replace_callback(
 		'/<a\b[^>]*>/',

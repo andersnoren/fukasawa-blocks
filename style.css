@@ -780,18 +780,18 @@ body {
 
 /* Posts without images get an empty figure, or an empty span in the post navigation (see functions.php). */
 .wp-block-post-featured-image.is-style-placeholder.is-placeholder,
-span.post-navigation-link__image {
+.post-navigation-link__image:empty {
 	background-color: color-mix(in srgb, currentColor 8%, transparent);
 	border-radius: var(--wp--preset--border-radius--small);
 	position: relative;
 }
 
 /* It's inside the link, and shouldn't follow its hover color. */
-span.post-navigation-link__image {
+.post-navigation-link__image:empty {
 	color: var(--wp--preset--color--contrast);
 }
 
-:is(.wp-block-post-featured-image.is-style-placeholder.is-placeholder, span.post-navigation-link__image)::before {
+:is(.wp-block-post-featured-image.is-style-placeholder.is-placeholder, .post-navigation-link__image:empty)::before {
 	background-color: currentColor;
 	content: "";
 	inset: 0;
@@ -817,12 +817,15 @@ span.post-navigation-link__image {
 	overflow: hidden;
 }
 
+/* The images in the post navigation zoom as well. The whole row is the link. */
+
 @media (prefers-reduced-motion: no-preference) {
-	.wp-block-post-featured-image.is-style-zoom > a > img {
+	:is(.wp-block-post-featured-image.is-style-zoom > a, .post-navigation-link__image) > img {
 		transition: scale .5s cubic-bezier(.2, .7, .3, 1);
 	}
 
-	.wp-block-post-featured-image.is-style-zoom > a:is(:hover, :focus-visible) > img {
+	.wp-block-post-featured-image.is-style-zoom > a:is(:hover, :focus-visible) > img,
+	a:is(:hover, :focus-visible) > .post-navigation-link__image > img {
 		scale: 1.04;
 	}
 }
@@ -1252,6 +1255,12 @@ span.post-navigation-link__image {
 	aspect-ratio: 4 / 3;
 	border-radius: var(--wp--preset--border-radius--small);
 	grid-row: span 2;
+	overflow: hidden;
+}
+
+.is-style-image-arrow .post-navigation-link__image > img {
+	aspect-ratio: inherit;
+	display: block;
 	height: auto;
 	object-fit: cover;
 	width: 100%;

@@ -31,7 +31,7 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:post-featured-image {"isLink":true,"useFirstImageFromPost":true,"style":{"border":{"radius":{"bottomLeft":"var:preset|border-radius|small","bottomRight":"var:preset|border-radius|small"}}}} /--></div>
+<!-- wp:post-featured-image {"isLink":true,"useFirstImageFromPost":true,"className":"is-style-zoom","style":{"border":{"radius":{"bottomLeft":"var:preset|border-radius|small","bottomRight":"var:preset|border-radius|small"}}}} /--></div>
 <!-- /wp:group -->
 <!-- /wp:post-template -->
 
