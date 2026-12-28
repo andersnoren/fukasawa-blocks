@@ -21,12 +21,12 @@
 <p><?php echo esc_html_x( 'Use this page to tell people how to reach you, and what you’d like to hear about. If you take on work or sell prints, this is a good place to say so.', 'Contact page placeholder text', 'fukasawa-blocks' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"fontSize":"heading-6"} -->
-<h2 class="wp-block-heading has-heading-6-font-size"><?php echo esc_html_x( 'Before you write', 'Contact page placeholder heading', 'fukasawa-blocks' ); ?></h2>
+<!-- wp:heading {"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}},"textColor":"contrast-2","fontSize":"heading-6"} -->
+<h2 class="wp-block-heading has-contrast-2-color has-text-color has-heading-6-font-size" style="margin-bottom:var(--wp--preset--spacing--40)"><?php echo esc_html_x( 'Before you write', 'Contact page placeholder heading', 'fukasawa-blocks' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:accordion -->
-<div role="group" class="wp-block-accordion"><!-- wp:accordion-item -->
+<!-- wp:accordion {"style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}}} -->
+<div role="group" class="wp-block-accordion" style="margin-top:var(--wp--preset--spacing--40)"><!-- wp:accordion-item -->
 <div class="wp-block-accordion-item"><!-- wp:accordion-heading -->
 <h3 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title"><?php echo esc_html_x( 'Can I use one of your photos?', 'Contact page question', 'fukasawa-blocks' ); ?></span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
 <!-- /wp:accordion-heading -->
@@ -74,9 +74,11 @@
 <p><?php echo esc_html_x( 'Email is the best way to reach me. I read everything, and I usually reply within a few days.', 'Contact page placeholder text', 'fukasawa-blocks' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size"><a href="mailto:hello@example.com"><?php echo esc_html_x( 'hello@example.com', 'Contact page placeholder email address', 'fukasawa-blocks' ); ?></a></p>
-<!-- /wp:paragraph --></div>
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="mailto:hello@example.com"><?php echo esc_html_x( 'hello@example.com', 'Contact page placeholder email address', 'fukasawa-blocks' ); ?></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
