@@ -973,7 +973,7 @@ body {
 	margin-block: 0 !important;
 }
 
-:where(.wp-block-post.format-image) .is-style-card > .wp-block-post-featured-image img {
+:where(.wp-block-post.format-image) .is-style-card > .wp-block-post-featured-image :is(a, img) {
 	border-radius: var(--wp--preset--border-radius--small) !important;
 }
 
