@@ -11,8 +11,8 @@
  */
 
 ?>
-<!-- wp:paragraph {"fontSize":"xx-large"} -->
-<p class="has-xx-large-font-size"><?php echo esc_html_x( 'I take photos of quiet places, and write about how I found them.', 'Large intro text placeholder', 'fukasawa-blocks' ); ?></p>
+<!-- wp:paragraph {"fontSize":"x-large"} -->
+<p class="has-x-large-font-size"><?php echo esc_html_x( 'I take photos of quiet places, and write about how I found them.', 'Large intro text placeholder', 'fukasawa-blocks' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
