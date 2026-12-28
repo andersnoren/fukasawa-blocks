@@ -990,8 +990,9 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+	/* As long as the zoom on the image, which a faster layer would hide. */
 	.fukasawa-blocks-hover-overlay {
-		transition: opacity .15s ease;
+		transition: opacity .5s ease;
 	}
 }
 
