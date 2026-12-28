@@ -280,7 +280,7 @@
 							]
 						}
 					],
-					"fontFamily": "\"Hanken Grotesk\", \"Hanken Grotesk Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"fontFamily": "\"Hanken Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
 					"name": "Hanken Grotesk",
 					"slug": "body"
 				},
@@ -303,7 +303,7 @@
 							]
 						}
 					],
-					"fontFamily": "\"Hanken Grotesk\", \"Hanken Grotesk Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"fontFamily": "\"Hanken Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
 					"name": "Hanken Grotesk",
 					"slug": "heading"
 				},
@@ -326,7 +326,7 @@
 							]
 						}
 					],
-					"fontFamily": "\"Hanken Grotesk\", \"Hanken Grotesk Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"fontFamily": "\"Hanken Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
 					"name": "Hanken Grotesk",
 					"slug": "accent"
 				}

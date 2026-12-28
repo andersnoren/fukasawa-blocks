@@ -34,7 +34,7 @@
 							]
 						}
 					],
-					"fontFamily": "Jost, \"Jost Fallback\", Futura, \"Century Gothic\", Helvetica, Arial, sans-serif",
+					"fontFamily": "Jost, Futura, \"Century Gothic\", Helvetica, Arial, sans-serif",
 					"name": "Jost",
 					"slug": "body"
 				},
@@ -59,7 +59,7 @@
 							]
 						}
 					],
-					"fontFamily": "Jost, \"Jost Fallback\", Futura, \"Century Gothic\", Helvetica, Arial, sans-serif",
+					"fontFamily": "Jost, Futura, \"Century Gothic\", Helvetica, Arial, sans-serif",
 					"name": "Jost",
 					"slug": "heading"
 				},
@@ -84,7 +84,7 @@
 							]
 						}
 					],
-					"fontFamily": "Jost, \"Jost Fallback\", Futura, \"Century Gothic\", Helvetica, Arial, sans-serif",
+					"fontFamily": "Jost, Futura, \"Century Gothic\", Helvetica, Arial, sans-serif",
 					"name": "Jost",
 					"slug": "accent"
 				}

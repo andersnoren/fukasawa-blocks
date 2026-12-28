@@ -62,7 +62,7 @@
 							"unicodeRange": "U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0160-0161, U+0178-017E, U+0192, U+02C7, U+02C9, U+02DD, U+2020"
 						}
 					],
-					"fontFamily": "Lato, \"Lato Fallback\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+					"fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
 					"name": "Lato",
 					"slug": "body"
 				},
@@ -123,7 +123,7 @@
 							"unicodeRange": "U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0160-0161, U+0178-017E, U+0192, U+02C7, U+02C9, U+02DD, U+2020"
 						}
 					],
-					"fontFamily": "Lato, \"Lato Fallback\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+					"fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
 					"name": "Lato",
 					"slug": "heading"
 				},
@@ -184,7 +184,7 @@
 							"unicodeRange": "U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0160-0161, U+0178-017E, U+0192, U+02C7, U+02C9, U+02DD, U+2020"
 						}
 					],
-					"fontFamily": "Lato, \"Lato Fallback\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+					"fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
 					"name": "Lato",
 					"slug": "accent"
 				}
