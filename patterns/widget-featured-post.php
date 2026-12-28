@@ -13,7 +13,7 @@
 <!-- wp:query {"metadata":{"name":"<?php echo esc_attr_x( 'Featured Post', 'Block name in the editor', 'fukasawa-blocks' ); ?>"},"query":{"perPage":1,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"only","inherit":false}} -->
 <div class="wp-block-query">
 	<!-- wp:post-template {"layout":{"type":"default"}} -->
-		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 		<div class="wp-block-group">
 			<!-- wp:heading {"textColor":"contrast-2","fontSize":"heading-6"} -->
 			<h2 class="wp-block-heading has-contrast-2-color has-text-color has-heading-6-font-size"><?php echo esc_html_x( 'Featured post', 'Widget heading', 'fukasawa-blocks' ); ?></h2>

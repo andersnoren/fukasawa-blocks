@@ -10,7 +10,7 @@
  */
 
 ?>
-<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Pages', 'Block name in the editor', 'fukasawa-blocks' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"fontSize":"small","fontFamily":"accent","layout":{"type":"default"}} -->
+<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Pages', 'Block name in the editor', 'fukasawa-blocks' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"fontSize":"small","fontFamily":"accent","layout":{"type":"default"}} -->
 <div class="wp-block-group has-accent-font-family has-small-font-size">
 	<!-- wp:heading {"textColor":"contrast-2","fontSize":"heading-6"} -->
 	<h2 class="wp-block-heading has-contrast-2-color has-text-color has-heading-6-font-size"><?php echo esc_html_x( 'Pages', 'Widget heading', 'fukasawa-blocks' ); ?></h2>
