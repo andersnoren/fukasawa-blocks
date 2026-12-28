@@ -770,10 +770,7 @@
 			},
 			"core/columns": {
 				"spacing": {
-					"blockGap": {
-						"left": "var:preset|spacing|grid-gutter",
-						"top": "var:preset|spacing|70"
-					},
+					"blockGap": "var:preset|spacing|grid-gutter",
 					"margin": {
 						"bottom": "var:preset|spacing|70",
 						"top": "var:preset|spacing|70"
