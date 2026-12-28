@@ -4,12 +4,68 @@
  * Runs on Query blocks whose Pagination has the Load more style. The Next Page link becomes a
  * button that fetches the next page and appends its posts. Without JavaScript, it stays a link.
  *
+ * Browsers usually keep the page in memory, so the posts are still there when you go back to it.
+ * When they don't, the script loads the same posts again and scrolls to where you were. It keeps
+ * the number of loaded pages and the position in the page's history entry (history.state).
+ *
  * For developers: `load-more:loaded` fires on the Post Template (and bubbles) after posts are
  * added, with the new list items in `event.detail.items`.
  */
 ( function () {
 	const text = window.fukasawaBlocksLoadMore;
+	const pages = {}; // The number of loaded pages, by query.
 	let batch = 0;
+
+	/**
+	 * Get what was saved, when going back, going forward or reloading. A regular visit starts over:
+	 * a link to the page you're already on can keep the history entry.
+	 */
+	function getSaved() {
+		const saved = history.state && history.state.fukasawaBlocksLoadMore;
+		if ( ! saved ) {
+			return null;
+		}
+		const navigation = performance.getEntriesByType( 'navigation' )[ 0 ];
+		if ( navigation && navigation.type !== 'navigate' ) {
+			return saved;
+		}
+		const state = Object.assign( {}, history.state );
+		delete state.fukasawaBlocksLoadMore;
+		history.replaceState( state, '' );
+		return null;
+	}
+
+	/**
+	 * Save the number of loaded pages, and the first post on screen. A post is a better reference
+	 * than the scroll position, as the page can have another height when you come back.
+	 */
+	function save() {
+		if ( ! Object.keys( pages ).length ) {
+			return;
+		}
+		const post = Array.from( document.querySelectorAll( '[data-load-more] .wp-block-post-template > *' ) ).find( function ( item ) {
+			return item.getBoundingClientRect().bottom > 0;
+		} );
+		const state = {
+			pages: pages,
+			post: post && getPostClass( post ),
+			top: post && post.getBoundingClientRect().top,
+		};
+		history.replaceState( Object.assign( {}, history.state, { fukasawaBlocksLoadMore: state } ), '' );
+	}
+
+	function getPostClass( item ) {
+		return Array.from( item.classList ).find( function ( name ) {
+			return /^post-\d+$/.test( name );
+		} );
+	}
+
+	// The masonry fallback needs two frames to place new posts.
+	function afterLayout( callback ) {
+		requestAnimationFrame( function () {
+			requestAnimationFrame( callback );
+		} );
+	}
 
 	/**
 	 * Bring over the CSS that WordPress prints for single blocks on the fetched page, like block styles
@@ -113,7 +169,7 @@
 			}
 		}
 
-		async function load( viaPointer ) {
+		async function load( viaPointer, isRestoring ) {
 			const response = await fetch( nextUrl );
 			if ( ! response.ok ) {
 				throw new Error( response.status );
@@ -128,40 +184,40 @@
 			// Skip posts already on screen: a post published since the page loaded moves the
 			// others along, so the last ones show up again on the next page.
 			const items = Array.from( nextGrid.children ).filter( function ( item ) {
-				const id = Array.from( item.classList ).find( function ( name ) {
-					return /^post-\d+$/.test( name );
-				} );
+				const id = getPostClass( item );
 				return ! id || ! grid.querySelector( ':scope > .' + id );
 			} );
 			addStyles( page, items );
 
 			// For the animation, in style.css.
-			items.forEach( function ( item, index ) {
-				item.classList.add( 'fukasawa-blocks-new-post' );
-				item.style.setProperty( '--fukasawa-blocks-new-post-index', index );
-			} );
+			if ( ! isRestoring ) {
+				items.forEach( function ( item, index ) {
+					item.classList.add( 'fukasawa-blocks-new-post' );
+					item.style.setProperty( '--fukasawa-blocks-new-post-index', index );
+				} );
+			}
 			grid.append( ...items );
+			pages[ query.dataset.loadMore ] = ( pages[ query.dataset.loadMore ] || 0 ) + 1;
 
 			const nextLink = nextQuery.querySelector( 'a.wp-block-query-pagination-next' );
 			nextUrl = nextLink ? new URL( nextLink.getAttribute( 'href' ), response.url ).href : '';
 
-			status.textContent = text.loaded.replace( '%d', items.length ) + ( nextUrl ? '' : ' ' + text.end );
+			if ( ! isRestoring ) {
+				status.textContent = text.loaded.replace( '%d', items.length ) + ( nextUrl ? '' : ' ' + text.end );
+			}
 
-			// Wait for the masonry fallback to place the posts, then move on to the first new one.
-			requestAnimationFrame( function () {
-				requestAnimationFrame( function () {
-					const target = items.length && items[ 0 ].querySelector( 'a[href], button' );
-					if ( target ) {
-						// A keyboard user follows the focus. For a mouse click, the page stays put.
-						target.focus( { preventScroll: viaPointer } );
+			afterLayout( function () {
+				const target = ! isRestoring && items.length && items[ 0 ].querySelector( 'a[href], button' );
+				if ( target ) {
+					// A keyboard user follows the focus. For a mouse click, the page stays put.
+					target.focus( { preventScroll: viaPointer } );
+				}
+				if ( ! nextUrl ) {
+					button.remove();
+					if ( ! nav.querySelector( 'a.wp-block-query-pagination-previous' ) ) {
+						nav.remove();
 					}
-					if ( ! nextUrl ) {
-						button.remove();
-						if ( ! nav.querySelector( 'a.wp-block-query-pagination-previous' ) ) {
-							nav.remove();
-						}
-					}
-				} );
+				}
 			} );
 
 			grid.dispatchEvent( new CustomEvent( 'load-more:loaded', { bubbles: true, detail: { items: items } } ) );
@@ -184,7 +240,66 @@
 					setLoading( false );
 				} );
 		} );
+
+		return async function restore( count ) {
+			setLoading( true );
+			try {
+				while ( count-- > 0 && nextUrl ) {
+					await load( true, true );
+				}
+			} catch ( error ) {
+				// The button is still there, for the posts that are missing.
+			}
+			setLoading( false );
+		};
 	}
 
-	document.querySelectorAll( '[data-load-more]' ).forEach( setup );
+	const saved = getSaved();
+	const restored = [];
+
+	document.querySelectorAll( '[data-load-more]' ).forEach( function ( query ) {
+		const restore = setup( query );
+		const count = saved && saved.pages[ query.dataset.loadMore ];
+		if ( restore && count ) {
+			restored.push( restore( count ) );
+		}
+	} );
+
+	if ( restored.length ) {
+		// Otherwise, the browser can scroll to a position of its own afterwards.
+		history.scrollRestoration = 'manual';
+
+		// Leave the page where it is if the visitor has already moved on.
+		const events = [ 'wheel', 'touchstart', 'pointerdown', 'keydown' ];
+		let hasMoved = false;
+		const onMove = function () {
+			hasMoved = true;
+		};
+		events.forEach( function ( name ) {
+			window.addEventListener( name, onMove, { passive: true } );
+		} );
+
+		Promise.all( restored ).then( function () {
+			afterLayout( function () {
+				events.forEach( function ( name ) {
+					window.removeEventListener( name, onMove );
+				} );
+				const post = saved.post && document.querySelector( '[data-load-more] .wp-block-post-template > .' + CSS.escape( saved.post ) );
+				if ( post && ! hasMoved ) {
+					window.scrollBy( { top: post.getBoundingClientRect().top - saved.top, behavior: 'instant' } );
+				}
+				afterLayout( function () {
+					history.scrollRestoration = 'auto';
+				} );
+			} );
+		} );
+	}
+
+	// When leaving the page, and when switching tabs or apps, as phones can drop the page meanwhile.
+	window.addEventListener( 'pagehide', save );
+	document.addEventListener( 'visibilitychange', function () {
+		if ( document.visibilityState === 'hidden' ) {
+			save();
+		}
+	} );
 } )();
