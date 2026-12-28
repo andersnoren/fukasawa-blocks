@@ -1419,6 +1419,12 @@ body {
 	margin-block: 0;
 }
 
+/* The same underline as links. */
+.wp-block-accordion-heading__toggle:hover .wp-block-accordion-heading__toggle-title {
+	text-decoration-thickness: max(1px, .05em);
+	text-underline-offset: .2em;
+}
+
 .wp-block-accordion-heading__toggle-icon {
 	position: relative;
 	-webkit-text-fill-color: transparent;
