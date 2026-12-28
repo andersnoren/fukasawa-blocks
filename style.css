@@ -300,8 +300,12 @@ body {
 .fukasawa-blocks-menu-button .wp-block-navigation__responsive-container-open,
 .fukasawa-blocks-menu-button .wp-block-navigation__responsive-container-close,
 .fukasawa-blocks-menu-button.wp-block-navigation-overlay-close {
+	align-items: center;
 	background-color: color-mix(in srgb, currentColor 8%, transparent);
 	border-radius: var(--wp--preset--border-radius--small);
+	justify-content: center;
+	min-height: 3rem; /* The editor removes the padding. */
+	min-width: 3rem;
 	padding: var(--wp--preset--spacing--30);
 }
 
