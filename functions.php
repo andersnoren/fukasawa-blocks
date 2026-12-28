@@ -101,6 +101,13 @@ function fukasawa_blocks_block_styles() {
 		)
 	);
 	register_block_style(
+		'core/post-featured-image',
+		array(
+			'name'  => 'zoom',
+			'label' => __( 'Zoom on hover', 'fukasawa-blocks' ),
+		)
+	);
+	register_block_style(
 		array( 'core/post-template', 'core/term-template' ),
 		array(
 			'name'  => 'separated-clickable',
@@ -568,6 +575,30 @@ function fukasawa_blocks_setup() {
 	add_theme_support( 'post-formats', array( 'image' ) );
 }
 add_action( 'after_setup_theme', 'fukasawa_blocks_setup' );
+
+/**
+ * Zoom on hover: gives the link the same rounded corners as the image, so the image keeps its shape when it zooms.
+ */
+function fukasawa_blocks_zoom_corners( $block_content, $block ) {
+	if ( ! in_array( 'is-style-zoom', explode( ' ', $block['attrs']['className'] ?? '' ), true ) ) {
+		return $block_content;
+	}
+
+	$tags = new WP_HTML_Tag_Processor( $block_content );
+	if ( ! $tags->next_tag( 'a' ) ) {
+		return $block_content;
+	}
+	$tags->set_bookmark( 'link' );
+
+	if ( $tags->next_tag( 'img' ) && preg_match_all( '/border-(?:[a-z]+-[a-z]+-)?radius:[^;]+/', (string) $tags->get_attribute( 'style' ), $corners ) ) {
+		$tags->seek( 'link' );
+		$style = rtrim( (string) $tags->get_attribute( 'style' ), '; ' );
+		$tags->set_attribute( 'style', ltrim( $style . ';' . implode( ';', $corners[0] ), ';' ) );
+	}
+
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/post-featured-image', 'fukasawa_blocks_zoom_corners', 10, 2 );
 
 /**
  * Wraps the text of a linked site title in two spans.

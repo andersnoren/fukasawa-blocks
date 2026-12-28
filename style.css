@@ -810,6 +810,23 @@ span.post-navigation-link__image {
 	align-self: flex-start;
 }
 
+/* BLOCK STYLE: Zoom on hover
+   The link gets the rounded corners of the image (see functions.php). */
+
+.wp-block-post-featured-image.is-style-zoom > a {
+	overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-post-featured-image.is-style-zoom > a > img {
+		transition: scale .5s cubic-bezier(.2, .7, .3, 1);
+	}
+
+	.wp-block-post-featured-image.is-style-zoom > a:is(:hover, :focus-visible) > img {
+		scale: 1.04;
+	}
+}
+
 .wp-block-latest-comments__comment-link {
 	font-weight: 600;
 }
