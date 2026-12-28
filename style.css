@@ -826,7 +826,7 @@ body {
 	background-color: currentColor;
 	content: "";
 	inset: 0;
-	mask: url(assets/icons/image.svg) center / min(40%, 2rem) no-repeat;
+	mask: url(assets/images/placeholder.svg) center / min(40%, 2rem) no-repeat;
 	opacity: .25;
 	pointer-events: none;
 	position: absolute;

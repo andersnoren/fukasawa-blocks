@@ -129,6 +129,10 @@ License: CC0 Public Domain, https://creativecommons.org/publicdomain/zero/1.0/
 The number 404, drawn with the Hanken Grotesk font.
 License: CC0 Public Domain, https://creativecommons.org/publicdomain/zero/1.0/
 
+Image placeholder (assets/images/placeholder.svg)
+An image icon for posts without an image, made for Fukasawa Blocks.
+License: CC0 Public Domain, https://creativecommons.org/publicdomain/zero/1.0/
+
 Avatar placeholder image (assets/images/avatar.png)
 A gray placeholder with a head and shoulders figure, made for Hemingway Blocks.
 License: CC0 Public Domain, https://creativecommons.org/publicdomain/zero/1.0/
