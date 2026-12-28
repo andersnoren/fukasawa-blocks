@@ -1,0 +1,64 @@
+<?php
+/**
+ * Title: Photo essay
+ * Slug: fukasawa-blocks/post-photo-essay
+ * Description: A post that tells a story with photos: an introduction, wide and full width photos, two portraits side by side, a gallery, and short texts in between.
+ * Categories: fukasawa-blocks, gallery
+ * Keywords: photos, photography, images, story, travel, gallery
+ * Block Types: core/post-content
+ * Post Types: post
+ * Viewport Width: 1200
+ *
+ * @package Fukasawa_Blocks
+ */
+
+?>
+<!-- wp:paragraph {"fontSize":"x-large"} -->
+<p class="has-x-large-font-size"><?php echo esc_html_x( 'Start with where you were and why. Two or three sentences are enough, the photos will tell the rest.', 'Photo essay placeholder text', 'fukasawa-blocks' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"wide"} -->
+<figure class="wp-block-image alignwide"><img alt=""/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><?php echo esc_html_x( 'Say something the photo doesn’t show: what it sounded like, who you met, or what happened right before you took it.', 'Photo essay placeholder text', 'fukasawa-blocks' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"isStackedOnMobile":false,"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
+<div class="wp-block-columns alignwide is-not-stacked-on-mobile"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image {"aspectRatio":"4/5","scale":"cover","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}}} -->
+<figure class="wp-block-image" style="margin-top:0;margin-bottom:0"><img alt="" style="aspect-ratio:4/5;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image {"aspectRatio":"4/5","scale":"cover","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}}} -->
+<figure class="wp-block-image" style="margin-top:0;margin-bottom:0"><img alt="" style="aspect-ratio:4/5;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:paragraph -->
+<p><?php echo esc_html_x( 'Two portraits next to each other work best when they have something in common, like a color, a shape or a person.', 'Photo essay placeholder text', 'fukasawa-blocks' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"full"} -->
+<figure class="wp-block-image alignfull"><img alt=""/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><?php echo esc_html_x( 'Save the full width for your best photo. It gets the most space, so let it stand on its own for a moment before you go on.', 'Photo essay placeholder text', 'fukasawa-blocks' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"columns":3,"linkTo":"none","align":"wide"} -->
+<figure class="wp-block-gallery alignwide has-nested-images columns-3 is-cropped"></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:paragraph -->
+<p><?php echo esc_html_x( 'End with the last thing you saw, or with what made you want to go back.', 'Photo essay placeholder text', 'fukasawa-blocks' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"textColor":"contrast-2","fontSize":"small"} -->
+<p class="has-contrast-2-color has-text-color has-small-font-size"><?php echo esc_html_x( 'Add the place, the date and the camera here.', 'Photo essay credits', 'fukasawa-blocks' ); ?></p>
+<!-- /wp:paragraph -->
