@@ -950,22 +950,6 @@
 					"fontWeight": "600"
 				}
 			},
-			"core/navigation-overlay-close": {
-				"border": {
-					"radius": "var:preset|border-radius|small"
-				},
-				"color": {
-					"background": "color-mix(in srgb, currentColor 8%, transparent)"
-				},
-				"spacing": {
-					"padding": {
-						"top": "var:preset|spacing|30",
-						"right": "var:preset|spacing|30",
-						"bottom": "var:preset|spacing|30",
-						"left": "var:preset|spacing|30"
-					}
-				}
-			},
 			"core/page-list": {
 				"elements": {
 					"link": {

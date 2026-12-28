@@ -87,6 +87,13 @@ function fukasawa_blocks_block_styles() {
 		)
 	);
 	register_block_style(
+		array( 'core/navigation', 'core/navigation-overlay-close' ),
+		array(
+			'name'  => 'boxed-button',
+			'label' => __( 'Boxed button', 'fukasawa-blocks' ),
+		)
+	);
+	register_block_style(
 		'core/post-template',
 		array(
 			'name'  => 'clickable-posts',

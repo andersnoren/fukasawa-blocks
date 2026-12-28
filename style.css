@@ -293,34 +293,39 @@ body {
 	}
 }
 
-/* MENU BUTTON
-   The same box as the close button has in theme.json, as the Navigation block has no settings for the button. */
+/* Block style: Boxed button
+   For the menu button in the Navigation block, and for the close button. */
 
-.wp-block-navigation .wp-block-navigation__responsive-container-open {
+.is-style-boxed-button .wp-block-navigation__responsive-container-open,
+.is-style-boxed-button .wp-block-navigation__responsive-container-close,
+.is-style-boxed-button.wp-block-navigation-overlay-close {
 	background-color: color-mix(in srgb, currentColor 8%, transparent);
 	border-radius: var(--wp--preset--border-radius--small);
 	padding: var(--wp--preset--spacing--30);
 }
 
-.wp-block-navigation .wp-block-navigation__responsive-container-open:hover,
-.wp-block-navigation-overlay-close:hover {
+.is-style-boxed-button .wp-block-navigation__responsive-container-open:hover,
+.is-style-boxed-button .wp-block-navigation__responsive-container-close:hover,
+.is-style-boxed-button.wp-block-navigation-overlay-close:hover {
 	background-color: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 /* Slightly thicker lines. */
-.wp-block-navigation__responsive-container-open svg,
-.wp-block-navigation-overlay-close svg {
+.is-style-boxed-button .wp-block-navigation__responsive-container-open svg,
+.is-style-boxed-button .wp-block-navigation__responsive-container-close svg,
+.is-style-boxed-button.wp-block-navigation-overlay-close svg {
 	stroke: currentColor;
 	stroke-width: .5px;
 }
 
-.wp-block-navigation__responsive-container-open svg {
+.is-style-boxed-button .wp-block-navigation__responsive-container-open svg {
 	translate: 0 .25px; /* Lines up the thicker lines with the pixels, so they stay sharp. */
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.wp-block-navigation__responsive-container-open,
-	.wp-block-navigation-overlay-close {
+	.is-style-boxed-button .wp-block-navigation__responsive-container-open,
+	.is-style-boxed-button .wp-block-navigation__responsive-container-close,
+	.is-style-boxed-button.wp-block-navigation-overlay-close {
 		transition: background-color .15s ease;
 	}
 }
