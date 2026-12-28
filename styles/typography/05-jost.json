@@ -118,6 +118,15 @@
 					"fontWeight": "500"
 				}
 			},
+			"core/search": {
+				"elements": {
+					"button": {
+						"typography": {
+							"fontSize": "var:preset|font-size|x-small"
+						}
+					}
+				}
+			},
 			"core/site-title": {
 				"typography": {
 					"fontSize": "var:preset|font-size|small",
