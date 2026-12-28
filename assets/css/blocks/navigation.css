@@ -44,13 +44,14 @@
    Links get the accent color on hover and for the current page. Menus with a text color of their own keep it. */
 
 .wp-block-navigation:not(.has-text-color) .wp-block-navigation-item > a:hover,
-.wp-block-navigation:not(.has-text-color) .wp-block-navigation-item > button:hover,
+.wp-block-navigation:not(.has-text-color) .wp-block-navigation-item > button:enabled:hover,
 .wp-block-navigation:not(.has-text-color) .current-menu-item > a {
 	color: var(--wp--preset--color--accent);
 }
 
 /* ACCORDION MENU
-   Style for vertical Navigation blocks. Submenus open in place, below their parent. */
+   Style for vertical Navigation blocks. Submenus open in place, below their parent. Only the first level can be opened and
+   closed. Deeper levels are always open. */
 
 /* The title and the arrow share the first row, so the arrow stays beside the first line of a long title. */
 .wp-block-navigation.is-style-accordion.is-vertical .has-child {
@@ -72,7 +73,8 @@
 
 /* Matches the selector that WordPress opens submenus with, which sets a minimum width. */
 .wp-block-navigation.is-style-accordion.is-vertical .has-child:not(.open-always) .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ .wp-block-navigation__submenu-container,
-.wp-block-navigation.is-style-accordion.is-vertical .block-editor-block-list__block.has-child:is(.is-selected, .has-child-selected) > .wp-block-navigation__submenu-container {
+.wp-block-navigation.is-style-accordion.is-vertical .block-editor-block-list__block.has-child:is(.is-selected, .has-child-selected) > .wp-block-navigation__submenu-container,
+.wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container {
 	border-inline-start: 1px solid var(--wp--preset--color--contrast-3);
 	margin-block-start: var(--wp--preset--spacing--20);
 	min-width: 0;
@@ -80,8 +82,27 @@
 	padding-inline-start: 1em;
 }
 
+/* Deeper levels. They're hidden together with the first level. */
+.wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container {
+	height: auto;
+	margin-block-start: var(--item-gap);
+	opacity: 1;
+	overflow: visible;
+	visibility: inherit;
+	width: auto;
+}
+
+.wp-block-navigation.is-style-accordion .wp-block-navigation__submenu-container .wp-block-navigation__submenu-icon {
+	display: none;
+}
+
+/* Titles that are plain text (see functions.php). */
+.wp-block-navigation.is-style-accordion button:disabled {
+	cursor: default;
+}
+
 /* Not in the editor, where submenus show when they're selected. */
-.wp-block-navigation.is-style-accordion.is-vertical .has-child:not(.block-editor-block-list__block) > .wp-block-navigation-submenu__toggle[aria-expanded="false"] ~ .wp-block-navigation__submenu-container {
+.wp-block-navigation.is-style-accordion.is-vertical :not(.wp-block-navigation__submenu-container) > .has-child:not(.block-editor-block-list__block) > .wp-block-navigation-submenu__toggle[aria-expanded="false"] ~ .wp-block-navigation__submenu-container {
 	display: none;
 }
 
@@ -131,8 +152,7 @@
 }
 
 /* When the whole title is a button, the arrow sits in the space after the title. */
-.wp-block-navigation.is-style-accordion.is-vertical .has-child > .wp-block-navigation-submenu__toggle.wp-block-navigation-item__content,
-.wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation__submenu-container > .wp-block-navigation-item > .wp-block-navigation-submenu__toggle.wp-block-navigation-item__content {
+.wp-block-navigation.is-style-accordion.is-vertical .has-child > .wp-block-navigation-submenu__toggle.wp-block-navigation-item__content {
 	padding-block: 0;
 	padding-inline-end: calc(var(--disc) + .35em);
 }
@@ -153,11 +173,6 @@
 	.wp-block-navigation.is-style-accordion .wp-block-navigation-submenu__toggle {
 		transition: color .15s ease;
 	}
-}
-
-/* Arrows in deeper levels point down too, not to the side. */
-.wp-block-navigation.is-style-accordion.is-vertical .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-icon svg {
-	transform: none;
 }
 
 /* An arrow that points up, instead of rotating the disc, which makes it move by a pixel in Safari. */

@@ -259,6 +259,9 @@ add_filter( 'render_block_core/query', 'fukasawa_blocks_load_more_query', 10, 2 
  * hover, and closes them when the focus leaves, which would make the content below jump. The
  * submenu with the current page starts open.
  *
+ * Deeper levels are always open, without a button of their own (it's hidden in navigation.css). In
+ * menus where the whole title is the button, the titles in deeper levels become plain text.
+ *
  * @param string $block_content The block content.
  * @param array  $block         The parsed block.
  * @return string The filtered block content.
@@ -269,21 +272,41 @@ function fukasawa_blocks_accordion_menu( $block_content, $block ) {
 		return $block_content;
 	}
 
-	$tags = new WP_HTML_Tag_Processor( $block_content );
-	while ( $tags->next_tag( array( 'class_name' => 'has-child' ) ) ) {
-		foreach ( array( 'focusout', 'pointerenter', 'pointerleave' ) as $event ) {
-			$tags->remove_attribute( 'data-wp-on--' . $event );
+	$lists = array(); // The lists around the current tag. True for submenus.
+	$tags  = new WP_HTML_Tag_Processor( $block_content );
+	while ( $tags->next_tag( array( 'tag_closers' => 'visit' ) ) ) {
+		if ( 'UL' === $tags->get_tag() ) {
+			if ( $tags->is_tag_closer() ) {
+				array_pop( $lists );
+			} else {
+				$lists[] = $tags->has_class( 'wp-block-navigation__submenu-container' );
+			}
+			continue;
 		}
 
-		if ( $tags->has_class( 'current-menu-ancestor' ) || $tags->has_class( 'current-menu-item' ) ) {
-			$context = json_decode( (string) $tags->get_attribute( 'data-wp-context' ), true );
-			if ( isset( $context['submenuOpenedBy'] ) ) {
-				$context['submenuOpenedBy']['click'] = true;
-				$tags->set_attribute( 'data-wp-context', wp_json_encode( $context ) );
-				if ( $tags->next_tag( array( 'class_name' => 'wp-block-navigation-submenu__toggle' ) ) ) {
-					$tags->set_attribute( 'aria-expanded', 'true' );
+		$in_submenu = in_array( true, $lists, true );
+
+		if ( $tags->has_class( 'has-child' ) ) {
+			foreach ( array( 'focusout', 'pointerenter', 'pointerleave' ) as $event ) {
+				$tags->remove_attribute( 'data-wp-on--' . $event );
+			}
+
+			if ( ! $in_submenu && ( $tags->has_class( 'current-menu-ancestor' ) || $tags->has_class( 'current-menu-item' ) ) ) {
+				$context = json_decode( (string) $tags->get_attribute( 'data-wp-context' ), true );
+				if ( isset( $context['submenuOpenedBy'] ) ) {
+					$context['submenuOpenedBy']['click'] = true;
+					$tags->set_attribute( 'data-wp-context', wp_json_encode( $context ) );
+					if ( $tags->next_tag( array( 'class_name' => 'wp-block-navigation-submenu__toggle' ) ) ) {
+						$tags->set_attribute( 'aria-expanded', 'true' );
+					}
 				}
 			}
+		} elseif ( $in_submenu && 'BUTTON' === $tags->get_tag() && $tags->has_class( 'wp-block-navigation-item__content' ) ) {
+			foreach ( array( 'aria-expanded', 'aria-label', 'data-wp-bind--aria-expanded', 'data-wp-on--click' ) as $attribute ) {
+				$tags->remove_attribute( $attribute );
+			}
+			$tags->set_attribute( 'disabled', true );
+			$tags->set_attribute( 'role', 'presentation' );
 		}
 	}
 
