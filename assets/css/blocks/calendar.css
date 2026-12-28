@@ -16,7 +16,7 @@
 
 /* The rest of the typography is Heading 6, from functions.php. */
 .wp-block-calendar :is(caption, th) {
-	font-size: var(--wp--preset--font-size--xx-small);
+	font-size: var(--wp--preset--font-size--x-small);
 }
 
 .wp-block-calendar th,

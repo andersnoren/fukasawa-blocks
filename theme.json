@@ -1532,7 +1532,7 @@
 							}
 						},
 						"typography": {
-							"fontSize": "var:preset|font-size|xx-small"
+							"fontSize": "var:preset|font-size|x-small"
 						}
 					}
 				}
