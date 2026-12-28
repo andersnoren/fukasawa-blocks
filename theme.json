@@ -713,8 +713,8 @@
 				"spacing": {
 					"blockGap": "var:preset|spacing|30",
 					"margin": {
-						"bottom": "var:preset|spacing|60",
-						"top": "var:preset|spacing|60"
+						"bottom": "var:preset|spacing|50",
+						"top": "var:preset|spacing|50"
 					}
 				}
 			},
