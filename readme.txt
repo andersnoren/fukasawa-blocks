@@ -31,9 +31,14 @@ In Fukasawa Blocks, the sidebar is a template part that you edit with blocks in 
 Fukasawa Blocks doesn’t have a slideshow. In Fukasawa, posts with the Gallery format showed every image uploaded to the post, even if the images weren’t in the text. Fukasawa Blocks only shows what’s in the post. If images are missing from a post, add a Gallery block to it and pick them from the media library. They’re still there.
 
 = Does Fukasawa Blocks support post formats? =
-Yes, the Image format. In lists with cards, posts with the Image format and an image show only the image, and the title appears on top of it when you hover over it. You set a post’s format under Format in the post settings in the editor.
+Yes, the Image and Gallery formats. You set a post’s format under Format in the post settings in the editor. The formats change how posts look in lists with cards:
 
-Posts with the Video or Gallery format from Fukasawa look like all other posts.
+* Image: the card shows only the image, and the title appears on top of it when you hover over it.
+* Gallery: the image has a small icon in the corner, as a sign that there are more images in the post.
+
+The image is the post’s featured image, or the first image in the post if it doesn’t have one. If a Gallery post from Fukasawa doesn’t show an image, give it a featured image.
+
+Posts with the Video format from Fukasawa look like all other posts.
 
 = How do I use a logo? =
 Open the Site Editor (Appearance → Editor), select the empty Site Logo block above the site title, and add your logo. To change the size of the logo, or to show it without the site title, choose “Edit original” in the sidebar. You can then change the settings of the Site Logo block, and remove the Site Title block below it.

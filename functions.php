@@ -637,7 +637,7 @@ add_action( 'enqueue_block_assets', 'fukasawa_blocks_heading_font_size_styles' )
  */
 function fukasawa_blocks_setup() {
 	add_editor_style( 'style.css' );
-	add_theme_support( 'post-formats', array( 'image' ) );
+	add_theme_support( 'post-formats', array( 'gallery', 'image' ) );
 }
 add_action( 'after_setup_theme', 'fukasawa_blocks_setup' );
 

@@ -1013,6 +1013,25 @@ body {
 	}
 }
 
+/* GALLERY POSTS
+   In a Card, posts with the Gallery format have an icon on the photo, as a sign that there are more in the post. */
+
+:where(.wp-block-post.format-gallery) .is-style-card > .wp-block-post-featured-image {
+	position: relative;
+}
+
+:where(.wp-block-post.format-gallery) .is-style-card > .wp-block-post-featured-image::after {
+	background: rgb(17 17 17 / 60%) url(assets/images/gallery.svg) center / 1rem no-repeat;
+	border-radius: var(--wp--preset--border-radius--small);
+	content: "";
+	height: 2rem;
+	inset-block-start: .75rem;
+	inset-inline-end: .75rem;
+	pointer-events: none; /* Clicks go to the image link below. */
+	position: absolute;
+	width: 2rem;
+}
+
 /* EXCERPT
    Block styles: Two lines and Three lines. Longer excerpts end with an ellipsis. */
 
