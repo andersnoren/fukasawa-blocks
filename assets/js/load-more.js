@@ -163,7 +163,12 @@
 			// Not the disabled attribute, which would drop keyboard focus.
 			button.setAttribute( 'aria-disabled', isLoading );
 			if ( isLoading ) {
+				// The plus stays, and spins (see style.css).
+				const plus = button.querySelector( '.wp-block-query-pagination-next-arrow' );
 				button.textContent = text.loading;
+				if ( plus ) {
+					button.append( plus );
+				}
 			} else {
 				button.innerHTML = label;
 			}

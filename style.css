@@ -1422,13 +1422,28 @@ body {
 	}
 }
 
-/* The plus turns on hover and keyboard focus. */
+/* The plus turns on hover and keyboard focus, and spins while posts are loading. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
 	.is-style-load-more .wp-block-query-pagination-next-arrow {
 		transition: rotate .5s cubic-bezier(.2, .7, .3, 1);
 	}
 
 	.is-style-load-more > .wp-block-query-pagination-next:focus-visible > .wp-block-query-pagination-next-arrow {
+		rotate: 90deg;
+	}
+
+	.is-style-load-more > [aria-disabled="true"] > .wp-block-query-pagination-next-arrow {
+		animation: fukasawa-blocks-load-more-spin .4s linear infinite;
+	}
+}
+
+/* A quarter of a turn is enough, as the plus looks the same after it. */
+@keyframes fukasawa-blocks-load-more-spin {
+	from {
+		rotate: 0deg;
+	}
+
+	to {
 		rotate: 90deg;
 	}
 }
