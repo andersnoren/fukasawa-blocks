@@ -1535,6 +1535,16 @@
 			"area": "uncategorized",
 			"name": "post-preview",
 			"title": "Post Preview"
+		},
+		{
+			"area": "uncategorized",
+			"name": "post-preview-gallery",
+			"title": "Post Preview: Gallery"
+		},
+		{
+			"area": "uncategorized",
+			"name": "post-preview-image",
+			"title": "Post Preview: Image"
 		}
 	],
 	"customTemplates": [

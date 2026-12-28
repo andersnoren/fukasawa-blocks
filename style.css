@@ -960,76 +960,49 @@ body {
 	color: var(--wp--preset--color--contrast);
 }
 
-/* IMAGE POSTS
-   In a Card with a featured image, posts with the Image format show only the photo. The title
-   appears on top of it on hover and keyboard focus. */
+/* POST FORMATS
+   Posts with the Image and Gallery formats have their own template parts (see functions.php). In the Site Editor, the
+   layer with the title is always visible, so it can be edited. */
 
-:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) {
+.is-style-card:has(> :is(.fukasawa-blocks-hover-overlay, .fukasawa-blocks-gallery-icon)) {
 	position: relative;
 }
 
-/* The image's space and corners are set on the block, which only !important can override. */
-:where(.wp-block-post.format-image) .is-style-card > .wp-block-post-featured-image {
-	margin-block: 0 !important;
-}
-
-:where(.wp-block-post.format-image) .is-style-card > .wp-block-post-featured-image :is(a, img) {
-	border-radius: var(--wp--preset--border-radius--small) !important;
-}
-
-:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group {
-	align-items: center;
-	background: rgb(17 17 17 / 60%);
-	border-radius: var(--wp--preset--border-radius--small);
-	color: #fff;
-	display: flex;
+/* The card's class is needed to override the editor's own position on blocks. */
+.is-style-card > .fukasawa-blocks-hover-overlay {
 	inset: 0;
-	justify-content: center;
+	position: absolute;
+}
+
+.fukasawa-blocks-hover-overlay:not(.editor-styles-wrapper *) {
 	opacity: 0;
 	pointer-events: none; /* Clicks go to the image link below. */
-	position: absolute;
-	text-align: center;
-	z-index: 1;
 }
 
-:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group:not(:has(.wp-block-post-title)),
-:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group :not(:has(.wp-block-post-title), .wp-block-post-title, .wp-block-post-title *) {
-	display: none;
-}
-
-:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image):has(:focus-visible) > .wp-block-group {
+.is-style-card:has(:focus-visible) > .fukasawa-blocks-hover-overlay:not(.editor-styles-wrapper *) {
 	opacity: 1;
 }
 
 @media (hover: hover) {
-	:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image):hover > .wp-block-group {
+	.is-style-card:hover > .fukasawa-blocks-hover-overlay:not(.editor-styles-wrapper *) {
 		opacity: 1;
 	}
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	:where(.wp-block-post.format-image) .is-style-card:has(> .wp-block-post-featured-image) > .wp-block-group {
+	.fukasawa-blocks-hover-overlay {
 		transition: opacity .15s ease;
 	}
 }
 
-/* GALLERY POSTS
-   In a Card, posts with the Gallery format have an icon on the photo, as a sign that there are more in the post. */
-
-:where(.wp-block-post.format-gallery) .is-style-card > .wp-block-post-featured-image {
-	position: relative;
-}
-
-:where(.wp-block-post.format-gallery) .is-style-card > .wp-block-post-featured-image::after {
-	background: rgb(17 17 17 / 60%) url(assets/images/gallery.svg) center / 1rem no-repeat;
-	border-radius: var(--wp--preset--border-radius--small);
-	content: "";
-	height: 2rem;
+.is-style-card > .fukasawa-blocks-gallery-icon {
 	inset-block-start: .75rem;
 	inset-inline-end: .75rem;
-	pointer-events: none; /* Clicks go to the image link below. */
 	position: absolute;
-	width: 2rem;
+}
+
+.fukasawa-blocks-gallery-icon:not(.editor-styles-wrapper *) {
+	pointer-events: none; /* Clicks go to the image link below. */
 }
 
 /* EXCERPT

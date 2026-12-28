@@ -319,6 +319,7 @@ function fukasawa_blocks_icons() {
 		'calendar'    => __( 'Calendar', 'fukasawa-blocks' ),
 		'comment'     => __( 'Comment', 'fukasawa-blocks' ),
 		'folder'      => __( 'Folder', 'fukasawa-blocks' ),
+		'gallery'     => __( 'Gallery', 'fukasawa-blocks' ),
 		'image'       => __( 'Image', 'fukasawa-blocks' ),
 		'quote'       => __( 'Quotation mark', 'fukasawa-blocks' ),
 		'tag'         => __( 'Tag', 'fukasawa-blocks' ),
@@ -640,6 +641,38 @@ function fukasawa_blocks_setup() {
 	add_theme_support( 'post-formats', array( 'gallery', 'image' ) );
 }
 add_action( 'after_setup_theme', 'fukasawa_blocks_setup' );
+
+/**
+ * Use a separate template part for posts with the Gallery and Image formats, so they can be edited in the Site Editor.
+ * They replace the Post Preview template part in lists of posts. Posts without an image keep the regular one.
+ *
+ * @param string|null $pre_render   The pre-rendered content, or null to render the block as usual.
+ * @param array       $parsed_block The parsed block.
+ * @return string|null The rendered template part for the format, or the unchanged value.
+ */
+function fukasawa_blocks_post_format_preview( $pre_render, $parsed_block ) {
+
+	if ( null !== $pre_render || 'core/template-part' !== $parsed_block['blockName'] || 'post-preview' !== ( $parsed_block['attrs']['slug'] ?? '' ) ) {
+		return $pre_render;
+	}
+
+	$post   = get_post();
+	$format = get_post_format( $post );
+
+	if ( ! in_array( $format, array( 'gallery', 'image' ), true ) ) {
+		return $pre_render;
+	}
+
+	// The same images as the Featured Image block shows.
+	if ( ! has_post_thumbnail( $post ) && ! ( new WP_HTML_Tag_Processor( $post->post_content ) )->next_tag( 'img' ) ) {
+		return $pre_render;
+	}
+
+	$parsed_block['attrs']['slug'] = 'post-preview-' . $format;
+
+	return render_block( $parsed_block );
+}
+add_filter( 'pre_render_block', 'fukasawa_blocks_post_format_preview', 10, 2 );
 
 /**
  * Zoom on hover: gives the link the same rounded corners as the image, so the image keeps its shape when it zooms.
