@@ -540,6 +540,12 @@ body {
 	margin-inline-start: .5em;
 }
 
+/* 24px at the regular size. */
+.wp-block-search__button svg {
+	height: 1.5em;
+	width: 1.5em;
+}
+
 .wp-block-search__button-inside .wp-block-search__inside-wrapper {
 	background-color: color-mix(in srgb, currentColor 8%, transparent); /* Same as the other fields, in theme.json. */
 	border: 1px solid transparent; /* Shows on focus. */
@@ -589,11 +595,6 @@ body {
 /* The search page's own field is white, like the cards below it. */
 .fukasawa-blocks-search-form .wp-block-search__inside-wrapper {
 	background-color: var(--wp--preset--color--base);
-}
-
-.fukasawa-blocks-search-form .wp-block-search__button svg {
-	height: 1em;
-	width: 1em;
 }
 
 /* LISTS

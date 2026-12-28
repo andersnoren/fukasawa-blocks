@@ -31,7 +31,7 @@ In Fukasawa Blocks, the sidebar is a template part that you edit with blocks in 
 Fukasawa Blocks doesn’t have a slideshow. In Fukasawa, posts with the Gallery format showed every image uploaded to the post, even if the images weren’t in the text. Fukasawa Blocks only shows what’s in the post. If images are missing from a post, add a Gallery block to it and pick them from the media library. They’re still there.
 
 = Does Fukasawa Blocks support post formats? =
-Yes, the Aside, Gallery and Image formats. You set a post’s format under Format in the post settings in the editor. The formats change how posts look in lists with cards:
+Yes. The Aside, Gallery and Image formats have cards of their own, and you can add cards for the other formats. You set a post’s format under Format in the post settings in the editor. The formats change how posts look in lists with cards:
 
 * Aside: the card shows the whole post, without the title. It’s meant for short notes.
 * Gallery: the image has a small icon in the corner, as a sign that there are more images in the post. This only works in the default list.
@@ -41,7 +41,7 @@ The image is the post’s featured image, or the first image in the post if it d
 
 To change how the cards look, edit the template parts Post Preview: Aside, Post Preview: Gallery and Post Preview: Image in the Site Editor. The Site Editor shows the regular card for all posts in the list, but your site shows the right one for each format.
 
-Posts with the Video format from Fukasawa look like all other posts.
+Posts with the other formats, like Video posts from Fukasawa, look like all other posts. To give a format its own card, create a template part in the Site Editor and name it Post Preview, followed by the name of the format in English, like Post Preview: Video. Your site uses it for all posts with that format in the default list.
 
 = How do I use a logo? =
 Open the Site Editor (Appearance → Editor), select the empty Site Logo block above the site title, and add your logo. To change the size of the logo, or to show it without the site title, choose “Edit original” in the sidebar. You can then change the settings of the Site Logo block, and remove the Site Title block below it.

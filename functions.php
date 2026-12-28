@@ -632,14 +632,17 @@ add_action( 'enqueue_block_assets', 'fukasawa_blocks_heading_font_size_styles' )
  */
 function fukasawa_blocks_setup() {
 	add_editor_style( 'style.css' );
-	add_theme_support( 'post-formats', array( 'aside', 'gallery', 'image' ) );
+	add_theme_support( 'post-formats', array( 'aside', 'audio', 'chat', 'gallery', 'image', 'link', 'quote', 'status', 'video' ) );
 }
 add_action( 'after_setup_theme', 'fukasawa_blocks_setup' );
 
 /**
- * Use a separate template part for posts with the Aside, Gallery and Image formats, so they can be edited in the Site
- * Editor. They replace the Post Preview template part in lists of posts. Asides and image posts look the same whatever
- * the other cards look like, so they also replace the cards in the other card patterns.
+ * Use a separate template part for posts with a post format, if there is one, so it can be edited in the Site Editor.
+ *
+ * The template part's slug is post-preview-{format}. The theme comes with one each for Aside, Gallery and Image, and
+ * users and child themes can add their own for the other formats. They replace the Post Preview template part in lists
+ * of posts. Asides and image posts look the same whatever the other cards look like, so they also replace the cards in
+ * the other card patterns.
  *
  * @param string|null $pre_render   The pre-rendered content, or null to render the block as usual.
  * @param array       $parsed_block The parsed block.
@@ -658,19 +661,32 @@ function fukasawa_blocks_post_format_preview( $pre_render, $parsed_block ) {
 	$post   = get_post();
 	$format = get_post_format( $post );
 
-	if ( ! in_array( $format, $is_part ? array( 'aside', 'gallery', 'image' ) : array( 'aside', 'image' ), true ) ) {
+	if ( ! $format || ( $is_card && ! in_array( $format, array( 'aside', 'image' ), true ) ) ) {
 		return $pre_render;
 	}
 
 	// Gallery and image posts without an image keep the regular card. These are the images the Featured Image block shows.
-	if ( 'aside' !== $format && ! has_post_thumbnail( $post ) && ! ( new WP_HTML_Tag_Processor( $post->post_content ) )->next_tag( 'img' ) ) {
+	if ( in_array( $format, array( 'gallery', 'image' ), true ) && ! has_post_thumbnail( $post ) && ! ( new WP_HTML_Tag_Processor( $post->post_content ) )->next_tag( 'img' ) ) {
+		return $pre_render;
+	}
+
+	// Formats without a template part of their own keep the regular card as well.
+	static $has_part = array();
+
+	$slug = 'post-preview-' . $format;
+
+	if ( ! isset( $has_part[ $slug ] ) ) {
+		$has_part[ $slug ] = (bool) get_block_template( get_stylesheet() . '//' . $slug, 'wp_template_part' );
+	}
+
+	if ( ! $has_part[ $slug ] ) {
 		return $pre_render;
 	}
 
 	return render_block(
 		array(
 			'blockName'    => 'core/template-part',
-			'attrs'        => array( 'slug' => 'post-preview-' . $format ),
+			'attrs'        => array( 'slug' => $slug ),
 			'innerBlocks'  => array(),
 			'innerHTML'    => '',
 			'innerContent' => array(),
