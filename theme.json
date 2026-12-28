@@ -1251,11 +1251,13 @@
 			},
 			"core/query-pagination-next": {
 				"typography": {
-					"fontSize": "var:preset|font-size|large"
+					"fontSize": "var:preset|font-size|large",
+					"letterSpacing": "-0.01em"
 				},
 				"@mobile": {
 					"typography": {
-						"fontSize": "var:preset|font-size|small"
+						"fontSize": "var:preset|font-size|small",
+						"letterSpacing": "0em"
 					}
 				}
 			},

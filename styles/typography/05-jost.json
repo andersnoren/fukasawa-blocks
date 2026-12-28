@@ -120,7 +120,13 @@
 			},
 			"core/query-pagination-next": {
 				"typography": {
-					"fontSize": "var:preset|font-size|small"
+					"fontSize": "var:preset|font-size|small",
+					"letterSpacing": "var:custom|typography|letter-spacing|uppercase"
+				},
+				"@mobile": {
+					"typography": {
+						"letterSpacing": "var:custom|typography|letter-spacing|uppercase"
+					}
 				}
 			},
 			"core/site-title": {
