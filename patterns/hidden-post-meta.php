@@ -13,7 +13,7 @@
 <div class="wp-block-group has-contrast-2-color has-text-color has-small-font-size">
 	<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Author', 'Block name in the editor', 'fukasawa-blocks' ); ?>"},"style":{"spacing":{"blockGap":"0.5em"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 	<div class="wp-block-group">
-		<!-- wp:avatar {"size":48,"isLink":true,"style":{"layout":{"selfStretch":"fixedNoShrink","flexSize":"1.5em"}}} /-->
+		<!-- wp:avatar {"size":24,"isLink":true} /-->
 
 		<!-- wp:post-author-name {"isLink":true} /-->
 	</div>
