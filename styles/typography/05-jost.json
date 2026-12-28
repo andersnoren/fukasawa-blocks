@@ -118,6 +118,15 @@
 					"fontWeight": "500"
 				}
 			},
+			"core/search": {
+				"elements": {
+					"button": {
+						"typography": {
+							"fontSize": "var:preset|font-size|x-small"
+						}
+					}
+				}
+			},
 			"core/site-title": {
 				"typography": {
 					"fontSize": "var:preset|font-size|small",
@@ -128,7 +137,7 @@
 		"elements": {
 			"button": {
 				"typography": {
-					"fontSize": "var:preset|font-size|small",
+					"fontSize": "var:preset|font-size|x-small",
 					"fontWeight": "500",
 					"letterSpacing": "var:custom|typography|letter-spacing|uppercase",
 					"textTransform": "uppercase"
