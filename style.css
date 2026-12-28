@@ -1390,6 +1390,74 @@ body {
 	margin: 0;
 }
 
+/* FILE
+   In the editor, the name and the button have a wrapper of their own. */
+
+.wp-block-file:not(.aligncenter),
+.wp-block-file:not(.aligncenter) .wp-block-file__content-wrapper {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--40);
+	justify-content: space-between;
+}
+
+.wp-block-file .wp-block-file__embed,
+.wp-block-file .wp-block-file__content-wrapper {
+	flex-basis: 100%;
+	margin-bottom: 0;
+}
+
+.wp-block-file * + .wp-block-file__button {
+	margin-inline-start: 0;
+}
+
+/* ACCORDION
+   The plus is drawn here, so it's the same in every font. */
+
+.wp-block-accordion-item > .wp-block-accordion-heading {
+	margin-block: 0;
+}
+
+.wp-block-accordion-heading__toggle-icon {
+	position: relative;
+	-webkit-text-fill-color: transparent;
+}
+
+.wp-block-accordion-heading__toggle-icon::before,
+.wp-block-accordion-heading__toggle-icon::after {
+	background-color: currentColor;
+	content: "";
+	height: max(1px, .0625em);
+	inset: 0;
+	margin: auto;
+	position: absolute;
+	width: max(16px, .5em);
+}
+
+.wp-block-accordion-heading__toggle-icon::after {
+	transform: rotate(90deg);
+}
+
+.has-icon-right .wp-block-accordion-heading__toggle-icon {
+	margin-inline-start: max(8px, .25em);
+}
+
+.has-icon-left .wp-block-accordion-heading__toggle-icon {
+	margin-inline-end: max(8px, .25em);
+}
+
+@media (forced-colors: active) {
+	.wp-block-accordion-heading__toggle-icon {
+		-webkit-text-fill-color: currentColor;
+	}
+
+	.wp-block-accordion-heading__toggle-icon::before,
+	.wp-block-accordion-heading__toggle-icon::after {
+		content: none;
+	}
+}
+
 /* LOAD MORE
    Style for the Pagination block. The script in assets/js/load-more.js turns the next link into a button.
    Without JavaScript, the regular pagination shows. */
