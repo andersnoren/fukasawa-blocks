@@ -218,6 +218,7 @@ body {
 
 :where(.wp-block-site-title) {
 	position: relative;
+	text-wrap: balance;
 	width: fit-content;
 }
 
@@ -289,6 +290,38 @@ body {
 
 	.wp-block-site-title > a > span {
 		transition: background-color .15s ease, box-shadow .15s ease, color .15s ease;
+	}
+}
+
+/* MENU BUTTON
+   The same box as the close button has in theme.json, as the Navigation block has no settings for the button. */
+
+.wp-block-navigation .wp-block-navigation__responsive-container-open {
+	background-color: color-mix(in srgb, currentColor 8%, transparent);
+	border-radius: var(--wp--preset--border-radius--small);
+	padding: var(--wp--preset--spacing--30);
+}
+
+.wp-block-navigation .wp-block-navigation__responsive-container-open:hover,
+.wp-block-navigation-overlay-close:hover {
+	background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+/* Slightly thicker lines. */
+.wp-block-navigation__responsive-container-open svg,
+.wp-block-navigation-overlay-close svg {
+	stroke: currentColor;
+	stroke-width: .5px;
+}
+
+.wp-block-navigation__responsive-container-open svg {
+	translate: 0 .25px; /* Lines up the thicker lines with the pixels, so they stay sharp. */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-navigation__responsive-container-open,
+	.wp-block-navigation-overlay-close {
+		transition: background-color .15s ease;
 	}
 }
 
