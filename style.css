@@ -213,10 +213,8 @@ body {
 }
 
 /* SITE TITLE
-   The outline follows the width of each line. Firefox draws outlines around each line separately, so it
-   keeps the regular border from theme.json, and so does a title that isn't a link.
-   On hover and focus, the box is filled and the text changes color. The text is in a span (see functions.php),
-   so the outline keeps its color. The span isn't there in the editor, where the title is a text field. */
+   A title that isn't a link has the regular border from theme.json, and so do titles in the editor and on other
+   backgrounds than Base. The text is in two spans (see functions.php), which aren't there in the editor. */
 
 :where(.wp-block-site-title) {
 	position: relative;
@@ -243,53 +241,54 @@ body {
 	color: var(--wp--preset--color--base);
 }
 
-@supports not (-moz-appearance: none) {
-	.wp-block-site-title:has(> a) {
-		border-color: transparent;
-		border-inline-width: 0;
-		padding-inline: 0;
-	}
+/* On Base, the box follows the width of each line. The link draws a dark box behind every line, the first span a
+   smaller one in the color of the background on top of them, and the second span the text on top of that.
+   An outline can do the same with less, but Safari doesn't round all of its corners. */
+.has-base-background-color .wp-block-site-title:not(.has-background, .has-background:not(.has-base-background-color) *):has(> a > span) {
+	background-color: transparent;
+	border-color: transparent;
+	padding-inline: 0;
+}
 
-	/* The padding makes the link the same shape as the outline, so only the area inside it is clickable. */
-	:root .wp-block-site-title > a {
-		border-radius: var(--wp--preset--border-radius--small);
-		outline: 3px solid;
-		outline-offset: -3px;
-		padding-block: 13px;
-		padding-inline: 16px calc(16px - var(--wp--custom--typography--letter-spacing--uppercase));
-	}
+.has-base-background-color .wp-block-site-title:not(.has-background, .has-background:not(.has-base-background-color) *) > a:has(> span) {
+	background-color: currentColor;
+	border-radius: calc(var(--wp--preset--border-radius--small) - 3px);
+	box-shadow: 0 0 0 3px;
+	outline: none; /* The box is filled on focus instead. */
+	padding-block: 10px;
+	padding-inline: 0;
+}
 
-	:root .wp-block-site-title > a::after {
-		content: none;
-	}
+.has-base-background-color .wp-block-site-title:not(.has-background, .has-background:not(.has-base-background-color) *) > a:has(> span)::after {
+	content: none;
+}
 
-	:root .wp-block-site-title:has(> a:is(:hover, :focus-visible) > span) {
-		background-color: transparent;
-	}
+.has-base-background-color .wp-block-site-title:not(.has-background, .has-background:not(.has-base-background-color) *) > a > span {
+	-webkit-box-decoration-break: clone;
+	background-color: var(--wp--preset--color--base);
+	border-radius: inherit;
+	box-decoration-break: clone;
+	padding-block: 10px;
+	padding-inline: 13px calc(13px - var(--wp--custom--typography--letter-spacing--uppercase));
+	position: relative;
+}
 
-	:root .wp-block-site-title > a:is(:hover, :focus-visible):has(> span) {
-		background-color: var(--wp--preset--color--contrast);
-	}
+.has-base-background-color .wp-block-site-title:not(.has-background, .has-background:not(.has-base-background-color) *) > a:is(:hover, :focus-visible) > span {
+	background-color: var(--wp--preset--color--contrast);
+	box-shadow: 0 0 0 1px var(--wp--preset--color--contrast); /* Covers the seams in the corners. */
+}
 
-	/* Fading from a solid color, as see-through lines would show where they overlap. */
-	.has-base-background-color .wp-block-site-title > a:has(> span) {
-		background-color: var(--wp--preset--color--base);
-	}
-
-	/* The background of a line reaches over the line above. This keeps the text in front. */
-	.wp-block-site-title > a > span {
-		position: relative;
-	}
+.has-base-background-color .wp-block-site-title:not(.has-background, .has-background:not(.has-base-background-color) *) > a > span > span {
+	position: relative;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.wp-block-site-title,
-	.wp-block-site-title > a {
+	.wp-block-site-title {
 		transition: background-color .15s ease;
 	}
 
 	.wp-block-site-title > a > span {
-		transition: color .15s ease;
+		transition: background-color .15s ease, box-shadow .15s ease, color .15s ease;
 	}
 }
 

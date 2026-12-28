@@ -570,12 +570,12 @@ function fukasawa_blocks_setup() {
 add_action( 'after_setup_theme', 'fukasawa_blocks_setup' );
 
 /**
- * Wraps the text of a linked site title in a span.
+ * Wraps the text of a linked site title in two spans.
  *
- * On hover, the background of each line reaches over the line above. The span keeps the text in front of it.
+ * The first one draws the inside of the box around each line, and the second one keeps the text in front of it.
  */
 function fukasawa_blocks_site_title_span( $block_content ) {
-	return preg_replace( '#(<a\b[^>]*>)(.*)(</a>)#s', '$1<span>$2</span>$3', $block_content );
+	return preg_replace( '#(<a\b[^>]*>)(.*)(</a>)#s', '$1<span><span>$2</span></span>$3', $block_content );
 }
 add_filter( 'render_block_core/site-title', 'fukasawa_blocks_site_title_span' );
 
