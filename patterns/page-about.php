@@ -2,7 +2,7 @@
 /**
  * Title: About page
  * Slug: fukasawa-blocks/page-about
- * Description: An about page with your avatar, an introduction, social icons, images from your latest posts, and a box about what the site is about.
+ * Description: An about page with your avatar, an introduction, social icons, images from your latest posts, and two boxes with what the site is about and how to get in touch.
  * Categories: fukasawa-blocks, about
  * Keywords: about, author, bio, introduction
  * Block Types: core/post-content
@@ -37,28 +37,36 @@
 <!-- /wp:post-template --></div>
 <!-- /wp:query -->
 
-<!-- wp:group {"align":"wide","style":{"border":{"radius":"var:preset|border-radius|small"},"spacing":{"margin":{"top":"var:preset|spacing|40"},"padding":{"top":"var:preset|spacing|body-margin","right":"var:preset|spacing|body-margin","bottom":"var:preset|spacing|body-margin","left":"var:preset|spacing|body-margin"}}},"backgroundColor":"base-2","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide has-base-2-background-color has-background" style="border-radius:var(--wp--preset--border-radius--small);margin-top:var(--wp--preset--spacing--40);padding-top:var(--wp--preset--spacing--body-margin);padding-right:var(--wp--preset--spacing--body-margin);padding-bottom:var(--wp--preset--spacing--body-margin);padding-left:var(--wp--preset--spacing--body-margin)"><!-- wp:columns -->
-<div class="wp-block-columns"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"fontSize":"heading-6"} -->
-<h2 class="wp-block-heading has-heading-6-font-size"><?php echo esc_html_x( 'What you’ll find here', 'About page placeholder heading', 'fukasawa-blocks' ); ?></h2>
-<!-- /wp:heading --></div>
-<!-- /wp:column -->
+<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"},"margin":{"top":"var:preset|spacing|40"}}}} -->
+<div class="wp-block-columns alignwide" style="margin-top:var(--wp--preset--spacing--40)"><!-- wp:column {"style":{"border":{"radius":"var:preset|border-radius|small"},"spacing":{"padding":{"top":"var:preset|spacing|60","right":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60"}}},"backgroundColor":"base-2"} -->
+<div class="wp-block-column has-base-2-background-color has-background" style="border-radius:var(--wp--preset--border-radius--small);padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}},"fontSize":"heading-6"} -->
+<h2 class="wp-block-heading has-heading-6-font-size" style="margin-bottom:var(--wp--preset--spacing--40)"><?php echo esc_html_x( 'What you’ll find here', 'About page placeholder heading', 'fukasawa-blocks' ); ?></h2>
+<!-- /wp:heading -->
 
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:paragraph -->
-<p><?php echo esc_html_x( 'Describe what you post and how often, so new visitors know what to expect. Link to a few posts you’re proud of, or to the categories they belong to.', 'About page placeholder text', 'fukasawa-blocks' ); ?></p>
+<!-- wp:paragraph -->
+<p><?php echo esc_html_x( 'Describe what you post and how often, so new visitors know what to expect. Link to a few posts you’re proud of.', 'About page placeholder text', 'fukasawa-blocks' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html_x( 'See the latest posts', 'About page button', 'fukasawa-blocks' ); ?></a></div>
-<!-- /wp:button -->
+<div class="wp-block-buttons"><!-- wp:button {"fontSize":"small"} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-small-font-size has-custom-font-size wp-element-button" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html_x( 'See the latest posts', 'About page button', 'fukasawa-blocks' ); ?></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column -->
 
-<!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="mailto:hello@example.com"><?php echo esc_html_x( 'Get in touch', 'About page button', 'fukasawa-blocks' ); ?></a></div>
+<!-- wp:column {"style":{"border":{"radius":"var:preset|border-radius|small"},"spacing":{"padding":{"top":"var:preset|spacing|60","right":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60"}}},"backgroundColor":"base-2"} -->
+<div class="wp-block-column has-base-2-background-color has-background" style="border-radius:var(--wp--preset--border-radius--small);padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}},"fontSize":"heading-6"} -->
+<h2 class="wp-block-heading has-heading-6-font-size" style="margin-bottom:var(--wp--preset--spacing--40)"><?php echo esc_html_x( 'Get in touch', 'About page placeholder heading', 'fukasawa-blocks' ); ?></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><?php echo esc_html_x( 'Tell people what you’d like to hear about, whether it’s questions about your photos, work, or tips on places to visit.', 'About page placeholder text', 'fukasawa-blocks' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline","fontSize":"small"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link has-small-font-size has-custom-font-size wp-element-button" href="mailto:hello@example.com"><?php echo esc_html_x( 'Send me an email', 'About page button', 'fukasawa-blocks' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:column --></div>
-<!-- /wp:columns --></div>
-<!-- /wp:group -->
+<!-- /wp:columns -->
