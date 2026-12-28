@@ -2,7 +2,7 @@
 /**
  * Title: About
  * Slug: fukasawa-blocks/widget-about
- * Description: A short introduction with an image, a few lines about you and social links. Takes its colors from where it's placed.
+ * Description: A short introduction with an image, a few lines about you and round social icons in the accent color.
  * Categories: fukasawa-blocks, fukasawa-blocks-widgets
  * Keywords: about, bio, author, introduction, text, widget, sidebar
  *
@@ -26,8 +26,8 @@
 		<p><?php echo esc_html_x( 'I’m a writer living in a small town by the sea. This is where I write about books, travel and the craft of writing.', 'About widget text', 'fukasawa-blocks' ); ?></p>
 		<!-- /wp:paragraph -->
 
-		<!-- wp:social-links {"customIconColor":"currentColor","iconColorValue":"currentColor","className":"is-style-logos-only","style":{"spacing":{"blockGap":{"left":"0.75em"}}}} -->
-		<ul class="wp-block-social-links has-icon-color is-style-logos-only"><!-- wp:social-link {"url":"mailto:hello@example.com","service":"mail"} /-->
+		<!-- wp:social-links {"iconColor":"base","iconColorValue":"var(--wp--preset--color--base)","iconBackgroundColor":"accent","iconBackgroundColorValue":"var(--wp--preset--color--accent)","style":{"spacing":{"blockGap":{"left":"0.375em"}}}} -->
+		<ul class="wp-block-social-links has-icon-color has-icon-background-color"><!-- wp:social-link {"url":"mailto:hello@example.com","service":"mail"} /-->
 
 		<!-- wp:social-link {"url":"https://bsky.app/","service":"bluesky"} /-->
 
