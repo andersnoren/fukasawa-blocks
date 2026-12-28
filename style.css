@@ -1139,6 +1139,22 @@ body {
 
 /* POST META */
 
+/* Avatars shrink to the width they're given in a row, like 1.5em, so they can follow the size of the text. */
+.wp-block-avatar {
+	min-width: 0;
+}
+
+.wp-block-avatar img {
+	height: auto;
+	max-width: 100%;
+}
+
+/* The editor sets the size inline. */
+.wp-block-avatar .components-resizable-box__container {
+	height: auto !important;
+	max-width: 100% !important;
+}
+
 /* The categories and tags, on posts without any. */
 .fukasawa-blocks-post-terms:not(:has(.wp-block-post-terms)) {
 	display: none;
