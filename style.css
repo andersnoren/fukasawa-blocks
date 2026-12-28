@@ -1400,7 +1400,7 @@ body {
 		background: none;
 		color: var(--wp--preset--color--contrast);
 		flex: 1 0 100%;
-		font-size: var(--wp--preset--font-size--xx-large);
+		font-size: var(--wp--preset--font-size--heading-1);
 		font-weight: 400;
 		letter-spacing: -0.02em;
 		line-height: 1.2;
