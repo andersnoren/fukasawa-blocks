@@ -577,6 +577,7 @@ body {
 	border-radius: calc(var(--wp--preset--border-radius--small) - 2px);
 	color: color-mix(in srgb, currentColor 80%, transparent);
 	margin-inline-start: 0;
+	min-width: calc(3em - 8px); /* As wide as the field is tall, so the icon button is square at every font size. */
 	padding: 0 calc(.75em - 4px);
 }
 
