@@ -169,7 +169,7 @@
 			}
 		}
 
-		async function load( viaPointer, isRestoring ) {
+		async function load( viaKeyboard, isRestoring ) {
 			const response = await fetch( nextUrl );
 			if ( ! response.ok ) {
 				throw new Error( response.status );
@@ -207,10 +207,10 @@
 			}
 
 			afterLayout( function () {
-				const target = ! isRestoring && items.length && items[ 0 ].querySelector( 'a[href], button' );
+				// Keyboard users continue from the first new post. After a click or a tap, the focus stays put.
+				const target = viaKeyboard && items.length && items[ 0 ].querySelector( 'a[href], button' );
 				if ( target ) {
-					// A keyboard user follows the focus. For a mouse click, the page stays put.
-					target.focus( { preventScroll: viaPointer } );
+					target.focus();
 				}
 				if ( ! nextUrl ) {
 					button.remove();
@@ -230,7 +230,8 @@
 			status.textContent = '';
 			status.className = 'screen-reader-text';
 			setLoading( true );
-			load( event.detail > 0 )
+			// Clicks from the keyboard, and from most screen readers, have no click count.
+			load( event.detail === 0 )
 				.catch( function () {
 					// Show the error to everyone, and leave the button for another try.
 					status.className = 'fukasawa-blocks-load-more-error';
@@ -245,7 +246,7 @@
 			setLoading( true );
 			try {
 				while ( count-- > 0 && nextUrl ) {
-					await load( true, true );
+					await load( false, true );
 				}
 			} catch ( error ) {
 				// The button is still there, for the posts that are missing.
