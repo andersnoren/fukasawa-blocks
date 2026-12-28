@@ -522,6 +522,15 @@ body {
 	opacity: 1;
 }
 
+/* Hides the browser's clear button. The value is for Firefox and Safari, the pseudo-element for Chrome and older Safari. */
+[type="search"] {
+	appearance: textfield;
+}
+
+[type="search"]::-webkit-search-cancel-button {
+	display: none;
+}
+
 :where(.wp-block-search__label) {
 	display: block;
 	margin-bottom: .5em;
