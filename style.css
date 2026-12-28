@@ -93,6 +93,25 @@ body {
 	text-wrap: balance;
 }
 
+/* FONT SIZES
+   Tighter lines and letters for text in the larger sizes. :where() keeps them below everything else, like line heights
+   set on blocks. The heading sizes get theirs from the heading styles (see functions.php). */
+
+:where(.has-large-font-size) {
+	letter-spacing: -.005em;
+	line-height: 1.4;
+}
+
+:where(.has-x-large-font-size) {
+	letter-spacing: -.01em;
+	line-height: 1.3;
+}
+
+:where(.has-xx-large-font-size) {
+	letter-spacing: -.015em;
+	line-height: 1.2;
+}
+
 /* DROP CAP
    Three lines high, from the top of the capitals on the first line to the bottom of the third. Matches WordPress's own selector.
    The values depend on the font, so they're in theme.json. */
