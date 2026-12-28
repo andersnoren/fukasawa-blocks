@@ -55,6 +55,9 @@
 					"text": "var(--wp--preset--color--base)"
 				}
 			},
+			"sidebar": {
+				"width": "clamp(320px, 20vw, 400px)"
+			},
 			"typography": {
 				"drop-cap": {
 					"font-size": "5.3em",
