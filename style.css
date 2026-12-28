@@ -293,39 +293,40 @@ body {
 	}
 }
 
-/* Block style: Boxed button
-   For the menu button in the Navigation block, and for the close button. */
+/* MENU BUTTON
+   A box around the menu button in the header, and around the close button in the menu. Both blocks have the class
+   in their settings, so it can be removed in the editor. */
 
-.is-style-boxed-button .wp-block-navigation__responsive-container-open,
-.is-style-boxed-button .wp-block-navigation__responsive-container-close,
-.is-style-boxed-button.wp-block-navigation-overlay-close {
+.fukasawa-blocks-menu-button .wp-block-navigation__responsive-container-open,
+.fukasawa-blocks-menu-button .wp-block-navigation__responsive-container-close,
+.fukasawa-blocks-menu-button.wp-block-navigation-overlay-close {
 	background-color: color-mix(in srgb, currentColor 8%, transparent);
 	border-radius: var(--wp--preset--border-radius--small);
 	padding: var(--wp--preset--spacing--30);
 }
 
-.is-style-boxed-button .wp-block-navigation__responsive-container-open:hover,
-.is-style-boxed-button .wp-block-navigation__responsive-container-close:hover,
-.is-style-boxed-button.wp-block-navigation-overlay-close:hover {
+.fukasawa-blocks-menu-button .wp-block-navigation__responsive-container-open:hover,
+.fukasawa-blocks-menu-button .wp-block-navigation__responsive-container-close:hover,
+.fukasawa-blocks-menu-button.wp-block-navigation-overlay-close:hover {
 	background-color: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 /* Slightly thicker lines. */
-.is-style-boxed-button .wp-block-navigation__responsive-container-open svg,
-.is-style-boxed-button .wp-block-navigation__responsive-container-close svg,
-.is-style-boxed-button.wp-block-navigation-overlay-close svg {
+.fukasawa-blocks-menu-button .wp-block-navigation__responsive-container-open svg,
+.fukasawa-blocks-menu-button .wp-block-navigation__responsive-container-close svg,
+.fukasawa-blocks-menu-button.wp-block-navigation-overlay-close svg {
 	stroke: currentColor;
 	stroke-width: .5px;
 }
 
-.is-style-boxed-button .wp-block-navigation__responsive-container-open svg {
+.fukasawa-blocks-menu-button .wp-block-navigation__responsive-container-open svg {
 	translate: 0 .25px; /* Lines up the thicker lines with the pixels, so they stay sharp. */
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.is-style-boxed-button .wp-block-navigation__responsive-container-open,
-	.is-style-boxed-button .wp-block-navigation__responsive-container-close,
-	.is-style-boxed-button.wp-block-navigation-overlay-close {
+	.fukasawa-blocks-menu-button .wp-block-navigation__responsive-container-open,
+	.fukasawa-blocks-menu-button .wp-block-navigation__responsive-container-close,
+	.fukasawa-blocks-menu-button.wp-block-navigation-overlay-close {
 		transition: background-color .15s ease;
 	}
 }
