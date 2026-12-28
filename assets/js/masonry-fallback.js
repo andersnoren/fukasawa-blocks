@@ -45,6 +45,11 @@
 			return;
 		}
 
+		// Keep the grid's height while the cards are measured. Without their placement, they pile up, and
+		// Firefox scrolls up at once when the page gets shorter.
+		var minHeight = grid.style.minHeight;
+		grid.style.minHeight = grid.offsetHeight + 'px';
+
 		// Start from the block's own styles. The row gap is read on every layout, so a spacing
 		// change in the editor shows at once.
 		grid.style.rowGap = '';
@@ -74,6 +79,7 @@
 		var gap = /%$/.test( rowGap ) ? 0 : parseFloat( rowGap ) || 0;
 		grid.dataset.masonryGap = gap;
 		pack( cards, count, Math.round( gap / ROW ) );
+		grid.style.minHeight = minHeight;
 		grid.dispatchEvent(
 			new CustomEvent( 'masonry:layout', {
 				bubbles: true,
