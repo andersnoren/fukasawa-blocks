@@ -1408,6 +1408,7 @@ body {
 		text-align: center;
 		text-decoration: none;
 		text-transform: none;
+		transition: opacity .3s ease; /* To and from the loading state. */
 	}
 
 	/* A plus replaces the arrow, which can be turned off in the settings of the Pagination block. */
