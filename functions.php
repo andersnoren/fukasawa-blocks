@@ -307,16 +307,20 @@ function fukasawa_blocks_icons() {
 	wp_register_icon_collection( 'fukasawa-blocks', array( 'label' => __( 'Fukasawa Blocks', 'fukasawa-blocks' ) ) );
 
 	$icons = array(
-		'arrow-left'  => __( 'Arrow left', 'fukasawa-blocks' ),
-		'arrow-right' => __( 'Arrow right', 'fukasawa-blocks' ),
-		'calendar'    => __( 'Calendar', 'fukasawa-blocks' ),
-		'comment'     => __( 'Comment', 'fukasawa-blocks' ),
-		'folder'      => __( 'Folder', 'fukasawa-blocks' ),
-		'gallery'     => __( 'Gallery', 'fukasawa-blocks' ),
-		'image'       => __( 'Image', 'fukasawa-blocks' ),
-		'plus'        => __( 'Plus', 'fukasawa-blocks' ),
-		'quote'       => __( 'Quotation mark', 'fukasawa-blocks' ),
-		'tag'         => __( 'Tag', 'fukasawa-blocks' ),
+		'arrow-left'   => __( 'Arrow left', 'fukasawa-blocks' ),
+		'arrow-right'  => __( 'Arrow right', 'fukasawa-blocks' ),
+		'calendar'     => __( 'Calendar', 'fukasawa-blocks' ),
+		'camera'       => __( 'Camera', 'fukasawa-blocks' ),
+		'chevron-down' => __( 'Chevron down', 'fukasawa-blocks' ),
+		'chevron-up'   => __( 'Chevron up', 'fukasawa-blocks' ),
+		'comment'      => __( 'Comment', 'fukasawa-blocks' ),
+		'folder'       => __( 'Folder', 'fukasawa-blocks' ),
+		'gallery'      => __( 'Gallery', 'fukasawa-blocks' ),
+		'image'        => __( 'Image', 'fukasawa-blocks' ),
+		'location'     => __( 'Location', 'fukasawa-blocks' ),
+		'plus'         => __( 'Plus', 'fukasawa-blocks' ),
+		'quote'        => __( 'Quotation mark', 'fukasawa-blocks' ),
+		'tag'          => __( 'Tag', 'fukasawa-blocks' ),
 	);
 
 	foreach ( $icons as $name => $label ) {

@@ -2,7 +2,7 @@
 /**
  * Title: Photo essay
  * Slug: fukasawa-blocks/post-photo-essay
- * Description: A post that tells a story with photos: an introduction, wide and full width photos, two portraits side by side, a gallery, and short texts in between.
+ * Description: A post that tells a story with photos: an introduction, wide and full width photos, two portraits side by side, a gallery, short texts in between, and the place, date and camera at the end.
  * Categories: fukasawa-blocks, gallery
  * Keywords: photos, photography, images, story, travel, gallery
  * Block Types: core/post-content
@@ -59,6 +59,28 @@
 <p><?php echo esc_html_x( 'End with the last thing you saw, or with what made you want to go back.', 'Photo essay placeholder text', 'fukasawa-blocks' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"textColor":"contrast-2","fontSize":"small"} -->
-<p class="has-contrast-2-color has-text-color has-small-font-size"><?php echo esc_html_x( 'Add the place, the date and the camera here.', 'Photo essay credits', 'fukasawa-blocks' ); ?></p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Place, date and camera', 'Block name in the editor', 'fukasawa-blocks' ); ?>"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"},"blockGap":{"top":"var:preset|spacing|20","left":"var:preset|spacing|50"}},"@mobile":{"spacing":{"blockGap":{"top":"var:preset|spacing|20","left":"var:preset|spacing|40"}}}},"textColor":"contrast-2","fontSize":"small","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group has-contrast-2-color has-text-color has-small-font-size" style="margin-top:var(--wp--preset--spacing--60)"><!-- wp:group {"style":{"spacing":{"blockGap":"0.5em"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"fukasawa-blocks/location","style":{"dimensions":{"width":"1.125em"}}} /-->
+
+<!-- wp:paragraph -->
+<p><?php echo esc_html_x( 'Lisbon, Portugal', 'Photo essay details', 'fukasawa-blocks' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"0.5em"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"fukasawa-blocks/calendar","style":{"dimensions":{"width":"1.125em"}}} /-->
+
+<!-- wp:paragraph -->
+<p><?php echo esc_html_x( 'October 2026', 'Photo essay details', 'fukasawa-blocks' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"0.5em"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"fukasawa-blocks/camera","style":{"dimensions":{"width":"1.125em"}}} /-->
+
+<!-- wp:paragraph -->
+<p><?php echo esc_html_x( 'Fujifilm X100V', 'Photo essay details', 'fukasawa-blocks' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->

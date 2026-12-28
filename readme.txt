@@ -122,7 +122,7 @@ License: SIL Open Font License, 1.1, https://opensource.org/licenses/OFL-1.1
 Source: https://fonts.google.com/specimen/Source+Serif+4
 
 Icons (assets/icons/)
-Custom arrow, calendar, comment, folder, image, quotation mark and tag icons, made for Fukasawa Blocks and Hemingway Blocks by Anders Norén.
+Custom arrow, calendar, camera, chevron, comment, folder, gallery, image, location, plus, quotation mark and tag icons, made for Fukasawa Blocks and Hemingway Blocks by Anders Norén.
 License: CC0 Public Domain, https://creativecommons.org/publicdomain/zero/1.0/
 
 404 image (assets/images/404.svg)
