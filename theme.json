@@ -67,7 +67,9 @@
 					"heading-1": "-0.02em",
 					"heading-6": "var(--wp--custom--typography--letter-spacing--uppercase)",
 					"uppercase": "0.05em",
-					"uppercase-large": "0.025em"
+					"uppercase-large": "0.025em",
+					"x-large": "-0.005em",
+					"xx-large": "-0.01em"
 				}
 			}
 		},

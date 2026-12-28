@@ -94,21 +94,21 @@ body {
 }
 
 /* FONT SIZES
-   Tighter lines and letters for text in the larger sizes. :where() keeps them below everything else, like line heights
-   set on blocks. The heading sizes get theirs from the heading styles (see functions.php). */
+   Tighter lines and letters for text in the larger sizes. The letter spacing is in theme.json. :where() keeps the rules
+   below everything else, like line heights set on blocks. The heading sizes get theirs from the heading styles (see
+   functions.php). */
 
 :where(.has-large-font-size) {
-	letter-spacing: -.005em;
 	line-height: 1.4;
 }
 
 :where(.has-x-large-font-size) {
-	letter-spacing: -.01em;
+	letter-spacing: var(--wp--custom--typography--letter-spacing--x-large);
 	line-height: 1.3;
 }
 
 :where(.has-xx-large-font-size) {
-	letter-spacing: -.015em;
+	letter-spacing: var(--wp--custom--typography--letter-spacing--xx-large);
 	line-height: 1.2;
 }
 
