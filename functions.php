@@ -38,7 +38,7 @@ function fukasawa_blocks_masonry_fallback( $block_content, $block ) {
 add_filter( 'render_block_core/post-template', 'fukasawa_blocks_masonry_fallback', 10, 2 );
 
 /**
- * Register the block styles that have their CSS in style.css. They're registered in PHP rather than as
+ * Register the block styles that have their CSS in assets/css. They're registered in PHP rather than as
  * JSON style variations in /styles, because WordPress skips JSON block styles with no theme.json styles.
  */
 function fukasawa_blocks_block_styles() {
@@ -292,10 +292,94 @@ function fukasawa_blocks_accordion_menu( $block_content, $block ) {
 add_filter( 'render_block_core/navigation', 'fukasawa_blocks_accordion_menu', 10, 2 );
 
 /**
- * Load the stylesheet on the front end and in the editor.
+ * Get the stylesheets for blocks, and the blocks they belong to.
+ *
+ * Rules for a single block are in assets/css/blocks, and block styles shared by several blocks in assets/css/block-styles.
+ * Rules that apply everywhere are in style.css.
+ *
+ * @return array Lists of block names, by the path of the stylesheet in assets/css, without the file extension.
+ */
+function fukasawa_blocks_get_block_stylesheets() {
+	return array(
+		'blocks/accordion'                 => array( 'core/accordion' ),
+		'blocks/button'                    => array( 'core/button' ),
+		'blocks/calendar'                  => array( 'core/calendar' ),
+		'blocks/comments'                  => array( 'core/comments' ),
+		'blocks/cover'                     => array( 'core/cover' ),
+		'blocks/file'                      => array( 'core/file' ),
+		'blocks/latest-comments'           => array( 'core/latest-comments' ),
+		'blocks/navigation'                => array( 'core/navigation' ),
+		'blocks/post-comments-form'        => array( 'core/post-comments-form' ),
+		'blocks/post-content'              => array( 'core/post-content' ),
+		'blocks/post-excerpt'              => array( 'core/post-excerpt' ),
+		'blocks/post-navigation-link'      => array( 'core/post-navigation-link' ),
+		'blocks/post-template'             => array( 'core/post-template' ),
+		'blocks/post-terms'                => array( 'core/post-terms' ),
+		'blocks/pullquote'                 => array( 'core/pullquote' ),
+		'blocks/query-pagination'          => array( 'core/query-pagination' ),
+		'blocks/query-title'               => array( 'core/query-title' ),
+		'blocks/quote'                     => array( 'core/quote' ),
+		'blocks/search'                    => array( 'core/search' ),
+		'blocks/site-title'                => array( 'core/site-title' ),
+		'blocks/social-links'              => array( 'core/social-links' ),
+		'blocks/table'                     => array( 'core/table' ),
+		'blocks/tag-cloud'                 => array( 'core/tag-cloud' ),
+		'blocks/term-count'                => array( 'core/term-count' ),
+		'block-styles/icon'                => array( 'core/post-comments-link', 'core/post-date', 'core/post-terms' ),
+		'block-styles/placeholder'         => array( 'core/post-featured-image', 'core/post-navigation-link' ),
+		'block-styles/separated'           => array( 'core/archives', 'core/categories', 'core/latest-comments', 'core/page-list' ),
+		'block-styles/separated-clickable' => array( 'core/post-template', 'core/term-template' ),
+		'block-styles/zoom'                => array( 'core/post-featured-image', 'core/post-navigation-link' ),
+		'dropdown'                         => array( 'core/archives', 'core/categories' ),
+		'post-formats'                     => array( 'core/post-template' ),
+	);
+}
+
+/**
+ * Load the stylesheets for blocks on the front end, on pages where the blocks are used. The editor gets all of them as
+ * editor styles instead (see fukasawa_blocks_setup()), like style.css.
+ */
+function fukasawa_blocks_block_stylesheets() {
+
+	if ( is_admin() ) {
+		return;
+	}
+
+	$version = wp_get_theme( get_template() )->get( 'Version' );
+
+	foreach ( fukasawa_blocks_get_block_stylesheets() as $file => $block_names ) {
+		foreach ( $block_names as $block_name ) {
+			wp_enqueue_block_style(
+				$block_name,
+				array(
+					'handle' => 'fukasawa-blocks-' . basename( $file ),
+					'src'    => get_template_directory_uri() . '/assets/css/' . $file . '.css',
+					'path'   => get_template_directory() . '/assets/css/' . $file . '.css',
+					'ver'    => $version,
+				)
+			);
+		}
+	}
+}
+add_action( 'init', 'fukasawa_blocks_block_stylesheets' );
+
+/**
+ * Load style.css on the front end, followed by the stylesheets for the blocks on the page.
+ *
+ * WordPress adds those while it renders the blocks, before everything else. They're moved here, so they come after
+ * theme.json and WordPress's own styles, and don't need stronger selectors to override them.
  */
 function fukasawa_blocks_styles() {
+
 	wp_enqueue_style( 'fukasawa-blocks-style', get_stylesheet_uri(), array(), wp_get_theme( get_template() )->get( 'Version' ) );
+
+	foreach ( array_keys( fukasawa_blocks_get_block_stylesheets() ) as $file ) {
+		$handle = 'fukasawa-blocks-' . basename( $file );
+		if ( wp_style_is( $handle ) ) {
+			wp_dequeue_style( $handle );
+			wp_enqueue_style( $handle );
+		}
+	}
 }
 add_action( 'wp_enqueue_scripts', 'fukasawa_blocks_styles' );
 
@@ -408,7 +492,8 @@ function fukasawa_blocks_short_date_format_attribute() {
 
 /**
  * Show only the number in the Comments Link block with the "Icon and count" style. The block's own text, like
- * "2 comments on Post title", moves into screen reader text. The icon is drawn in style.css.
+ * "2 comments on Post title", moves into screen reader text. The icon is drawn in
+ * assets/css/block-styles/icon.css.
  *
  * @param string   $block_content The block content.
  * @param array    $block         The parsed block.
@@ -466,7 +551,7 @@ function fukasawa_blocks_first_content_image( $post, $size, $attr ) {
 
 /**
  * Add an image to Post Navigation Link blocks with the "Image and arrow" style: the featured image, or the first image
- * in the content. Posts without images get an empty box, which has an icon in style.css, so the links stay aligned.
+ * in the content. Posts without images get an empty box, which has an icon in placeholder.css, so the links stay aligned.
  *
  * @param string $block_content The block content.
  * @param array  $block         The parsed block.
@@ -635,7 +720,13 @@ add_action( 'enqueue_block_assets', 'fukasawa_blocks_heading_font_size_styles' )
  * Set up the theme supports and the editor styles.
  */
 function fukasawa_blocks_setup() {
-	add_editor_style( 'style.css' );
+
+	$stylesheets = array( 'style.css' );
+	foreach ( array_keys( fukasawa_blocks_get_block_stylesheets() ) as $file ) {
+		$stylesheets[] = 'assets/css/' . $file . '.css';
+	}
+	add_editor_style( $stylesheets );
+
 	add_theme_support( 'post-formats', array( 'aside', 'audio', 'chat', 'gallery', 'image', 'link', 'quote', 'status', 'video' ) );
 }
 add_action( 'after_setup_theme', 'fukasawa_blocks_setup' );

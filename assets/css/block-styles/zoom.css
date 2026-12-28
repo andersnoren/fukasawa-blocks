@@ -1,0 +1,19 @@
+/* ZOOM ON HOVER
+   The link gets the rounded corners of the image (see functions.php). */
+
+.wp-block-post-featured-image.is-style-zoom > a {
+	overflow: hidden;
+}
+
+/* The images in the post navigation zoom as well. The whole row is the link. */
+
+@media (prefers-reduced-motion: no-preference) {
+	:is(.wp-block-post-featured-image.is-style-zoom > a, .post-navigation-link__image) > img {
+		transition: scale .5s cubic-bezier(.2, .7, .3, 1);
+	}
+
+	.wp-block-post-featured-image.is-style-zoom > a:is(:hover, :focus-visible) > img,
+	a:is(:hover, :focus-visible) > .post-navigation-link__image > img {
+		scale: 1.04;
+	}
+}

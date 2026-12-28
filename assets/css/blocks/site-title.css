@@ -1,0 +1,80 @@
+/* SITE TITLE
+   A title that isn't a link has the regular border from theme.json, and so do titles in the editor and on other
+   backgrounds than Base. The text is in two spans (see functions.php), which aren't there in the editor. */
+
+:where(.wp-block-site-title) {
+	position: relative;
+	text-wrap: balance;
+	width: fit-content;
+}
+
+:where(.wp-block-site-title) > a {
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	padding-inline: 3px calc(3px - var(--wp--custom--typography--letter-spacing--uppercase)); /* Evens out the letter spacing after the last letter. */
+}
+
+:where(.wp-block-site-title) > a::after {
+	content: "";
+	inset: -3px; /* Covers the border. */
+	position: absolute;
+}
+
+:root .wp-block-site-title:has(> a:is(:hover, :focus-visible) > span) {
+	background-color: var(--wp--preset--color--contrast);
+}
+
+:root .wp-block-site-title > a:is(:hover, :focus-visible) > span {
+	color: var(--wp--preset--color--base);
+}
+
+/* On Base, the box follows the width of each line. The link draws a dark box behind every line, the first span a
+   smaller one in the color of the background on top of them, and the second span the text on top of that.
+   An outline can do the same with less, but Safari doesn't round all of its corners. */
+.has-base-background-color .wp-block-site-title:not(.has-background, .has-background:not(.has-base-background-color) *):has(> a > span) {
+	background-color: transparent;
+	border-color: transparent;
+	padding-inline: 0;
+}
+
+.has-base-background-color .wp-block-site-title:not(.has-background, .has-background:not(.has-base-background-color) *) > a:has(> span) {
+	background-color: currentColor;
+	border-radius: calc(var(--wp--preset--border-radius--small) - 3px);
+	box-shadow: 0 0 0 3px;
+	outline: none; /* The box is filled on focus instead. */
+	padding-block: 10px;
+	padding-inline: 0;
+}
+
+.has-base-background-color .wp-block-site-title:not(.has-background, .has-background:not(.has-base-background-color) *) > a:has(> span)::after {
+	content: none;
+}
+
+.has-base-background-color .wp-block-site-title:not(.has-background, .has-background:not(.has-base-background-color) *) > a > span {
+	-webkit-box-decoration-break: clone;
+	background-color: var(--wp--preset--color--base);
+	border-radius: inherit;
+	box-decoration-break: clone;
+	padding-block: 10px;
+	padding-inline: 13px calc(13px - var(--wp--custom--typography--letter-spacing--uppercase));
+	position: relative;
+}
+
+.has-base-background-color .wp-block-site-title:not(.has-background, .has-background:not(.has-base-background-color) *) > a:is(:hover, :focus-visible) > span {
+	background-color: var(--wp--preset--color--contrast);
+	box-shadow: 0 0 0 1px var(--wp--preset--color--contrast); /* Covers the seams in the corners. */
+}
+
+.has-base-background-color .wp-block-site-title:not(.has-background, .has-background:not(.has-base-background-color) *) > a > span > span {
+	position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-site-title {
+		transition: background-color .15s ease;
+	}
+
+	.wp-block-site-title > a > span {
+		transition: background-color .15s ease, box-shadow .15s ease, color .15s ease;
+	}
+}

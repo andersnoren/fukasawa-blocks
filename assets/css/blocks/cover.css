@@ -1,0 +1,4 @@
+/* Covers have white text by default. In dark cards, they use the card's color. */
+.is-style-card-dark > .wp-block-cover:not(.has-text-color) {
+	color: inherit;
+}

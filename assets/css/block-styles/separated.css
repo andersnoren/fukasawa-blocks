@@ -1,0 +1,24 @@
+/* SEPARATED ITEMS */
+
+.is-style-separated,
+.is-style-separated ul {
+	list-style: none;
+	margin-bottom: 0;
+	padding-inline-start: 0;
+}
+
+.is-style-separated ul {
+	margin-top: .5em;
+	padding-inline-start: 1em;
+}
+
+.is-style-separated li {
+	margin-bottom: 0;
+}
+
+.is-style-separated li + li,
+.is-style-separated ul > li:first-child {
+	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast-3) 60%, transparent);
+	margin-top: .5em;
+	padding-top: .5em;
+}

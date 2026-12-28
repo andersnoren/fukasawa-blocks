@@ -1,0 +1,45 @@
+/* POST FORMATS
+   Posts with the Image and Gallery formats have their own template parts (see functions.php). In the Site Editor, the
+   layer with the title is always visible, so it can be edited. */
+
+.is-style-card:has(> :is(.fukasawa-blocks-hover-overlay, .fukasawa-blocks-gallery-icon)) {
+	position: relative;
+}
+
+/* The card's class is needed to override the editor's own position on blocks. */
+.is-style-card > .fukasawa-blocks-hover-overlay {
+	inset: 0;
+	position: absolute;
+}
+
+.fukasawa-blocks-hover-overlay:not(.editor-styles-wrapper *) {
+	opacity: 0;
+	pointer-events: none; /* Clicks go to the image link below. */
+}
+
+.is-style-card:has(:focus-visible) > .fukasawa-blocks-hover-overlay:not(.editor-styles-wrapper *) {
+	opacity: 1;
+}
+
+@media (hover: hover) {
+	.is-style-card:hover > .fukasawa-blocks-hover-overlay:not(.editor-styles-wrapper *) {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/* As long as the zoom on the image, which a faster layer would hide. */
+	.fukasawa-blocks-hover-overlay {
+		transition: opacity .5s ease;
+	}
+}
+
+.is-style-card > .fukasawa-blocks-gallery-icon {
+	inset-block-start: .75rem;
+	inset-inline-end: .75rem;
+	position: absolute;
+}
+
+.fukasawa-blocks-gallery-icon:not(.editor-styles-wrapper *) {
+	pointer-events: none; /* Clicks go to the image link below. */
+}

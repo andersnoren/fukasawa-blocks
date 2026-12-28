@@ -1,0 +1,5 @@
+/* Block style: Pill (styles/blocks/term-count-pill.json) */
+.wp-block-term-count.is-style-pill {
+	flex-shrink: 0;
+	font-variant-numeric: lining-nums tabular-nums;
+}

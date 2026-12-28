@@ -1,0 +1,26 @@
+/* FILE
+   In the editor, the name and the button have a wrapper of their own. */
+
+.wp-block-file:not(.aligncenter),
+.wp-block-file:not(.aligncenter) .wp-block-file__content-wrapper {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--40);
+	justify-content: space-between;
+}
+
+.wp-block-file .wp-block-file__embed,
+.wp-block-file .wp-block-file__content-wrapper {
+	flex-basis: 100%;
+	margin-bottom: 0;
+}
+
+.wp-block-file * + .wp-block-file__button {
+	margin-inline-start: 0;
+}
+
+/* WordPress fades it on hover and focus, and when the link has been visited. */
+.wp-block-file .wp-block-file__button {
+	opacity: 1;
+}

@@ -1,0 +1,44 @@
+/* Block styles: Icon, for dates, categories and tags, and Icon and count, for the comments link. The icon sits in the
+   space before the text, so long lists wrap beside it, and is centered on the first line. Linked dates and comments
+   have it inside the link, so it's clickable and follows the link color. */
+.is-style-icon {
+	--icon: url(../../icons/calendar.svg);
+}
+
+.is-style-icon.taxonomy-category {
+	--icon: url(../../icons/folder.svg);
+}
+
+.is-style-icon.taxonomy-post_tag {
+	--icon: url(../../icons/tag.svg);
+}
+
+.is-style-icon-count {
+	--icon: url(../../icons/comment.svg);
+	white-space: nowrap;
+}
+
+.is-style-icon:is(.wp-block-post-terms, .wp-block-post-date:not(:has(a))),
+.is-style-icon.wp-block-post-date a,
+.is-style-icon-count a {
+	padding-inline-start: 1.625em;
+	position: relative;
+}
+
+.is-style-icon:is(.wp-block-post-terms, .wp-block-post-date:not(:has(a)))::before,
+.is-style-icon.wp-block-post-date a::before,
+.is-style-icon-count a::before {
+	background-color: currentColor;
+	content: "";
+	height: 1.125em;
+	inset-block-start: calc((1lh - 1.125em) / 2);
+	inset-inline-start: 0;
+	mask: var(--icon) center / contain no-repeat;
+	position: absolute;
+	width: 1.125em;
+}
+
+.is-style-icon.wp-block-post-date a,
+.is-style-icon-count a {
+	display: inline-block;
+}

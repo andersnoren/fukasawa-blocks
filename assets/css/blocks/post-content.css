@@ -1,0 +1,37 @@
+/* POST CONTENT
+   The block fills the white box, so wide and full images can use the space. Images aligned left and
+   right stay at the edges of the text. The sides are the same in right-to-left languages. */
+
+.wp-block-post-content.is-layout-constrained > .alignleft {
+	margin-left: max(0px, (100% - var(--wp--style--global--content-size)) / 2);
+	margin-right: 2em;
+}
+
+.wp-block-post-content.is-layout-constrained > .alignright {
+	margin-left: 2em;
+	margin-right: max(0px, (100% - var(--wp--style--global--content-size)) / 2);
+}
+
+/* Full width covers and images meet the edges of the box, so they have square corners. Corners set on the block, and
+   the Rounded style, still apply. */
+:where(.wp-block-post-content) .wp-block-cover.alignfull,
+:where(.wp-block-post-content) .wp-block-image.alignfull:where(:not(.is-style-rounded)) img {
+	border-radius: 0;
+}
+
+/* Their captions keep their distance to the edges, and line up with wide blocks. */
+:where(.wp-block-post-content .alignfull) > figcaption {
+	box-sizing: border-box;
+	padding-inline: var(--wp--preset--spacing--body-margin);
+}
+
+/* Images with captions from the classic editor have a fixed width, which can be wider than the screen. */
+.wp-caption {
+	max-width: min(100%, var(--wp--style--global--content-size));
+}
+
+/* Preformatted text from the classic editor. Long lines wrap, like in the block. */
+:where(pre) {
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}

@@ -1,0 +1,14 @@
+/* EXCERPT
+   Block styles: Two lines and Three lines. Longer excerpts end with an ellipsis. */
+
+.wp-block-post-excerpt:is(.is-style-clamp-2, .is-style-clamp-3) .wp-block-post-excerpt__excerpt {
+	-webkit-box-orient: vertical;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+}
+
+.wp-block-post-excerpt.is-style-clamp-2 .wp-block-post-excerpt__excerpt {
+	-webkit-line-clamp: 2;
+}

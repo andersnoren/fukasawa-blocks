@@ -1,0 +1,21 @@
+/* Block style: Pill (styles/blocks/post-terms-pill.json) */
+.wp-block-post-terms.is-style-terms-pill {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5em;
+}
+
+.is-style-terms-pill .wp-block-post-terms__separator {
+	display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.is-style-terms-pill a {
+		transition: background-color .15s ease, color .15s ease;
+	}
+}
+
+/* The Pill style's accent color is hard to read on top of images. */
+.is-style-card-dark .is-style-terms-pill a:not(:hover, :focus) {
+	color: inherit;
+}

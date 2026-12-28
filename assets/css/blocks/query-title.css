@@ -1,0 +1,4 @@
+/* Long words. */
+:where(.wp-block-query-title) {
+	overflow-wrap: anywhere;
+}

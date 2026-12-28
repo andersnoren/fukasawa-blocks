@@ -68,6 +68,40 @@
 	}
 
 	/**
+	 * Bring over stylesheets that this page doesn't have. WordPress and the theme only load the CSS for the
+	 * blocks on the page, and the new posts can have others. They keep their place among the other stylesheets.
+	 */
+	function addStylesheets( page ) {
+		const loading = [];
+		let previous = null;
+
+		page.querySelectorAll( 'style[id], link[rel="stylesheet"][id]' ).forEach( function ( source ) {
+			// The same stylesheet can be a link on one page and inline on another.
+			const name = source.id.replace( /(-inline)?-css$/, '' );
+			const existing = document.getElementById( name + '-inline-css' ) || document.getElementById( name + '-css' );
+			if ( existing ) {
+				previous = existing;
+				return;
+			}
+			const style = document.importNode( source, true );
+			if ( style.href ) {
+				loading.push( new Promise( function ( resolve ) {
+					style.addEventListener( 'load', resolve );
+					style.addEventListener( 'error', resolve );
+				} ) );
+			}
+			if ( previous ) {
+				previous.after( style );
+			} else {
+				document.head.prepend( style );
+			}
+			previous = style;
+		} );
+
+		return Promise.all( loading );
+	}
+
+	/**
 	 * Bring over the CSS that WordPress prints for single blocks on the fetched page, like block styles
 	 * and link colors. It numbers those classes from 1 on every page, so the same class can belong to
 	 * different blocks on the two pages. The ones in the new posts get a name of their own.
@@ -163,7 +197,7 @@
 			// Not the disabled attribute, which would drop keyboard focus.
 			button.setAttribute( 'aria-disabled', isLoading );
 			if ( isLoading ) {
-				// The plus stays, and spins (see style.css).
+				// The plus stays, and spins (see query-pagination.css).
 				const plus = button.querySelector( '.wp-block-query-pagination-next-arrow' );
 				button.textContent = text.loading;
 				if ( plus ) {
@@ -192,9 +226,10 @@
 				const id = getPostClass( item );
 				return ! id || ! grid.querySelector( ':scope > .' + id );
 			} );
+			await addStylesheets( page );
 			addStyles( page, items );
 
-			// For the animation, in style.css.
+			// For the animation, in query-pagination.css.
 			if ( ! isRestoring ) {
 				items.forEach( function ( item, index ) {
 					item.classList.add( 'fukasawa-blocks-new-post' );

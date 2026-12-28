@@ -1,0 +1,6 @@
+/* SOCIAL ICONS
+   Larger names next to the icons: 18px with the default icon size, like other text. Matches WordPress's own selector. */
+
+.wp-block-social-links .wp-social-link span:not(.screen-reader-text) {
+	font-size: .75em;
+}

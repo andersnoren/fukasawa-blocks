@@ -1,0 +1,68 @@
+/* MASONRY
+   Uses the browser's own masonry (Grid Lanes) where it's supported. Other browsers get the
+   fallback script in assets/js/masonry-fallback.js, which only loads when this test fails. */
+
+.wp-block-post-template.is-style-masonry.is-layout-grid > li {
+	align-self: start;
+}
+
+/* Cards without an image get some height. Longer ones grow with their content. */
+:where(.is-style-masonry) .is-style-card:not(:has(> .wp-block-post-featured-image)) {
+	aspect-ratio: 4 / 3;
+}
+
+@supports (display: grid-lanes) {
+	.wp-block-post-template.is-style-masonry.is-layout-grid {
+		display: grid-lanes;
+	}
+}
+
+/* MAKE EACH POST CLICKABLE
+   Not for posts with full content, since the overlay covers the whole post. */
+
+.wp-block-post-template:is(.is-style-clickable-posts, .is-style-separated-clickable) > .wp-block-post {
+	position: relative;
+}
+
+.wp-block-post-template:is(.is-style-clickable-posts, .is-style-separated-clickable) > .wp-block-post .wp-block-post-title a::after {
+	content: "";
+	inset: 0;
+	position: absolute;
+	z-index: 1; /* Above images. */
+}
+
+.wp-block-post-template:is(.is-style-clickable-posts, .is-style-separated-clickable) > .wp-block-post :is(a, button, input):not(.wp-block-post-title a) {
+	position: relative;
+	z-index: 2;
+}
+
+.wp-block-post-template:is(.is-style-clickable-posts, .is-style-separated-clickable) > .wp-block-post .wp-block-post-title a:focus-visible {
+	outline: none;
+}
+
+.wp-block-post-template:is(.is-style-clickable-posts, .is-style-separated-clickable) > .wp-block-post .wp-block-post-title a:focus-visible::after {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: 2px;
+}
+
+/* The same height for all posts in a row. */
+.wp-block-post-template.is-style-clickable-posts.is-layout-grid > .wp-block-post {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+/* Covers contain the link, so their content fills them. */
+.is-style-clickable-posts .wp-block-cover__inner-container {
+	align-self: stretch;
+	display: grid;
+}
+
+/* The accent color is hard to read on top of images, so links get an underline on hover instead. */
+.is-style-clickable-posts .wp-block-cover :is(.wp-block-post-title, .wp-block-post-date, .wp-block-post-comments-link) a:hover {
+	color: inherit;
+	text-decoration-line: underline; /* Keeps the thickness. */
+}
+
+.editor-styles-wrapper .wp-block-post-template:is(.is-style-clickable-posts, .is-style-separated-clickable) > .wp-block-post .wp-block-post-title a::after {
+	content: none;
+}
