@@ -954,6 +954,7 @@
 			},
 			"core/gallery": {
 				"spacing": {
+					"blockGap": "var:preset|spacing|40",
 					"margin": {
 						"bottom": "var:preset|spacing|70",
 						"top": "var:preset|spacing|70"
