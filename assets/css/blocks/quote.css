@@ -1,18 +1,18 @@
 /* The line follows the direction of the text. */
-:root :where(.wp-block-quote:is(.has-text-align-right, :dir(rtl)):not(.has-text-align-center, .is-style-plain)) {
+.wp-block-quote:is(.has-text-align-right, :dir(rtl)):where(:not(.has-text-align-center, .is-style-plain)) {
 	border-left: 0;
 	border-right: 2px solid var(--wp--preset--color--contrast-3);
 	padding-left: 0;
 	padding-right: var(--wp--preset--spacing--50);
 }
 
-:root :where(.wp-block-quote.has-text-align-center) {
+.wp-block-quote.has-text-align-center {
 	border: 0;
 	padding: 0;
 }
 
 /* The background is enough, without the line. */
-:root :where(.wp-block-quote.has-background) {
+.wp-block-quote.has-background {
 	border: 0;
 	padding: var(--wp--preset--spacing--60);
 }

@@ -2,8 +2,8 @@
    stays the same. That only happens where the background color is known, which is set in style.css. The text color is
    changed with text-fill-color, so currentColor stays the same for the fill. */
 
-/* The first part matches the selector that WordPress uses for outline buttons. */
-:root :where(.wp-block-button.is-style-outline > .wp-block-button__link:not(.has-background)):is(:hover, :focus-visible) {
+/* :root is needed to override text-fill-color in WordPress's own styles for text colors. */
+:root .wp-block-button__link:where(.is-style-outline > :not(.has-background)):is(:hover, :focus-visible) {
 	background-color: var(--fukasawa-blocks-button-fill, currentColor);
 	-webkit-text-fill-color: var(--fukasawa-blocks-button-pair);
 }

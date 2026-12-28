@@ -364,22 +364,10 @@ function fukasawa_blocks_block_stylesheets() {
 add_action( 'init', 'fukasawa_blocks_block_stylesheets' );
 
 /**
- * Load style.css on the front end, followed by the stylesheets for the blocks on the page.
- *
- * WordPress adds those while it renders the blocks, before everything else. They're moved here, so they come after
- * theme.json and WordPress's own styles, and don't need stronger selectors to override them.
+ * Load style.css on the front end.
  */
 function fukasawa_blocks_styles() {
-
 	wp_enqueue_style( 'fukasawa-blocks-style', get_stylesheet_uri(), array(), wp_get_theme( get_template() )->get( 'Version' ) );
-
-	foreach ( array_keys( fukasawa_blocks_get_block_stylesheets() ) as $file ) {
-		$handle = 'fukasawa-blocks-' . basename( $file );
-		if ( wp_style_is( $handle ) ) {
-			wp_dequeue_style( $handle );
-			wp_enqueue_style( $handle );
-		}
-	}
 }
 add_action( 'wp_enqueue_scripts', 'fukasawa_blocks_styles' );
 

@@ -1,4 +1,4 @@
-:root :where(.wp-block-pullquote.has-background) {
+.wp-block-pullquote.has-background {
 	padding: var(--wp--preset--spacing--60);
 }
 
