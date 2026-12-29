@@ -15,7 +15,7 @@ When the theme has been approved, you’ll be able to download Fukasawa Blocks f
 4. Activate the theme.
 
 ## Switching from Fukasawa
-Fukasawa Blocks is a new theme, not an update to [Fukasawa](https://wordpress.org/themes/fukasawa/), so you can try it without changing anything in Fukasawa. Block themes don’t have widget areas, so your Fukasawa widgets won’t show in Fukasawa Blocks. They aren’t deleted, though, and they come back if you switch back to Fukasawa. In Fukasawa Blocks, you edit the sidebar with blocks in the Site Editor, and the Widgets pattern category has ready-made sections for it. The gallery slideshows from Fukasawa aren’t included. The FAQ in [readme.txt](readme.txt) has more on widgets, galleries, post formats, logos, colors and fonts.
+Fukasawa Blocks is a new theme, not an update to [Fukasawa](https://wordpress.org/themes/fukasawa/), so you can try it without changing anything in Fukasawa. Block themes don’t have widget areas, so your Fukasawa widgets won’t show in Fukasawa Blocks. They aren’t deleted, though, and they come back if you switch back to Fukasawa. In Fukasawa Blocks, you edit the sidebar and footer with blocks in the Site Editor, and the Widgets pattern category has ready-made sections for both. The gallery slideshows from Fukasawa aren’t included. The FAQ in [readme.txt](readme.txt) has more on widgets, galleries, post formats, logos, colors and fonts.
 
 ## Contributing
 Do you have a bug report or feature request? Feel free to create an issue, and I’ll take a look at it. You can also create a pull request if you have a solution ready.
