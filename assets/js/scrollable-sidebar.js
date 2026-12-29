@@ -4,6 +4,8 @@
  * The sidebar sticks to the top of the window. When it's taller than the window, it scrolls on its own (see style.css).
  * Close to the end of the page, the sidebar follows the page, and they reach their ends at the same time. On the way back
  * up, it returns to where the visitor left it.
+ *
+ * The page is always at least as tall as the whole sidebar. Otherwise, the sidebar would rush by on short pages.
  */
 ( function () {
 	const sidebar = document.querySelector( '.fukasawa-blocks-scrollable-sidebar' );
@@ -24,6 +26,13 @@
 	}
 
 	/**
+	 * Make the page at least as tall as the sidebar, through the column that the sidebar is in.
+	 */
+	function setHeight() {
+		sidebar.parentElement.style.minHeight = `max(100vh, ${ sidebar.scrollHeight }px)`;
+	}
+
+	/**
 	 * Move the sidebar when the page scrolls.
 	 */
 	function follow() {
@@ -38,7 +47,7 @@
 		previousY = y;
 
 		if ( moved > 0 && sidebarLeft > left ) {
-			// Side by side with the page. When the page has less left than the sidebar, the sidebar moves faster.
+			// Side by side with the page. If the visitor has scrolled the sidebar back up, it moves faster to catch up.
 			target = sidebarLeft > left + moved ? position + sidebarLeft * moved / ( left + moved ) : sidebarEnd - left;
 		} else if ( moved < 0 ) {
 			target = Math.min( position, Math.max( chosen, sidebarEnd - left, position + moved ) );
@@ -59,5 +68,10 @@
 	}, { passive: true } );
 
 	window.addEventListener( 'scroll', follow, { passive: true } );
+
+	// The height changes with the width of the window, and when submenus open.
+	new ResizeObserver( setHeight ).observe( sidebar.firstElementChild );
+
+	setHeight();
 	follow();
 }() );
