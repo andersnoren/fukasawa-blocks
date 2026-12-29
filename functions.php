@@ -255,6 +255,32 @@ function fukasawa_blocks_load_more_query( $block_content, $block ) {
 add_filter( 'render_block_core/query', 'fukasawa_blocks_load_more_query', 10, 2 );
 
 /**
+ * Load the script for the scrollable sidebar on pages that have it.
+ *
+ * @param string $block_content The block's HTML.
+ * @param array  $block         The parsed block.
+ * @return string The block's HTML, unchanged.
+ */
+function fukasawa_blocks_scrollable_sidebar( $block_content, $block ) {
+
+	if ( in_array( 'fukasawa-blocks-scrollable-sidebar', explode( ' ', $block['attrs']['className'] ?? '' ), true ) ) {
+		wp_enqueue_script(
+			'fukasawa-blocks-scrollable-sidebar',
+			get_template_directory_uri() . '/assets/js/scrollable-sidebar.js',
+			array(),
+			wp_get_theme( get_template() )->get( 'Version' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+
+	return $block_content;
+}
+add_filter( 'render_block_core/group', 'fukasawa_blocks_scrollable_sidebar', 10, 2 );
+
+/**
  * Accordion menus: submenus open and close only with their button. WordPress also opens them on
  * hover, and closes them when the focus leaves, which would make the content below jump. The
  * submenu with the current page starts open.
