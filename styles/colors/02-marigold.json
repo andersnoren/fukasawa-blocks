@@ -1,37 +1,37 @@
 {
 	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
 	"version": 3,
-	"title": "Green",
+	"title": "Marigold",
 	"settings": {
 		"color": {
 			"palette": [
 				{
-					"color": "#ffffff",
+					"color": "#fffcf2",
 					"name": "Base",
 					"slug": "base"
 				},
 				{
-					"color": "#1e2822",
+					"color": "#2a2208",
 					"name": "Contrast",
 					"slug": "contrast"
 				},
 				{
-					"color": "#007d4d",
+					"color": "#824500",
 					"name": "Accent",
 					"slug": "accent"
 				},
 				{
-					"color": "#eff2f0",
+					"color": "#f6cb52",
 					"name": "Base 2",
 					"slug": "base-2"
 				},
 				{
-					"color": "#48554d",
+					"color": "#54430f",
 					"name": "Contrast 2",
 					"slug": "contrast-2"
 				},
 				{
-					"color": "#d1d5d3",
+					"color": "#dcb445",
 					"name": "Contrast 3",
 					"slug": "contrast-3"
 				}

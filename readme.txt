@@ -12,7 +12,7 @@ A masonry blog theme for photographers and collectors, rebuilt from the classic 
 
 == Description ==
 
-Fukasawa Blocks is a masonry blog theme for photographers and collectors, rebuilt from the classic Fukasawa theme as a block theme. It keeps the white sidebar, the boxed site title and the photos in their original proportions, and lets you edit every part of it in the Site Editor. The sidebar stays in view while you scroll, and a “Load more” button adds older posts to the page. It comes with five color schemes, including a dark one, and six sets of fonts that you can combine with any of them. It includes almost 30 patterns: five layouts for lists of posts, About and Contact pages, a photo essay, and sections for the sidebar and footer. Posts with the Aside, Gallery and Image formats have cards of their own, and single posts end with related posts from the same categories. Demo: https://fukasawa-blocks.andersnoren.se
+Fukasawa Blocks is a masonry blog theme for photographers and collectors, rebuilt from the classic Fukasawa theme as a block theme. It keeps the white sidebar, the boxed site title and the photos in their original proportions, and lets you edit every part of it in the Site Editor. The sidebar stays in view while you scroll, and a “Load more” button adds older posts to the page. It comes with seven color schemes, including three dark ones, and six sets of fonts that you can combine with any of them. It includes almost 30 patterns: five layouts for lists of posts, About and Contact pages, a photo essay, and sections for the sidebar and footer. Posts with the Aside, Gallery and Image formats have cards of their own, and single posts end with related posts from the same categories. Demo: https://fukasawa-blocks.andersnoren.se
 
 == Installation ==
 
@@ -47,7 +47,7 @@ Posts with the other formats, like Video posts from Fukasawa, look like all othe
 Open the Site Editor (Appearance → Editor), select the empty Site Logo block above the site title, and add your logo. To change the size of the logo, or to show it without the site title, choose “Edit original” in the sidebar. You can then change the settings of the Site Logo block, and remove the Site Title block below it.
 
 = How do I change the colors? =
-Open the Site Editor and go to Styles. There are five color schemes, and you can change any of the colors. If you had your own accent color in Fukasawa, change the Accent color in the palette.
+Open the Site Editor and go to Styles. There are seven color schemes, and you can change any of the colors. If you had your own accent color in Fukasawa, change the Accent color in the palette.
 
 = Can visitors switch between light and dark colors? =
 Yes, with my free plugin Lamplighter: https://wordpress.org/plugins/lamplighter/. It adds a Dark Mode Toggle block that switches between your site’s colors and the theme’s Dark color scheme. A good place for it is in the menu, or below the search field in the sidebar.
