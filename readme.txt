@@ -171,12 +171,20 @@ https://wordpress.org/photos/photo/632620a981/
 
 == Changelog ==
 
+Version 0.9.1 (2026-12-29)
+-------------------------
+- Added five color schemes with more color in the backgrounds: Paper, Marigold, Blush, Forest and Midnight.
+- Removed the Burnt Orange, Green and Plum color schemes. If your site uses one of them, it keeps its colors.
+
 Version 0.9.0 (2026-12-29)
 -------------------------
 - Initial release.
 - Pre-release on GitHub, ahead of 1.0.0 on WordPress.org.
 
 == Upgrade Notice ==
+
+= 0.9.1 =
+Five new color schemes, which replace Burnt Orange, Green and Plum. If your site uses one of those, it keeps its colors.
 
 = 0.9.0 =
 Initial release.
