@@ -1,41 +1,50 @@
 {
 	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
 	"version": 3,
-	"title": "Plum",
+	"title": "Forest",
 	"settings": {
 		"color": {
 			"palette": [
 				{
-					"color": "#ffffff",
+					"color": "#1f3b2f",
 					"name": "Base",
 					"slug": "base"
 				},
 				{
-					"color": "#2b2229",
+					"color": "#f4efdd",
 					"name": "Contrast",
 					"slug": "contrast"
 				},
 				{
-					"color": "#b73e81",
+					"color": "#f2c14e",
 					"name": "Accent",
 					"slug": "accent"
 				},
 				{
-					"color": "#f2f0f2",
+					"color": "#152a21",
 					"name": "Base 2",
 					"slug": "base-2"
 				},
 				{
-					"color": "#594d56",
+					"color": "#bccbb9",
 					"name": "Contrast 2",
 					"slug": "contrast-2"
 				},
 				{
-					"color": "#d7d3d6",
+					"color": "#3f5e4f",
 					"name": "Contrast 3",
 					"slug": "contrast-3"
 				}
 			]
+		},
+		"custom": {
+			"color": {
+				"dark-card": {
+					"background": "#2c5141",
+					"muted": "var(--wp--preset--color--contrast-2)",
+					"text": "#ffffff"
+				}
+			}
 		}
 	}
 }

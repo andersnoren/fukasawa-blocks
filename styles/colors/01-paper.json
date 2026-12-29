@@ -1,37 +1,37 @@
 {
 	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
 	"version": 3,
-	"title": "Burnt Orange",
+	"title": "Paper",
 	"settings": {
 		"color": {
 			"palette": [
 				{
-					"color": "#ffffff",
+					"color": "#fcf8ee",
 					"name": "Base",
 					"slug": "base"
 				},
 				{
-					"color": "#2c231d",
+					"color": "#2b2218",
 					"name": "Contrast",
 					"slug": "contrast"
 				},
 				{
-					"color": "#bc4500",
+					"color": "#a8401c",
 					"name": "Accent",
 					"slug": "accent"
 				},
 				{
-					"color": "#f3f1ef",
+					"color": "#efe5d0",
 					"name": "Base 2",
 					"slug": "base-2"
 				},
 				{
-					"color": "#5b4e47",
+					"color": "#5f5140",
 					"name": "Contrast 2",
 					"slug": "contrast-2"
 				},
 				{
-					"color": "#d7d3d0",
+					"color": "#d9ccb2",
 					"name": "Contrast 3",
 					"slug": "contrast-3"
 				}
