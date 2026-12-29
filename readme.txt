@@ -12,7 +12,7 @@ A masonry blog theme for photographers and collectors, rebuilt from the classic 
 
 == Description ==
 
-Fukasawa Blocks is a masonry blog theme for photographers and collectors, rebuilt from the classic Fukasawa theme as a block theme. It keeps the white sidebar, the boxed site title and the photos in their original proportions, and lets you edit every part of it in the Site Editor. The sidebar stays in view while you scroll, and a “Load more” button adds older posts to the page. It comes with five color schemes, including a dark one, and six sets of fonts that you can combine with any of them. It includes almost 30 patterns: five layouts for lists of posts, About and Contact pages, a photo essay, and sections for the sidebar and footer. Posts with the Aside, Gallery and Image formats have cards of their own, and single posts end with related posts from the same categories.
+Fukasawa Blocks is a masonry blog theme for photographers and collectors, rebuilt from the classic Fukasawa theme as a block theme. It keeps the white sidebar, the boxed site title and the photos in their original proportions, and lets you edit every part of it in the Site Editor. The sidebar stays in view while you scroll, and a “Load more” button adds older posts to the page. It comes with five color schemes, including a dark one, and six sets of fonts that you can combine with any of them. It includes almost 30 patterns: five layouts for lists of posts, About and Contact pages, a photo essay, and sections for the sidebar and footer. Posts with the Aside, Gallery and Image formats have cards of their own, and single posts end with related posts from the same categories. Demo: https://fukasawa-blocks.andersnoren.se
 
 == Installation ==
 
