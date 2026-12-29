@@ -142,6 +142,11 @@ License: CC0 Public Domain, https://creativecommons.org/publicdomain/zero/1.0/
 
 == Changelog ==
 
-Version 0.1.0 (unreleased)
+Version 1.0.0 (2026-12-29)
 -------------------------
 - Initial release.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+Initial release.
