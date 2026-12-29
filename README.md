@@ -9,13 +9,14 @@ Fukasawa Blocks is a masonry blog theme for photographers and collectors, rebuil
 
 ![Fukasawa Blocks](screenshot.jpg)
 
-When the theme has been approved, you’ll be able to download Fukasawa Blocks from WordPress.org. Until then, you can download and install it through this repository.
+Fukasawa Blocks isn’t on WordPress.org yet. Until it is, you can download it from the releases in this repository.
 
 ## Installing Fukasawa Blocks
-1. Download the latest version of Fukasawa Blocks through Code → Download ZIP above and unzip it.
-2. Rename the folder from `fukasawa-blocks-main` to `fukasawa-blocks`. Otherwise, WordPress treats it as a different theme from the one on WordPress.org, and you won’t get updates from there.
-3. Upload the theme folder to `wp-content/themes/` in your WordPress installation.
-4. Activate the theme.
+1. Download `fukasawa-blocks.zip` from the [latest release](https://github.com/andersnoren/fukasawa-blocks/releases/latest).
+2. In your WordPress admin, go to Appearance → Themes → Add New Theme → Upload Theme, choose the zip and click Install Now.
+3. Activate the theme.
+
+When Fukasawa Blocks is available on WordPress.org, you’ll get it as a regular theme update.
 
 ## Switching from Fukasawa
 Fukasawa Blocks is a new theme, not an update to [Fukasawa](https://wordpress.org/themes/fukasawa/), so you can try it without changing anything in Fukasawa. Block themes don’t have widget areas, so your Fukasawa widgets won’t show in Fukasawa Blocks. They aren’t deleted, though, and they come back if you switch back to Fukasawa. In Fukasawa Blocks, you edit the sidebar and footer with blocks in the Site Editor, and the Widgets pattern category has ready-made sections for both. The gallery slideshows from Fukasawa aren’t included. The FAQ in [readme.txt](readme.txt) has more on widgets, galleries, post formats, logos, colors and fonts.
@@ -36,3 +37,7 @@ Do you want to support the continued development of Fukasawa Blocks? You can sen
 - License: [GPLv2](https://www.gnu.org/licenses/gpl-2.0.html) or later
 
 The fonts, images and icons bundled with the theme are credited, with their licenses, in [readme.txt](readme.txt).
+
+## Resources
+- [About Fukasawa Blocks](https://andersnoren.se/teman/fukasawa-blocks-wordpress-theme/)
+- [Fukasawa Blocks demo site](https://fukasawa-blocks.andersnoren.se/)
