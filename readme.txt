@@ -25,7 +25,7 @@ Fukasawa Blocks is a masonry blog theme for photographers and collectors, rebuil
 = I’m switching from Fukasawa. What happens to my widgets? =
 Block themes don’t have widget areas, so your Fukasawa widgets won’t show in Fukasawa Blocks. They aren’t deleted, though. WordPress keeps them, and they come back if you switch back to Fukasawa.
 
-In Fukasawa Blocks, the sidebar is a template part that you edit with blocks in the Site Editor (Appearance → Editor). The Widgets pattern category has more than a dozen ready-made sections for it, like recent posts, recent comments, tags, a calendar and an About box.
+In Fukasawa Blocks, the sidebar and footer are template parts that you edit with blocks in the Site Editor (Appearance → Editor). The Widgets pattern category has more than a dozen ready-made sections for them, like recent posts, recent comments, tags, a calendar and an About box. There’s also a footer with three widgets, which you can choose under Design when the footer is selected.
 
 = I’m switching from Fukasawa. Where are my gallery slideshows? =
 Fukasawa Blocks doesn’t have a slideshow. In Fukasawa, posts with the Gallery format showed every image uploaded to the post, even if the images weren’t in the text. Fukasawa Blocks only shows what’s in the post. If images are missing from a post, add a Gallery block to it and pick them from the media library. They’re still there.
