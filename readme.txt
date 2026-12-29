@@ -49,6 +49,9 @@ Open the Site Editor (Appearance → Editor), select the empty Site Logo block a
 = How do I change the colors? =
 Open the Site Editor and go to Styles. There are five color schemes, and you can change any of the colors. If you had your own accent color in Fukasawa, change the Accent color in the palette.
 
+= Can visitors switch between light and dark colors? =
+Yes, with my free plugin Lamplighter: https://wordpress.org/plugins/lamplighter/. It adds a Dark Mode Toggle block that switches between your site’s colors and the theme’s Dark color scheme. A good place for it is in the menu, or below the search field in the sidebar.
+
 = How do I change the fonts? =
 Open the Site Editor, go to Styles and choose “Browse styles”. There are six sets of fonts under Typography, and you can combine them with any of the color schemes:
 
