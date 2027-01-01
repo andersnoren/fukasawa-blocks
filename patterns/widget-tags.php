@@ -2,7 +2,7 @@
 /**
  * Title: Tags
  * Slug: fukasawa-blocks/widget-tags
- * Description: The fifteen most used tags in outlined boxes. Takes its colors from where it's placed.
+ * Description: The fifteen most used tags in outlined boxes. Takes its colors from where it’s placed.
  * Categories: fukasawa-blocks, fukasawa-blocks-widgets
  * Keywords: tags, tag cloud, terms, widget, sidebar
  *

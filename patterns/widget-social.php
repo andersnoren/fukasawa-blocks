@@ -2,7 +2,7 @@
 /**
  * Title: Follow
  * Slug: fukasawa-blocks/widget-social
- * Description: Your social profiles as a list of icons with their names. Takes its colors from where it's placed.
+ * Description: Your social profiles as a list of icons with their names. Takes its colors from where it’s placed.
  * Categories: fukasawa-blocks, fukasawa-blocks-widgets
  * Keywords: social, icons, follow, links, profiles, widget, sidebar
  *

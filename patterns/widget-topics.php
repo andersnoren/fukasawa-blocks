@@ -2,7 +2,7 @@
 /**
  * Title: Topics
  * Slug: fukasawa-blocks/widget-topics
- * Description: The eight most used categories with their post counts. Takes its colors from where it's placed.
+ * Description: The eight most used categories with their post counts. Takes its colors from where it’s placed.
  * Categories: fukasawa-blocks, fukasawa-blocks-widgets
  * Keywords: categories, topics, terms, widget, sidebar
  *

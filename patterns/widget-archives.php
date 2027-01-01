@@ -2,7 +2,7 @@
 /**
  * Title: Archives
  * Slug: fukasawa-blocks/widget-archives
- * Description: The monthly archives as a dropdown, so the widget stays short however long you've been writing. Takes its colors from where it's placed.
+ * Description: The monthly archives as a dropdown, so the widget stays short however long you’ve been writing. Takes its colors from where it’s placed.
  * Categories: fukasawa-blocks, fukasawa-blocks-widgets
  * Keywords: archives, months, dropdown, widget, sidebar
  *
