@@ -2,7 +2,7 @@
 /**
  * Title: Featured post
  * Slug: fukasawa-blocks/widget-featured-post
- * Description: Your newest sticky post, with its image, title, excerpt and date. Shows nothing when no post is sticky. Takes its colors from where it's placed.
+ * Description: Your newest sticky post, with its image, title, excerpt and date. Shows nothing when no post is sticky. Takes its colors from where it’s placed.
  * Categories: fukasawa-blocks, fukasawa-blocks-widgets, posts
  * Keywords: featured, sticky, post, highlight, widget, sidebar
  *

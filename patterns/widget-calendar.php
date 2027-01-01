@@ -2,7 +2,7 @@
 /**
  * Title: Calendar
  * Slug: fukasawa-blocks/widget-calendar
- * Description: A calendar of the current month, with links to the days you published posts. Takes its colors from where it's placed.
+ * Description: A calendar of the current month, with links to the days you published posts. Takes its colors from where it’s placed.
  * Categories: fukasawa-blocks, fukasawa-blocks-widgets
  * Keywords: calendar, dates, month, widget, sidebar
  *

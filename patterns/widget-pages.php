@@ -2,7 +2,7 @@
 /**
  * Title: Pages
  * Slug: fukasawa-blocks/widget-pages
- * Description: A list of your pages, with a line between them. Takes its colors from where it's placed.
+ * Description: A list of your pages, with a line between them. Takes its colors from where it’s placed.
  * Categories: fukasawa-blocks, fukasawa-blocks-widgets
  * Keywords: pages, menu, links, list, widget, sidebar
  *

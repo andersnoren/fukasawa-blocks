@@ -2,7 +2,7 @@
 /**
  * Title: Recent posts
  * Slug: fukasawa-blocks/widget-recent-posts
- * Description: The five latest posts with thumbnails and dates, as in the sidebar. Takes its colors from where it's placed.
+ * Description: The five latest posts with thumbnails and dates, as in the sidebar. Takes its colors from where it’s placed.
  * Categories: fukasawa-blocks, fukasawa-blocks-widgets, posts
  * Keywords: posts, recent, latest, widget, sidebar
  *
