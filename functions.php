@@ -351,6 +351,7 @@ add_filter( 'render_block_core/navigation', 'fukasawa_blocks_accordion_menu', 10
 function fukasawa_blocks_get_block_stylesheets() {
 	return array(
 		'blocks/accordion'                 => array( 'core/accordion' ),
+		'blocks/avatar'                    => array( 'core/avatar' ),
 		'blocks/button'                    => array( 'core/button' ),
 		'blocks/calendar'                  => array( 'core/calendar' ),
 		'blocks/comments'                  => array( 'core/comments' ),
