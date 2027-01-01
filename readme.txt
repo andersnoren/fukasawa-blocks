@@ -171,6 +171,15 @@ https://wordpress.org/photos/photo/632620a981/
 
 == Changelog ==
 
+Version 0.9.2 (2027-01-01)
+-------------------------
+- The same fixes as in 1.0.1, which is waiting for its review on WordPress.org.
+- Fixed: older featured images could be small and blurry after switching from another theme, like Fukasawa.
+- Fixed: the theme could show the wrong menu after switching from a classic theme, on sites with more than one menu.
+- Fixed: a long name or word in the comments could make the page scroll sideways on phones.
+- Fixed: avatars that can’t be loaded no longer push the commenter’s name aside.
+- Added: posts with the Aside format have a title for screen readers in the list of posts.
+
 Version 0.9.1 (2026-12-29)
 -------------------------
 - Added five color schemes with more color in the backgrounds: Paper, Marigold, Blush, Forest and Midnight.
@@ -182,6 +191,9 @@ Version 0.9.0 (2026-12-29)
 - Pre-release on GitHub, ahead of 1.0.0 on WordPress.org.
 
 == Upgrade Notice ==
+
+= 0.9.2 =
+Fixes for featured images and menus when switching from another theme, and for long names and avatars in comments.
 
 = 0.9.1 =
 Five new color schemes, which replace Burnt Orange, Green and Plum. If your site uses one of those, it keeps its colors.
