@@ -171,11 +171,21 @@ https://wordpress.org/photos/photo/632620a981/
 
 == Changelog ==
 
+Version 1.0.1 (2027-01-01)
+-------------------------
+- Fixed: older featured images could be small and blurry after switching from another theme, like Fukasawa.
+- Fixed: the theme could show the wrong menu after switching from a classic theme, on sites with more than one menu.
+- Fixed: a long name or word in the comments could make the page scroll sideways on phones.
+- Fixed: avatars that can’t be loaded no longer push the commenter’s name aside.
+
 Version 1.0.0 (2026-12-31)
 -------------------------
 - Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Fixes for featured images and menus when switching from another theme, and for long names and avatars in comments.
 
 = 1.0.0 =
 Initial release.
