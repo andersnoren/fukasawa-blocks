@@ -51,3 +51,8 @@
 .wp-block-comment-template .comment-reply-title {
 	margin-top: 0;
 }
+
+/* Long names, words and addresses wrap, instead of making the comment wider than the page. */
+.wp-block-comment-template .wp-block-group {
+	overflow-wrap: anywhere;
+}
