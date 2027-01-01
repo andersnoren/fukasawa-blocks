@@ -1024,3 +1024,15 @@ function fukasawa_blocks_enqueue_block_bindings_script() {
 	wp_add_inline_script( 'fukasawa-blocks-block-bindings', 'window.fukasawaBlocksBindings = ' . wp_json_encode( $values ) . ';', 'before' );
 }
 add_action( 'enqueue_block_editor_assets', 'fukasawa_blocks_enqueue_block_bindings_script' );
+
+/**
+ * Bring the right menu along from a classic theme, like Fukasawa.
+ *
+ * Without menu locations, WordPress shows the newest menu in the Navigation block, and not the one the old theme used.
+ * The location is only registered right after the switch, before WordPress maps the old theme's menus to it at the
+ * default priority, so it doesn't add a Menus page to the admin.
+ */
+function fukasawa_blocks_map_classic_menu() {
+	register_nav_menus( array( 'primary' => __( 'Primary Menu', 'fukasawa-blocks' ) ) );
+}
+add_action( 'after_switch_theme', 'fukasawa_blocks_map_classic_menu', 1 );
